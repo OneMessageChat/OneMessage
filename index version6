@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://tkhagpvximcmghrwuqdi.supabase.co; img-src 'self' data:; manifest-src 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>One Message</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#000000">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#111414;--text:#f2f5f4;--muted:#8a9691;--line:#1f2422;--accent:#35c48f;--on:#03150e;--bad:#ff8a80}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:env(safe-area-inset-top) 16px 0}
+h1{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin:20px 0 12px}
+p{color:var(--muted);margin:6px 0 16px}
+button,input{font:inherit;color:inherit;border:0;border-radius:999px;background:var(--card);padding:13px 18px}
+button{cursor:pointer;font-weight:600}.main{background:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+form{display:flex;gap:8px;margin:12px 0}form input{flex:1;min-width:0}
+.col{flex-direction:column;gap:12px}
+#setup,#lock{padding-top:14vh;text-align:center}
+.card{background:var(--card);border-radius:22px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card small{display:block;color:var(--muted)}
+#myid{font:600 1.35rem ui-monospace,monospace;letter-spacing:.1em;user-select:all}
+#copy{background:var(--line);padding:9px 14px;font-size:.85rem}
+.contact{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border-radius:0;padding:12px 4px;border-bottom:1px solid var(--line)}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center}
+#chat:not([hidden]){display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{display:flex;align-items:center;gap:12px;padding:10px 0}
+#back{width:40px;height:40px;padding:0;font-size:1.4rem}
+#peer{font-size:1.15rem;margin:0}
+details{color:var(--muted);font-size:.75rem}
+#msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:0 -16px;padding:12px 16px;background:#000 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2022h22a6%206%200%200%201%206%206v10a6%206%200%200%201-6%206H24l-8%207v-7h-2a6%206%200%200%201-6-6V28a6%206%200%200%201%206-6z%22/%3E%3Crect%20x%3D%22100%22%20y%3D%2224%22%20width%3D%2224%22%20height%3D%2219%22%20rx%3D%224%22/%3E%3Cpath%20d%3D%22M105%2024v-5a7%207%200%200%201%2014%200v5%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%22108%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M43%20108h22m-7%200v8m7-8v6%22/%3E%3Cpath%20d%3D%22M112%2092l30%2012-30%2012%206-12zM72%2062l3%208%208%203-8%203-3%208-3-8-8-3%208-3zM96%20138q8-10%2016%200t16%200%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2266%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%22146%22%20r%3D%223%22/%3E%3C/svg%3E")}
+.msg{max-width:80%;padding:9px 14px;border-radius:20px 20px 20px 6px;background:var(--card);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--on);border-radius:20px 20px 6px 20px}
+.msg small{display:block;opacity:.65;font-size:.68rem;text-align:right}
+#send{margin:0;padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+#send button{width:50px;height:50px;flex:none;padding:0;font-size:1.3rem;border-radius:50%}
+textarea{width:100%;height:120px;font:12px ui-monospace,monospace;color:inherit;background:var(--card);border:0;border-radius:16px;padding:12px}
+summary{cursor:pointer;padding:12px 0}
+.msg img{display:block;max-width:100%;border-radius:12px}
+#send #attach{background:var(--card);color:var(--text)}
+#ttl{color:var(--muted);background:var(--card);border:0;border-radius:999px;padding:6px 10px;margin-left:auto;font:inherit;font-size:.8rem}
+#error{color:var(--bad);text-align:center;font-size:.9rem}#error:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+<div id="error" role="alert"></div>
+
+<section id="setup" hidden>
+<h1>🔒 One Message</h1>
+<p>Keine Handynummer, keine E-Mail. Wähle eine PIN (mindestens 6 Zeichen). Ohne PIN gibt es keinen Zugang, und sie kann nicht zurückgesetzt werden.</p>
+<form id="create" class="col">
+<input id="pin1" type="password" inputmode="numeric" placeholder="PIN" minlength="6" required autocomplete="new-password">
+<input id="pin2" type="password" inputmode="numeric" placeholder="PIN wiederholen" minlength="6" required autocomplete="new-password">
+<button class="main">ID erstellen</button>
+</form>
+</section>
+
+<section id="lock" hidden>
+<h1>🔒 Gesperrt</h1>
+<form id="unlock" class="col">
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN" required autocomplete="current-password">
+<button class="main">Entsperren</button>
+</form>
+</section>
+
+<section id="home" hidden>
+<h1>One Message</h1>
+<div class="card"><div><small>Deine ID</small><div id="myid"></div></div><button id="copy" type="button">Kopieren</button></div>
+<form id="add">
+<input id="friend" placeholder="ID eines Freundes" maxlength="8" required autocapitalize="characters" autocomplete="off">
+<button class="main">Suchen</button>
+</form>
+<div id="contacts"></div>
+<details id="backup"><summary>🔑 Backup erstellen</summary>
+<p>Mit dem Code und dem Passwort kommst du wieder in deinen Account. Beides sicher und getrennt aufbewahren. Wer beides hat, kann deine Nachrichten lesen.</p>
+<form id="export" class="col">
+<input id="expin" type="password" placeholder="Deine PIN" required autocomplete="current-password">
+<input id="expass" type="password" placeholder="Backup-Passwort (mind. 10 Zeichen)" minlength="10" required autocomplete="new-password">
+<button class="main">Code erstellen</button>
+</form>
+<div id="codebox" hidden><textarea id="code" readonly aria-label="Backup-Code"></textarea><button id="copycode" type="button">Code kopieren</button></div>
+</details>
+</section>
+
+<section id="chat" hidden>
+<header><button id="back" aria-label="Zurück">‹</button><div><h1 id="peer"></h1><details><summary>🔒 Verschlüsselt · Sicherheitsnummer</summary><span id="safety"></span></details></div><select id="ttl" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></header>
+<div id="msgs" aria-live="polite"></div>
+<form id="send">
+<button id="attach" type="button" aria-label="Foto senden">📷</button><input id="file" type="file" accept="image/*" hidden>
+<input id="text" placeholder="Nachricht" maxlength="500" autocomplete="off">
+<button class="main" aria-label="Senden">➤</button>
+</form>
+</section>
+<details id="restore" hidden><summary>Ich habe schon eine ID (Backup)</summary>
+<form id="import" class="col">
+<textarea id="incode" placeholder="Backup-Code einfügen" required aria-label="Backup-Code"></textarea>
+<input id="inpass" type="password" placeholder="Backup-Passwort" required autocomplete="off">
+<input id="inpin" type="password" inputmode="numeric" placeholder="Neue PIN (mind. 6)" minlength="6" required autocomplete="new-password">
+<button class="main">Wiederherstellen</button>
+</form>
+</details>
+<p style="text-align:center;font-size:.75rem" id="version">Version 6</p>
+</main>
+<script>
+"use strict";
+const URL_BASE="https://tkhagpvximcmghrwuqdi.supabase.co/rest/v1/";
+const KEY="sb_publishable_SXNazjf8mK1lHJEYtAHLDw_gEaJZCEd";
+const STORE="onemessage2";
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const EC={name:"ECDH",namedCurve:"P-256"};
+let me=null,priv=null,open=null,timer=null,token=null;
+// Ausweis gegenüber dem Server, abgeleitet aus dem privaten Schlüssel.
+const authToken=async jwk=>b64(await crypto.subtle.digest("SHA-256",enc.encode("onemessage-auth|"+jwk.d)));
+
+const load=()=>JSON.parse(localStorage.getItem(STORE)||"null");
+const save=()=>localStorage.setItem(STORE,JSON.stringify(me));
+const show=id=>{for(const s of ["setup","lock","home","chat"])$(s).hidden=s!==id;$("restore").hidden=id!=="setup"&&id!=="lock";$("version").hidden=id==="chat"};
+const fail=e=>{$("error").textContent=e&&e.message||"Etwas ist schiefgelaufen."};
+
+async function api(name,args){
+  const r=await fetch(URL_BASE+"rpc/"+name,{method:"POST",cache:"no-store",
+    headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)})
+    .catch(()=>{throw new Error("Keine Verbindung zum Server.")});
+  if(!r.ok){const info=await r.json().catch(()=>({}));throw new Error("Server-Fehler "+r.status+" bei "+name+": "+(info.message||"keine Angabe"))}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+const auth=()=>({p_id:me.id,p_token:token});
+async function pinKey(pin,salt){
+  const base=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function newId(){
+  const abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  return [...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%32]).join("");
+}
+$("create").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";
+  const button=e.submitter;button.disabled=true;
+  try{
+    const pin=$("pin1").value;
+    if(pin!==$("pin2").value)throw new Error("Die PINs sind nicht gleich.");
+    const pair=await crypto.subtle.generateKey(EC,true,["deriveKey"]);
+    const pub=b64(await crypto.subtle.exportKey("raw",pair.publicKey));
+    const jwk=await crypto.subtle.exportKey("jwk",pair.privateKey);
+    const id=newId();
+    await api("register",{p_id:id,p_key:pub,p_token:await authToken(jwk)});
+    await store({id,pub,jwk,contacts:{}},pin);
+  }catch(err){fail(err)}
+  button.disabled=false;
+};
+// Legt den privaten Schlüssel mit der PIN verschlüsselt auf diesem Gerät ab.
+async function store({id,pub,jwk,contacts},pin){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const locked=await crypto.subtle.encrypt({name:"AES-GCM",iv},await pinKey(pin,salt),enc.encode(JSON.stringify(jwk)));
+  me={id,pub,salt:b64(salt),iv:b64(iv),locked:b64(locked),contacts};
+  save();await unlock(pin);
+}
+async function readKey(pin){
+  const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(me.iv)},await pinKey(pin,un64(me.salt)),un64(me.locked))
+    .catch(()=>{throw new Error("Falsche PIN.")});
+  return JSON.parse(dec.decode(raw));
+}
+$("export").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";
+  try{
+    const data={id:me.id,pub:me.pub,jwk:await readKey($("expin").value),contacts:me.contacts};
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const box=await crypto.subtle.encrypt({name:"AES-GCM",iv},await pinKey($("expass").value,salt),enc.encode(JSON.stringify(data)));
+    $("code").value=["OM1",b64(salt),b64(iv),b64(box)].join(".");$("codebox").hidden=false;
+    $("expin").value=$("expass").value="";
+  }catch(err){fail(err);scrollTo(0,0)}
+};
+$("copycode").onclick=()=>navigator.clipboard.writeText($("code").value).then(()=>{$("copycode").textContent="Kopiert ✓"},()=>{$("code").select()});
+$("import").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";
+  try{
+    const [version,salt,iv,box]=$("incode").value.replace(/\s/g,"").split(".");
+    let data;
+    try{
+      if(version!=="OM1")throw 0;
+      const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(iv)},await pinKey($("inpass").value,un64(salt)),un64(box));
+      data=JSON.parse(dec.decode(raw));
+    }catch{throw new Error("Code oder Passwort ist falsch.")}
+    await store(data,$("inpin").value);
+    $("incode").value=$("inpass").value=$("inpin").value="";$("restore").open=false;
+  }catch(err){fail(err);scrollTo(0,0)}
+};
+async function unlock(pin){
+  const jwk=await readKey(pin);token=await authToken(jwk);
+  priv=await crypto.subtle.importKey("jwk",jwk,EC,false,["deriveKey"]);
+  for(const i of ["pin","pin1","pin2"])$(i).value="";
+  home();
+}
+$("unlock").onsubmit=e=>{e.preventDefault();$("error").textContent="";unlock($("pin").value).catch(fail)};
+
+function home(){
+  open=null;$("msgs").replaceChildren();$("myid").textContent=me.id;list();show("home");poll();
+}
+function list(){
+  $("contacts").replaceChildren(...Object.keys(me.contacts).map(id=>{
+    const b=document.createElement("button");b.className="contact";const a=document.createElement("span");a.className="avatar";a.textContent=id.slice(0,2);b.append(a,id);
+    b.onclick=()=>chat(id).catch(fail);return b;
+  }));
+}
+// Der Schlüssel eines Kontakts wird beim ersten Mal gemerkt und danach nicht ersetzt.
+async function addContact(id){
+  if(me.contacts[id])return;
+  const found=await api("get_key",{p_id:id});
+  if(!found)throw new Error("Diese ID gibt es nicht.");
+  me.contacts[id]=found;save();
+}
+$("add").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";
+  try{
+    const id=$("friend").value.trim().toUpperCase();
+    if(!/^[A-Z0-9]{8}$/.test(id))throw new Error("Eine ID hat 8 Zeichen.");
+    if(id===me.id)throw new Error("Das ist deine eigene ID.");
+    await addContact(id);$("friend").value="";await chat(id);
+  }catch(err){fail(err)}
+};
+async function chat(id){
+  const pub=await crypto.subtle.importKey("raw",un64(me.contacts[id]),EC,false,[]);
+  const key=await crypto.subtle.deriveKey({name:"ECDH",public:pub},priv,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+  const both=[me.pub,me.contacts[id]].sort().join("");
+  const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(both)));
+  open={id,key,room:[me.id,id].sort().join("-"),last:0,seen:new Set()};
+  $("peer").textContent=id;$("msgs").replaceChildren();
+  $("safety").textContent=[...hash.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("").match(/.{4}/g).join(" ");
+  $("ttl").value=(me.ttl||{})[id]||"0";show("chat");poll();
+}
+$("back").onclick=home;
+$("ttl").onchange=()=>{if(open){me.ttl={...me.ttl,[open.id]:$("ttl").value};save()}};
+$("copy").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>{$("copy").textContent="Kopiert ✓"},()=>{});
+async function post(c,content){
+  // Die Löschzeit reist verschlüsselt mit der Nachricht.
+  const ttl=Number($("ttl").value),plain=ttl?"\u0000ttl:"+ttl+"\n"+content:content;
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const box=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode(c.room+"|"+me.id)},c.key,enc.encode(plain)));
+  let bin="";for(let i=0;i<box.length;i+=32768)bin+=String.fromCharCode(...box.subarray(i,i+32768));
+  await api("send_message",{...auth(),p_peer:c.id,p_iv:b64(iv),p_data:btoa(bin)});
+  poll();
+}
+// Das Foto wird neu gezeichnet: Es bleiben nur die Bildpunkte, keine Metadaten.
+async function cleanPhoto(file){
+  const img=await createImageBitmap(file,{imageOrientation:"from-image"});
+  for(let side=1280;side>=320;side=Math.round(side*.75)){
+    const k=Math.min(1,side/Math.max(img.width,img.height)),cv=document.createElement("canvas");
+    cv.width=Math.max(1,Math.round(img.width*k));cv.height=Math.max(1,Math.round(img.height*k));
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    const url=cv.toDataURL("image/jpeg",.75);
+    if(url.length<300000)return url;
+  }
+  throw new Error("Das Foto ist zu groß.");
+}
+const PHOTO="\u0000img:";
+// Beim Auswählen eines Fotos darf die App kurz im Hintergrund sein, höchstens 60 Sekunden.
+let picking=0;
+$("attach").onclick=()=>{picking=Date.now();$("file").click()};
+$("file").addEventListener("cancel",()=>{picking=0});
+$("file").onchange=async()=>{
+  $("error").textContent="";const file=$("file").files[0],c=open;picking=0;
+  if(!file||!c)return;
+  try{await post(c,PHOTO+await cleanPhoto(file))}catch(err){fail(err)}
+  $("file").value="";
+};
+$("send").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";
+  const text=$("text").value.trim(),c=open;if(!text||!c)return;
+  try{
+    await post(c,text);$("text").value="";
+  }catch(err){fail(err)}
+};
+async function fetchNew(){
+  const c=open;
+  if(!c){ // neue Absender finden
+    const senders=await api("get_senders",auth());
+    let added=false;
+    for(const id of senders){
+      if(/^[A-Z0-9]{8}$/.test(id)&&!me.contacts[id]){await addContact(id).then(()=>added=true,()=>{})}
+    }
+    if(added&&!open)list();
+    return;
+  }
+  const state=new Map((await api("sync_chat",{...auth(),p_peer:c.id})).map(x=>[x.msg_id,x.seconds_left]));
+  if(open!==c)return;
+  for(const el of [...$("msgs").children]){
+    const id=Number(el.dataset.id);
+    if(!state.has(id))el.remove();
+    else if(state.get(id)!==null)el.dataset.end=Date.now()+state.get(id)*1000;
+  }
+  const rows=await api("get_messages",{...auth(),p_peer:c.id,p_after:c.last});
+  for(const m of rows){
+    if(open!==c)return;
+    c.last=m.id;
+    if(c.seen.has(m.iv))continue;
+    let text;
+    try{
+      text=dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(m.iv),additionalData:enc.encode(c.room+"|"+m.sender)},c.key,un64(m.data)));
+    }catch{continue} // gefälschte oder kaputte Einträge nicht anzeigen
+    if(open!==c)return;
+    c.seen.add(m.iv);
+    let ttl=0;const head=/^\u0000ttl:(\d+)\n/.exec(text);
+    if(head){ttl=Number(head[1]);text=text.slice(head[0].length)}
+    const el=document.createElement("div"),time=document.createElement("small");
+    el.className="msg"+(m.sender===me.id?" me":"");
+    if(text.startsWith(PHOTO+"data:image/jpeg;base64,")){
+      const pic=document.createElement("img");pic.alt="Foto";pic.src=text.slice(PHOTO.length);
+      pic.onload=()=>{$("msgs").scrollTop=$("msgs").scrollHeight};el.append(pic);
+    }else el.textContent=text;
+    time.textContent=new Date(m.created_at).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+    el.dataset.id=m.id;
+    if(ttl){
+      time.textContent+=" · ⏱";
+      if(m.sender!==me.id&&!document.hidden)await api("mark_read",{...auth(),p_msg:m.id,p_seconds:ttl});
+      if(open!==c)return;
+    }
+    el.append(time);$("msgs").append(el);$("msgs").scrollTop=$("msgs").scrollHeight;
+  }
+}
+setInterval(()=>{for(const el of [...$("msgs").children])if(el.dataset.end&&Date.now()>=el.dataset.end)el.remove()},500);
+let busy=false;
+async function poll(){
+  clearTimeout(timer);
+  if(!priv)return;
+  if(!busy){busy=true;await fetchNew().catch(fail);busy=false}
+  clearTimeout(timer);timer=setTimeout(poll,2500);
+}
+// Sperren, sobald die App in den Hintergrund geht oder das Handy gesperrt wird.
+function lock(){priv=null;token=null;open=null;$("msgs").replaceChildren();show("lock");location.reload()}
+document.addEventListener("visibilitychange",()=>{
+  if(!priv)return;
+  if(document.hidden){if(!picking)lock()}
+  else if(picking&&Date.now()-picking>60000)lock();
+});
+
+if(!window.crypto||!crypto.subtle)fail(new Error("Bitte über den https-Link öffnen."));
+else{me=load();show(me?"lock":"setup")}
+</script>
+</body>
+</html>
