@@ -44,6 +44,16 @@ summary{cursor:pointer;padding:12px 0}
 .msg img{display:block;max-width:100%;border-radius:12px}
 #send #attach{background:var(--card);color:var(--text)}
 #ttl{color:var(--muted);background:var(--card);border:0;border-radius:999px;padding:6px 10px;margin-left:auto;font:inherit;font-size:.8rem}
+#home{padding-bottom:96px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#000;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:130px;background:none;border-radius:14px;padding:6px 2px;font-size:.72rem;color:var(--muted)}
+nav button span{display:block;font-size:1.25rem}
+nav button[aria-current=page]{color:var(--accent);background:var(--card)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:14px 18px;margin:8px 0}
+.row input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.wide{width:100%;margin:8px 0}
+#intro{padding-top:6vh}#intro ul{list-style:none;padding:0}#intro li{background:var(--card);border-radius:18px;padding:12px 16px;margin:8px 0}
+#backup{font-size:1rem}#backup summary{background:var(--card);border-radius:18px;padding:14px 18px;margin:8px 0;color:var(--text)}
 #error{color:var(--bad);text-align:center;font-size:.9rem}#error:empty{display:none}
 </style>
 </head>
@@ -69,14 +79,33 @@ summary{cursor:pointer;padding:12px 0}
 </form>
 </section>
 
+<section id="intro" hidden>
+<h1>Willkommen bei One Message</h1>
+<ul>
+<li>🔒 <b>Ende-zu-Ende verschlüsselt:</b> Der Server sieht nicht, was du schreibst.</li>
+<li>🪪 <b>Nur eine ID:</b> keine Handynummer, keine E-Mail.</li>
+<li>📷 <b>Fotos ohne Metadaten:</b> Ort und Gerät werden vor dem Senden entfernt.</li>
+<li>⏱ <b>Selbstlöschen:</b> 10 Sekunden bis 1 Tag nach dem Anschauen.</li>
+<li>🔑 <b>PIN und Backup:</b> schützt deine ID und holt sie zurück.</li>
+<li>⚠️ <b>Testversion:</b> noch nicht von Fachleuten geprüft. Der Server sieht, welche ID wann an welche schreibt.</li>
+</ul>
+<button id="start" class="main wide" type="button">Los geht's</button>
+</section>
+
 <section id="home" hidden>
-<h1>One Message</h1>
-<div class="card"><div><small>Deine ID</small><div id="myid"></div></div><button id="copy" type="button">Kopieren</button></div>
+<div data-tab="chats"><h1>Chats</h1><div id="chats"></div><p id="nochats">Noch keine Chats. Füge unter „Kontakte“ eine ID hinzu.</p></div>
+<div data-tab="contacts" hidden><h1>Kontakte</h1>
 <form id="add">
 <input id="friend" placeholder="ID eines Freundes" maxlength="8" required autocapitalize="characters" autocomplete="off">
 <button class="main">Suchen</button>
 </form>
-<div id="contacts"></div>
+<div id="contacts"></div></div>
+<div data-tab="me" hidden><h1>Meine ID</h1>
+<div class="card"><div><small>Deine ID</small><div id="myid"></div></div><button id="copy" type="button">Kopieren</button></div>
+<p>Schick diese ID an Freunde, damit sie dich finden.</p></div>
+<div data-tab="settings" hidden><h1>Einstellungen</h1>
+<label class="row"><span>Beim Verlassen sperren<br><small>Aus: Die App bleibt offen, bis du sie ganz schließt.</small></span><input id="autolock" type="checkbox"></label>
+<button id="locknow" class="wide" type="button">Jetzt sperren</button>
 <details id="backup"><summary>🔑 Backup erstellen</summary>
 <p>Mit dem Code und dem Passwort kommst du wieder in deinen Account. Beides sicher und getrennt aufbewahren. Wer beides hat, kann deine Nachrichten lesen.</p>
 <form id="export" class="col">
@@ -86,6 +115,14 @@ summary{cursor:pointer;padding:12px 0}
 </form>
 <div id="codebox" hidden><textarea id="code" readonly aria-label="Backup-Code"></textarea><button id="copycode" type="button">Code kopieren</button></div>
 </details>
+<button id="about" class="wide" type="button">Was kann die App?</button>
+<p style="text-align:center;font-size:.75rem">Version 7</p></div>
+<nav>
+<button type="button" data-go="chats" aria-current="page"><span>💬</span>Chats</button>
+<button type="button" data-go="contacts"><span>👥</span>Kontakte</button>
+<button type="button" data-go="me"><span>🪪</span>Meine ID</button>
+<button type="button" data-go="settings"><span>⚙️</span>Einstellungen</button>
+</nav>
 </section>
 
 <section id="chat" hidden>
@@ -105,7 +142,7 @@ summary{cursor:pointer;padding:12px 0}
 <button class="main">Wiederherstellen</button>
 </form>
 </details>
-<p style="text-align:center;font-size:.75rem" id="version">Version 6</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 7</p>
 </main>
 <script>
 "use strict";
@@ -123,7 +160,7 @@ const authToken=async jwk=>b64(await crypto.subtle.digest("SHA-256",enc.encode("
 
 const load=()=>JSON.parse(localStorage.getItem(STORE)||"null");
 const save=()=>localStorage.setItem(STORE,JSON.stringify(me));
-const show=id=>{for(const s of ["setup","lock","home","chat"])$(s).hidden=s!==id;$("restore").hidden=id!=="setup"&&id!=="lock";$("version").hidden=id==="chat"};
+const show=id=>{for(const s of ["intro","setup","lock","home","chat"])$(s).hidden=s!==id;$("restore").hidden=id!=="setup"&&id!=="lock";$("version").hidden=id==="chat"||id==="home"};
 const fail=e=>{$("error").textContent=e&&e.message||"Etwas ist schiefgelaufen."};
 
 async function api(name,args){
@@ -205,12 +242,26 @@ $("unlock").onsubmit=e=>{e.preventDefault();$("error").textContent="";unlock($("
 function home(){
   open=null;$("msgs").replaceChildren();$("myid").textContent=me.id;list();show("home");poll();
 }
-function list(){
-  $("contacts").replaceChildren(...Object.keys(me.contacts).map(id=>{
-    const b=document.createElement("button");b.className="contact";const a=document.createElement("span");a.className="avatar";a.textContent=id.slice(0,2);b.append(a,id);
-    b.onclick=()=>chat(id).catch(fail);return b;
-  }));
+function entry(id){
+  const b=document.createElement("button");b.className="contact";const a=document.createElement("span");a.className="avatar";a.textContent=id.slice(0,2);b.append(a,id);
+  b.onclick=()=>chat(id).catch(fail);return b;
 }
+function list(){
+  const all=Object.keys(me.contacts),active=all.filter(id=>(me.chats||{})[id]);
+  $("contacts").replaceChildren(...all.map(entry));$("chats").replaceChildren(...active.map(entry));
+  $("nochats").hidden=active.length>0;$("autolock").checked=me.autolock!==false;
+}
+function markChat(id){if(!(me.chats||{})[id]){me.chats={...me.chats,[id]:true};save()}}
+function tab(name){
+  for(const el of document.querySelectorAll("[data-tab]"))el.hidden=el.dataset.tab!==name;
+  for(const el of document.querySelectorAll("[data-go]"))el.toggleAttribute("aria-current",false),el.dataset.go===name&&el.setAttribute("aria-current","page");
+  $("error").textContent="";scrollTo(0,0);
+}
+for(const el of document.querySelectorAll("[data-go]"))el.onclick=()=>tab(el.dataset.go);
+$("autolock").onchange=()=>{me.autolock=$("autolock").checked;save()};
+$("locknow").onclick=()=>lock();
+$("about").onclick=()=>{$("start").textContent="Zurück";show("intro")};
+$("start").onclick=()=>{if(priv)home();else show("setup")};
 // Der Schlüssel eines Kontakts wird beim ersten Mal gemerkt und danach nicht ersetzt.
 async function addContact(id){
   if(me.contacts[id])return;
@@ -269,14 +320,14 @@ $("file").addEventListener("cancel",()=>{picking=0});
 $("file").onchange=async()=>{
   $("error").textContent="";const file=$("file").files[0],c=open;picking=0;
   if(!file||!c)return;
-  try{await post(c,PHOTO+await cleanPhoto(file))}catch(err){fail(err)}
+  try{await post(c,PHOTO+await cleanPhoto(file));markChat(c.id)}catch(err){fail(err)}
   $("file").value="";
 };
 $("send").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";
   const text=$("text").value.trim(),c=open;if(!text||!c)return;
   try{
-    await post(c,text);$("text").value="";
+    await post(c,text);markChat(c.id);$("text").value="";
   }catch(err){fail(err)}
 };
 async function fetchNew(){
@@ -285,7 +336,8 @@ async function fetchNew(){
     const senders=await api("get_senders",auth());
     let added=false;
     for(const id of senders){
-      if(/^[A-Z0-9]{8}$/.test(id)&&!me.contacts[id]){await addContact(id).then(()=>added=true,()=>{})}
+      if(!/^[A-Z0-9]{8}$/.test(id)||(me.chats||{})[id])continue;
+      await addContact(id).then(()=>{markChat(id);added=true},()=>{});
     }
     if(added&&!open)list();
     return;
@@ -338,12 +390,13 @@ async function poll(){
 function lock(){priv=null;token=null;open=null;$("msgs").replaceChildren();show("lock");location.reload()}
 document.addEventListener("visibilitychange",()=>{
   if(!priv)return;
+  if(me.autolock===false){if(!document.hidden)poll();return}
   if(document.hidden){if(!picking)lock()}
   else if(picking&&Date.now()-picking>60000)lock();
 });
 
 if(!window.crypto||!crypto.subtle)fail(new Error("Bitte über den https-Link öffnen."));
-else{me=load();show(me?"lock":"setup")}
+else{me=load();show(me?"lock":"intro")}
 </script>
 </body>
 </html>
