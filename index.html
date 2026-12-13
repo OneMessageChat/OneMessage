@@ -71,10 +71,10 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 
 <section id="setup" hidden>
 <h1>🔒 One Message</h1>
-<p>Keine Handynummer, keine E-Mail. Wähle eine PIN (mindestens 6 Zeichen). Ohne PIN gibt es keinen Zugang, und sie kann nicht zurückgesetzt werden.</p>
+<p>Keine Handynummer, keine E-Mail. Wähle ein Passwort mit mindestens 8 Zeichen, am besten mit Buchstaben und Zahlen. Es kann nicht zurückgesetzt werden.</p>
 <form id="create" class="col">
-<input id="pin1" type="password" inputmode="numeric" placeholder="PIN" minlength="6" required autocomplete="new-password">
-<input id="pin2" type="password" inputmode="numeric" placeholder="PIN wiederholen" minlength="6" required autocomplete="new-password">
+<input id="pin1" type="password" placeholder="Passwort (mind. 8 Zeichen)" minlength="8" required autocomplete="new-password">
+<input id="pin2" type="password" placeholder="Passwort wiederholen" minlength="8" required autocomplete="new-password">
 <button class="main">ID erstellen</button>
 </form>
 </section>
@@ -82,7 +82,7 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 <section id="lock" hidden>
 <h1>🔒 Gesperrt</h1>
 <form id="unlock" class="col">
-<input id="pin" type="password" inputmode="numeric" placeholder="PIN" required autocomplete="current-password">
+<input id="pin" type="password" placeholder="Passwort oder PIN" required autocomplete="current-password">
 <button class="main">Entsperren</button>
 </form>
 </section>
@@ -96,7 +96,7 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 <li>🎤 <b>Sprachnachrichten:</b> mit verstellter Stimme. Geübte Leute können das teils zurückrechnen.</li>
 <li>👥 <b>Gruppen:</b> bis 15 Personen, jede Nachricht einzeln verschlüsselt.</li>
 <li>⏱ <b>Selbstlöschen:</b> 10 Sekunden bis 1 Tag nach dem Anschauen.</li>
-<li>🔑 <b>PIN und Backup:</b> schützt deine ID und holt sie zurück.</li>
+<li>🔑 <b>Passwort und Backup:</b> schützt deine ID und holt sie zurück.</li>
 <li>⚠️ <b>Testversion:</b> noch nicht von Fachleuten geprüft. Der Server sieht, welche ID wann an welche schreibt.</li>
 </ul>
 <button id="start" class="main wide" type="button">Los geht's</button>
@@ -127,7 +127,7 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 </form>
 <div id="codebox" hidden><textarea id="code" readonly aria-label="Backup-Code"></textarea><button id="copycode" type="button">Code kopieren</button></div>
 </details>
-<p style="text-align:center;font-size:.75rem">Version 12</p></div>
+<p style="text-align:center;font-size:.75rem">Version 13</p></div>
 <nav>
 <button type="button" data-go="chats" aria-current="page"><span>💬</span>Chats</button>
 <button type="button" data-go="contacts"><span>👥</span>Kontakte</button>
@@ -137,7 +137,7 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 </section>
 
 <section id="chat" hidden>
-<header><button id="back" aria-label="Zurück">‹</button><div><h1 id="peer"></h1><details><summary id="safetytitle">🔒 Verschlüsselt · Sicherheitsnummer</summary><span id="safety"></span></details></div><select id="ttl" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></header>
+<header><button id="back" aria-label="Zurück">‹</button><div><h1 id="peer"></h1><details><summary id="safetytitle">🔒 Verschlüsselt · Sicherheitsnummer</summary><span id="safety"></span><br><button id="verify" type="button">Als geprüft markieren</button></details></div><select id="ttl" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></header>
 <div id="msgs" aria-live="polite"></div>
 <form id="send">
 <button id="attach" type="button" aria-label="Foto senden">📷</button><input id="file" type="file" accept="image/*" hidden>
@@ -150,11 +150,11 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 <form id="import" class="col">
 <textarea id="incode" placeholder="Backup-Code einfügen" required aria-label="Backup-Code"></textarea>
 <input id="inpass" type="password" placeholder="Backup-Passwort" required autocomplete="off">
-<input id="inpin" type="password" inputmode="numeric" placeholder="Neue PIN (mind. 6)" minlength="6" required autocomplete="new-password">
+<input id="inpin" type="password" placeholder="Neues Passwort (mind. 8)" minlength="8" required autocomplete="new-password">
 <button class="main">Wiederherstellen</button>
 </form>
 </details>
-<p style="text-align:center;font-size:.75rem" id="version">Version 12</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 13</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht löschen">
 <button id="delall" class="wide" type="button">🗑 Für alle löschen</button>
 <button id="delme" class="wide" type="button">Nur bei mir löschen</button>
@@ -212,10 +212,10 @@ $("create").onsubmit=async e=>{
   button.disabled=false;
 };
 // Legt den privaten Schlüssel mit der PIN verschlüsselt auf diesem Gerät ab.
-async function store({id,pub,jwk,contacts,groups,chats,hidden},pin){
+async function store({id,pub,jwk,contacts,groups,chats,hidden,verified},pin){
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
   const locked=await crypto.subtle.encrypt({name:"AES-GCM",iv},await pinKey(pin,salt),enc.encode(JSON.stringify(jwk)));
-  me={id,pub,salt:b64(salt),iv:b64(iv),locked:b64(locked),contacts,groups,chats,hidden};
+  me={id,pub,salt:b64(salt),iv:b64(iv),locked:b64(locked),contacts,groups,chats,hidden,verified};
   save();await unlock(pin);
 }
 async function readKey(pin){
@@ -226,7 +226,7 @@ async function readKey(pin){
 $("export").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";
   try{
-    const data={id:me.id,pub:me.pub,jwk:await readKey($("expin").value),contacts:me.contacts,groups:me.groups,chats:me.chats,hidden:me.hidden};
+    const data={id:me.id,pub:me.pub,jwk:await readKey($("expin").value),contacts:me.contacts,groups:me.groups,chats:me.chats,hidden:me.hidden,verified:me.verified};
     const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
     const box=await crypto.subtle.encrypt({name:"AES-GCM",iv},await pinKey($("expass").value,salt),enc.encode(JSON.stringify(data)));
     $("code").value=["OM1",b64(salt),b64(iv),b64(box)].join(".");$("codebox").hidden=false;
@@ -254,7 +254,20 @@ async function unlock(pin){
   for(const i of ["pin","pin1","pin2"])$(i).value="";
   home();
 }
-$("unlock").onsubmit=e=>{e.preventDefault();$("error").textContent="";unlock($("pin").value).catch(fail)};
+// Ab 5 Fehlversuchen wird die Wartezeit jedes Mal doppelt so lang.
+$("unlock").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";
+  const wait=Math.ceil(((me.blockedUntil||0)-Date.now())/1000);
+  if(wait>0)return fail(new Error("Zu viele Fehlversuche. Warte "+wait+" Sekunden."));
+  e.submitter.disabled=true;
+  try{await unlock($("pin").value);me.fails=0;me.blockedUntil=0;save()}
+  catch(err){
+    me.fails=(me.fails||0)+1;
+    if(me.fails>=5)me.blockedUntil=Date.now()+Math.min(3600,30*2**(me.fails-5))*1000;
+    save();fail(err);
+  }
+  e.submitter.disabled=false;
+};
 
 function home(){
   open=null;$("msgs").replaceChildren();$("myid").textContent=me.id;list();show("home");poll();
@@ -272,7 +285,7 @@ function notice(key,m,r){
 }
 function entry(key,label){
   const b=document.createElement("button");b.className="contact";const a=document.createElement("span");a.className="avatar";
-  const group=(me.groups||{})[key];a.textContent=group?"👥":key.slice(0,2);const name=document.createElement("span");name.className="name";name.append(label||(group?group.name:key));b.append(a,name);
+  const group=(me.groups||{})[key];a.textContent=group?"👥":key.slice(0,2);const name=document.createElement("span");name.className="name";name.append(label||(group?group.name:key+((me.verified||{})[key]?" ✅":"")));b.append(a,name);
   // Vorschau nur im Arbeitsspeicher: Nach dem Sperren ist sie weg.
   if(previews[key]){const t=document.createElement("small");t.textContent=previews[key];name.append(t)}
   const n=(me.unread||{})[key];if(n){const x=document.createElement("span");x.className="badge";x.textContent=n;b.append(x)}
@@ -328,7 +341,8 @@ async function chat(target){
   me.unread={...me.unread,[target]:0};delete previews[target];save();
   const peers=await Promise.all((group?group.members.filter(x=>x!==me.id):[target]).map(pair));
   open={id:target,gid:group?target:null,peers,seen:new Set(),bubbles:new Map()};
-  $("peer").textContent=group?group.name:target;$("msgs").replaceChildren();
+  $("peer").textContent=group?group.name:target+((me.verified||{})[target]?" ✅":"");$("verify").hidden=!!group;
+  $("verify").textContent=(me.verified||{})[target]?"Prüfung entfernen":"Als geprüft markieren";$("msgs").replaceChildren();
   if(group){
     $("safetytitle").textContent="🔒 Verschlüsselt · Mitglieder";$("safety").textContent=group.members.join(", ");
   }else{
@@ -351,6 +365,11 @@ $("group").onsubmit=async e=>{
     $("gname").value="";$("newgroup").open=false;for(const x of document.querySelectorAll("#gpick input"))x.checked=false;
     list();await chat(gid);await post(open,"Gruppe „"+name+"“ erstellt");
   }catch(err){fail(err)}
+};
+$("verify").onclick=()=>{
+  if(!open||open.gid)return;const id=open.id,done=!(me.verified||{})[id];
+  me.verified={...me.verified,[id]:done};save();
+  $("peer").textContent=id+(done?" ✅":"");$("verify").textContent=done?"Prüfung entfernen":"Als geprüft markieren";
 };
 $("back").onclick=()=>{closeSheet();home();if(recorder)recorder.stop()};
 $("ttl").onchange=()=>{if(open){me.ttl={...me.ttl,[open.id]:$("ttl").value};save()}};
