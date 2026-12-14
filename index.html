@@ -137,6 +137,15 @@ html[data-compact=true] #chats .contact,html[data-compact=true] #contacts .conta
 .contact .title{display:flex;gap:6px;align-items:center;min-width:0}.contact .title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.contact .title .ic{width:15px;height:15px;color:var(--muted);flex:none}
 .contact .last .tk{color:var(--muted);margin-right:3px;letter-spacing:-.25em}.contact .last .tk.read{color:var(--accent)}
 html[data-compact=true] .contact .meta{margin:-6px 0;padding:6px 0 6px 6px}
+#pindots{display:flex;justify-content:center;gap:12px;min-height:18px;margin:8px 0 26px}#pindots i{width:14px;height:14px;border-radius:50%;background:var(--accent)}#pindots.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#pinkeys{display:grid;grid-template-columns:repeat(3,76px);gap:16px 26px;justify-content:center}#pinkeys button{height:76px;border-radius:50%;font-size:1.7rem;font-weight:500;background:var(--card)}#pinkeys button.fn{background:none;font-size:1.3rem}
+.link{background:none;color:var(--accent);font-weight:500;margin-top:22px}
+#lock.calcmode{padding:0;position:fixed;inset:0;background:#000;display:flex;flex-direction:column;justify-content:flex-end;z-index:30;max-width:520px;margin:auto}
+#lock.calcmode>.logo,#lock.calcmode>h1,#lock.calcmode>#unlock{display:none}
+#cdisp{text-align:right;padding:0 26px 14px;color:#fff;font-weight:300;overflow:hidden}#cexpr{display:block;color:#8a8a8e;font-size:1.3rem;min-height:1.6em;white-space:nowrap}#cres{display:block;font-size:4.2rem;line-height:1.1;white-space:nowrap}
+#ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 16px calc(24px + env(safe-area-inset-bottom))}#ckeys button{aspect-ratio:1;border-radius:50%;font-size:1.9rem;font-weight:400;background:#333;color:#fff;padding:0}
+#ckeys button.op{background:#ff9f0a}#ckeys button.fn{background:#a5a5a5;color:#000}#ckeys button.zero{aspect-ratio:auto;grid-column:span 2;border-radius:999px;text-align:left;padding-left:30px}
 #version{font-size:.72rem;opacity:.6}
 #error{color:var(--bad);text-align:center;font-size:.9rem;padding-top:8px}#error:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -165,6 +174,8 @@ html[data-compact=true] .contact .meta{margin:-6px 0;padding:6px 0 6px 6px}
 <input id="pin" type="password" placeholder="Passwort oder PIN" required autocomplete="current-password">
 <button class="main">Entsperren</button>
 </form>
+<div id="pinpad" hidden><div id="pindots" aria-live="polite"></div><div id="pinkeys"></div><button type="button" id="usepw" class="link">Passwort benutzen</button></div>
+<div id="calc" hidden><div id="cdisp"><small id="cexpr"></small><span id="cres">0</span></div><div id="ckeys"></div></div>
 </section>
 
 <section id="intro" hidden>
@@ -197,7 +208,7 @@ html[data-compact=true] .contact .meta{margin:-6px 0;padding:6px 0 6px 6px}
 <button class="row nav" type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden<br><small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<p style="text-align:center;font-size:.75rem">Version 27</p></div>
+<p style="text-align:center;font-size:.75rem">Version 28</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
 <button id="picdel" type="button" hidden>Bild entfernen</button></div>
@@ -237,7 +248,14 @@ html[data-compact=true] .contact .meta{margin:-6px 0;padding:6px 0 6px 6px}
 <div class="group">
 <label class="row"><span>Automatisch sperren<br><small>Nach dem Verlassen der App.</small></span><select data-sel="lockAfter"><option value="0">Sofort</option><option value="60">Nach 1 Min</option><option value="300">Nach 5 Min</option><option value="900">Nach 15 Min</option><option value="-1">Nie</option></select></label>
 </div>
-<p>Dein Passwort änderst du unter Profil und Konto, ganz oben.</p>
+<h2>Entsperren mit</h2>
+<div class="group">
+<label class="row"><span>Art<br><small>Passwort, eigenes Ziffernfeld oder getarnt als Rechner.</small></span><select id="qmode"><option value="pw">Passwort</option><option value="pin">PIN-Feld</option><option value="calc">Rechner (Tarnung)</option></select></label>
+<label class="row"><span>Ziffern mischen<br><small>PIN-Feld jedes Mal in neuer Reihenfolge.</small></span><input type="checkbox" role="switch" data-set="pinShuffle"></label>
+</div>
+<form id="qform" class="col" hidden><p id="qhelp"></p><input id="qpw" type="password" placeholder="Dein Passwort" required autocomplete="current-password"><input id="q1" type="password" required autocomplete="off"><input id="q2" type="password" required autocomplete="off"><button class="main">Speichern</button></form>
+<p id="qdone" role="status"></p>
+<p>Dein Passwort änderst du unter Profil und Konto, ganz oben. Es funktioniert immer weiter, auch mit PIN oder Rechner.</p>
 </div>
 <div data-page="notify" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Mitteilungen</h1>
 <div class="group">
@@ -324,7 +342,7 @@ html[data-compact=true] .contact .meta{margin:-6px 0;padding:6px 0 6px 6px}
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 27</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 28</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
@@ -1173,6 +1191,16 @@ function olmInit(){if(!olmLoaded){wasm_bindgen.initSync({module:un64(OLM_WASM)})
 async function unlock(pin){
   const secret=await readKey(pin);
   if(!secret.pk){secret.pk=b64(crypto.getRandomValues(new Uint8Array(32)));await lockSecret(secret,pin);save()}
+  await enter(secret);
+}
+// Zweiter Schlüssel-Umschlag für PIN oder Rechner-Code. Das Passwort bleibt daneben gültig.
+async function readQuick(code){
+  const q=me.q;if(!q)throw new Error("Falsche PIN.");
+  const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(q.iv)},await pinKey("q|"+code,un64(q.salt)),un64(q.locked)).catch(()=>{throw new Error("Falsche PIN.")});
+  return JSON.parse(dec.decode(raw));
+}
+async function enter(secret){
+  me.fails=0;me.blockedUntil=0;me.calcFails=0;save();document.title="One Message";
   token=await authToken(secret.jwk);mySid=await serverId(me.id);
   priv=await crypto.subtle.importKey("jwk",secret.jwk,EC,false,["deriveKey"]);
   const jb={...secret.jwk};delete jb.key_ops;privBits=await crypto.subtle.importKey("jwk",jb,EC,false,["deriveBits"]);
@@ -1183,7 +1211,7 @@ async function unlock(pin){
   for(const [id,list] of Object.entries(me.sess||{}))sess[id]=list.map(p=>wasm_bindgen.Session.from_pickle(p,PK));
   // Sicherheitsnummern enthalten ab Version 20 auch den neuen Schlüssel, deshalb neu prüfen.
   if(!me.v20){me.verified={};me.v20=true;save()}
-  for(const i of ["pin","pin1","pin2"])$(i).value="";
+  for(const i of ["pin","pin1","pin2"])$(i).value="";pinBuf="";
   keysUp().catch(err=>fail(new Error("Schlüssel konnten nicht hochgeladen werden: "+err.message)));
   home();cleanOld().catch(()=>{});
 }
@@ -1268,6 +1296,94 @@ async function chatMsgs(chat){
 }
 const delMsgs=mids=>tx("msgs","readwrite",o=>{for(const m of mids)o.delete(m)});
 // Ab 5 Fehlversuchen wird die Wartezeit jedes Mal doppelt so lang.
+// ---------- PIN-Feld und Rechner ----------
+let pinBuf="",calcExpr="",calcFresh=false;
+const wrongWait=()=>Math.ceil(((me.blockedUntil||0)-Date.now())/1000);
+function countFail(){me.fails=(me.fails||0)+1;if(me.fails>=5)me.blockedUntil=Date.now()+Math.min(3600,30*2**(me.fails-5))*1000;save()}
+function lockView(mode){
+  const m=mode||(me.q&&me.q.mode)||"pw";
+  $("lock").classList.toggle("calcmode",m==="calc");$("unlock").hidden=m!=="pw";$("pinpad").hidden=m!=="pin";$("calc").hidden=m!=="calc";
+  document.title=m==="calc"?"Rechner":"One Message";
+  if(m==="pin")pinKeys();if(m==="calc")calcKeys();
+}
+function pinKeys(){
+  const d=[1,2,3,4,5,6,7,8,9,0];
+  if(setting("pinShuffle"))for(let i=d.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[d[i],d[j]]=[d[j],d[i]]}
+  const mk=(t,f,c)=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(c)b.className=c;b.onclick=f;return b};
+  $("pinkeys").replaceChildren(...d.slice(0,9).map(n=>mk(n,()=>pinPress(String(n)))),mk("⌫",()=>{pinBuf=pinBuf.slice(0,-1);pinDots()},"fn"),mk(d[9],()=>pinPress(String(d[9]))),mk("✓",pinGo,"fn"));
+  pinDots();
+}
+function pinDots(){$("pindots").replaceChildren(...[...pinBuf].map(()=>document.createElement("i")))}
+function pinPress(n){if(pinBuf.length<12){pinBuf+=n;pinDots()}}
+async function pinGo(){
+  $("error").textContent="";const w=wrongWait();if(w>0)return fail(new Error("Zu viele Fehlversuche. Warte "+w+" Sekunden."));
+  if(pinBuf.length<6)return fail(new Error("Die PIN hat mindestens 6 Ziffern."));
+  const code=pinBuf;pinBuf="";pinDots();
+  try{await enter(await readQuick(code))}
+  catch(err){countFail();$("pindots").classList.remove("bad");void $("pindots").offsetWidth;$("pindots").classList.add("bad");fail(err);if(setting("pinShuffle"))pinKeys()}
+}
+$("usepw").onclick=()=>{lockView("pw");$("pin").focus()};
+// Ein echter Taschenrechner. Die geheime Rechnung mit "=" öffnet die App.
+function calcKeys(){
+  const L=[["C","fn"],["⌫","fn"],["%","fn"],["÷","op"],["7"],["8"],["9"],["×","op"],["4"],["5"],["6"],["−","op"],["1"],["2"],["3"],["+","op"],["0","zero"],[","],["=","op"]];
+  $("ckeys").replaceChildren(...L.map(([t,c])=>{
+    const b=document.createElement("button");b.type="button";b.textContent=t;if(c)b.className=c;
+    if(t==="C"){let tm=null;b.onpointerdown=()=>{tm=setTimeout(()=>{tm=null;lockView("pw")},900)};b.onpointerup=b.onpointerleave=()=>{if(tm){clearTimeout(tm);tm=null}}}
+    b.onclick=()=>calcPress(t);return b;
+  }));
+  calcShow();
+}
+function calcShow(res){$("cexpr").textContent=res===undefined?"":calcExpr;$("cres").textContent=res===undefined?(calcExpr||"0"):res}
+function calcPress(t){
+  const ops="+−×÷";
+  if(t==="C"){calcExpr="";return calcShow()}
+  if(t==="⌫"){calcExpr=calcExpr.slice(0,-1);return calcShow()}
+  if(t==="="){
+    const expr=calcExpr,res=calcEval(expr);calcShow(res);calcExpr=res==="Fehler"?"":res.replace(/\./g,"").replace(",",".");calcFresh=true;
+    if(me.q&&me.q.mode==="calc"&&(me.calcFails||0)<10&&expr.length>=6)readQuick(expr).then(enter).catch(()=>{me.calcFails=(me.calcFails||0)+1;save()});
+    return;
+  }
+  if(calcFresh&&!ops.includes(t)&&t!=="%")calcExpr="";calcFresh=false;
+  if(t==="%"){const m=/(\d+(?:\.\d+)?)$/.exec(calcExpr);if(m)calcExpr=calcExpr.slice(0,m.index)+String(Number(m[1])/100);return calcShow()}
+  if(t===",")t=".";
+  if(ops.includes(t)&&(calcExpr===""||ops.includes(calcExpr.slice(-1))))return;
+  if(calcExpr.length<30)calcExpr+=t;calcShow();
+}
+function calcEval(s){
+  const tok=s.match(/\d*\.?\d+|[+−×÷]/g);if(!tok||tok.join("")!==s)return "Fehler";
+  const out=[],st=[],pr={"+":1,"−":1,"×":2,"÷":2};
+  for(const t of tok){if(pr[t]){while(st.length&&pr[st[st.length-1]]>=pr[t])out.push(st.pop());st.push(t)}else out.push(Number(t))}
+  while(st.length)out.push(st.pop());
+  const v=[];for(const t of out){if(typeof t==="number"){v.push(t);continue}const b=v.pop(),a=v.pop();if(a===undefined)return "Fehler";v.push(t==="+"?a+b:t==="−"?a-b:t==="×"?a*b:a/b)}
+  const r=v[0];if(v.length!==1||!isFinite(r))return "Fehler";
+  return r.toLocaleString("de-DE",{maximumFractionDigits:8,useGrouping:false});
+}
+// Einstellen in Sicherheit
+function qView(){$("qmode").value=(me.q&&me.q.mode)||"pw";$("qform").hidden=true;$("qform").reset()}
+$("qmode").onchange=()=>{
+  const m=$("qmode").value;$("qdone").textContent="";
+  if(m==="pw"){if(me.q){delete me.q;save();$("qdone").textContent="Entsperren wieder nur mit Passwort."}$("qform").hidden=true;return}
+  $("qform").hidden=false;$("qform").dataset.mode=m;
+  $("q1").placeholder=m==="pin"?"Neue PIN (mind. 6 Ziffern)":"Geheime Rechnung, z. B. 4711×38";$("q2").placeholder="Nochmal eingeben";
+  $("q1").inputMode=$("q2").inputMode=m==="pin"?"numeric":"text";
+  $("qhelp").textContent=m==="pin"?"Mindestens 6 Ziffern. Je länger, desto sicherer.":"Die App sieht dann aus wie ein Taschenrechner. Tipp deine Rechnung ein und drück „=“, dann öffnet sie sich. Mindestens 6 Zeichen aus Ziffern und + − × ÷. Lange auf C drücken zeigt das Passwort-Feld.";
+};
+$("qform").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";$("qdone").textContent="";const button=e.submitter,m=$("qform").dataset.mode;button.disabled=true;
+  try{
+    const norm=s=>s.replace(/\s/g,"").replace(/[*xX]/g,"×").replace(/[\/:]/g,"÷").replace(/-/g,"−").replace(/,/g,".");
+    const c1=m==="pin"?$("q1").value.trim():norm($("q1").value),c2=m==="pin"?$("q2").value.trim():norm($("q2").value);
+    if(c1!==c2)throw new Error("Die beiden Eingaben sind nicht gleich.");
+    if(m==="pin"&&!/^\d{6,12}$/.test(c1))throw new Error("Die PIN braucht 6 bis 12 Ziffern.");
+    if(m==="calc"&&(!/^[0-9.+−×÷]{6,30}$/.test(c1)||!/[+−×÷]/.test(c1)||calcEval(c1)==="Fehler"))throw new Error("Die Rechnung braucht mindestens 6 Zeichen, Ziffern und ein Rechenzeichen, und muss rechenbar sein.");
+    const secret=await readKey($("qpw").value).catch(()=>{throw new Error("Das Passwort ist falsch.")});
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const locked=await crypto.subtle.encrypt({name:"AES-GCM",iv},await pinKey("q|"+c1,salt),enc.encode(JSON.stringify(secret)));
+    me.q={mode:m,salt:b64(salt),iv:b64(iv),locked:b64(locked)};save();$("qform").reset();$("qform").hidden=true;
+    $("qdone").textContent=m==="pin"?"PIN gespeichert. Beim nächsten Sperren kommt das Ziffernfeld.":"Rechner gespeichert. Beim nächsten Sperren sieht die App aus wie ein Taschenrechner.";
+  }catch(err){fail(err)}
+  button.disabled=false;
+};
 $("unlock").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";
   const wait=Math.ceil(((me.blockedUntil||0)-Date.now())/1000);
@@ -1307,7 +1423,8 @@ function page(name){
   if(name==="main"){paint($("setavatar"),me.id);$("setname").textContent=(me.profile||{}).n||"Kein Name";$("setid").textContent=me.id}
   if(name==="account"){showProfile();$("profiledone").textContent="";newPic=null;$("copy").textContent="Kopieren"}
   if(name==="privacy")fillBlocked();
-  if(name==="data")fillData();for(const el of document.querySelectorAll("[data-page]"))el.hidden=el.dataset.page!==name;$("error").textContent="";$("pwdone").textContent="";$("pwform").reset();scrollTo(0,0)}
+  if(name==="data")fillData();
+  if(name==="security"){qView();$("qdone").textContent=""}for(const el of document.querySelectorAll("[data-page]"))el.hidden=el.dataset.page!==name;$("error").textContent="";$("pwdone").textContent="";$("pwform").reset();scrollTo(0,0)}
 let sounder=null,buzzed=0;
 function buzz(chat){
   if(chat&&(me.muted||{})[chat])return;
@@ -2128,7 +2245,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 if(!window.crypto||!crypto.subtle)fail(new Error("Bitte über den https-Link öffnen."));
-else{me=load();if(me)look();show(me?"lock":"intro")}
+else{me=load();if(me)look();show(me?"lock":"intro");if(me)lockView()}
 </script>
 </body>
 </html>
