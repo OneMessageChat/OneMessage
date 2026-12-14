@@ -92,13 +92,19 @@ nav button[aria-current=page] .pill{background:color-mix(in srgb,var(--accent) 1
 select[data-sel]{font:inherit;font-size:.9rem;color:var(--accent);background:var(--card2);border:0;border-radius:10px;padding:8px}
 .demo input{width:100%;background:var(--card2);margin-bottom:14px}.demo code{display:block;margin-top:6px;font-size:.85rem;word-break:break-all;color:var(--accent)}
 body.cover main{visibility:hidden}
+.profile{text-align:center;margin:8px 0 18px}#mypic{position:relative;background:none;padding:0;border-radius:50%}
+.avatar.big{width:112px;height:112px;font-size:2.2rem}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.edit{position:absolute;right:0;bottom:0;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;border:3px solid var(--bg)}.edit .ic{width:18px;height:18px}
+#picdel{display:block;margin:10px auto 0;background:none;color:var(--muted);font-weight:400;font-size:.9rem;padding:4px}
+#nickbox{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}#nick{flex:1 1 100%;min-width:0;padding:8px 12px;font-size:.85rem;background:var(--card2)}#nicksave{padding:8px 12px;font-size:.8rem}
+.contact .sub{font-size:.78rem}
 #version{font-size:.72rem;opacity:.6}
 #error{color:var(--bad);text-align:center;font-size:.9rem;padding-top:8px}#error:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
 <main>
 <div id="error" role="alert"></div>
 
@@ -148,8 +154,14 @@ body.cover main{visibility:hidden}
 <details id="newgroup"><summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Neue Gruppe</summary>
 <form id="group" class="col"><input id="gname" placeholder="Name der Gruppe" maxlength="30" required autocomplete="off"><div id="gpick"></div><button class="main">Gruppe erstellen</button></form></details>
 <div id="contacts"></div></div>
-<div data-tab="me" hidden><h1>Meine ID</h1>
-<div class="card"><small>Deine ID</small><div id="myid"></div><button id="copy" type="button">Kopieren</button></div>
+<div data-tab="me" hidden><h1>Profil</h1>
+<div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
+<button id="picdel" type="button" hidden>Bild entfernen</button></div>
+<form id="profileform" class="col"><input id="myname" placeholder="Dein Name (freiwillig)" maxlength="30" autocomplete="off"><button class="main">Profil speichern</button></form>
+<p id="profiledone" role="status"></p>
+<p>Name und Bild gehen verschlüsselt nur an deine Kontakte. Der Server sieht sie nicht.</p>
+<h2>Deine ID</h2>
+<div class="card"><div id="myid"></div><button id="copy" type="button">Kopieren</button></div>
 <p>Schick diese ID an Freunde, damit sie dich finden.</p></div>
 <div data-tab="settings" hidden>
 <div data-page="main"><h1>Einstellungen</h1>
@@ -162,7 +174,7 @@ body.cover main{visibility:hidden}
 <button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<p style="text-align:center;font-size:.75rem">Version 19</p></div>
+<p style="text-align:center;font-size:.75rem">Version 20</p></div>
 <div data-page="privacy" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Privatsphäre</h1>
 <div class="group">
 <label class="row"><span>Unbekannte blockieren<br><small>Nur Leute aus deinen Kontakten erreichen dich.</small></span><input type="checkbox" role="switch" data-set="blockUnknown"></label>
@@ -210,13 +222,13 @@ body.cover main{visibility:hidden}
 <nav>
 <button type="button" data-go="chats" aria-current="page"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><i class="badge" id="total"></i></span>Chats</button>
 <button type="button" data-go="contacts"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>Kontakte</button>
-<button type="button" data-go="me"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg></span>Meine ID</button>
+<button type="button" data-go="me"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg></span>Profil</button>
 <button type="button" data-go="settings"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span>Einstellungen</button>
 </nav>
 </section>
 
 <section id="chat" hidden>
-<header><button id="back" aria-label="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><span class="avatar" id="peeravatar" aria-hidden="true"></span><div><h1 id="peer"></h1><details><summary id="safetytitle">Verschlüsselt · Prüfen</summary><span id="safety"></span><br><button id="verify" type="button">Als geprüft markieren</button>
+<header><button id="back" aria-label="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><span class="avatar" id="peeravatar" aria-hidden="true"></span><div><h1 id="peer"></h1><details><summary id="safetytitle">Verschlüsselt · Prüfen</summary><span id="safety"></span><span id="nickbox"><input id="nick" placeholder="Eigener Name für diesen Kontakt" maxlength="30" autocomplete="off"><button id="nicksave" type="button">Name speichern</button></span><br><button id="verify" type="button">Als geprüft markieren</button>
 <div id="gbox" hidden><div id="gmembers"></div><button id="gsave" type="button">Mitglieder speichern</button><button id="leave" type="button">Gruppe verlassen</button></div></details></div><select id="ttl" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></header>
 <div id="msgs" aria-live="polite"></div>
 <form id="send">
@@ -226,7 +238,7 @@ body.cover main{visibility:hidden}
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 19</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 20</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht löschen">
 <button id="delall" class="wide" type="button">Für alle löschen</button>
 <button id="delme" class="wide" type="button">Nur bei mir löschen</button>
@@ -384,14 +396,19 @@ function buzz(){
   }catch(e){}
 }
 const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+// Eigener Name geht vor, dann der Name aus dem Profil, sonst die ID.
+const who=id=>id===me.id?(me.profile||{}).n||id:(me.nick||{})[id]||((me.profiles||{})[id]||{}).n||id;
 function paint(a,key){
-  const group=(me.groups||{})[key];
-  a.className="avatar c"+[...key].reduce((s,c)=>s+c.charCodeAt(0),0)%6;
-  if(group)a.innerHTML=icon("users");else a.textContent=key.slice(0,2);
+  const group=(me.groups||{})[key],photo=key===me.id?(me.profile||{}).p:((me.profiles||{})[key]||{}).p;
+  a.className="avatar c"+[...key].reduce((s,c)=>s+c.charCodeAt(0),0)%6+(a.classList.contains("big")?" big":"");
+  if(group)a.innerHTML=icon("users");
+  else if(photo){const img=document.createElement("img");img.alt="";img.src=photo;a.replaceChildren(img)}
+  else a.textContent=[...who(key)].slice(0,2).join("").toUpperCase();
 }
 function entry(key,label){
   const b=document.createElement("button");b.className="contact";const a=document.createElement("span");
-  const group=(me.groups||{})[key];paint(a,key);const name=document.createElement("span");name.className="name";name.append(label||(group?group.name:key+((me.verified||{})[key]?" ✅":"")));b.append(a,name);
+  const group=(me.groups||{})[key];paint(a,key);const name=document.createElement("span");name.className="name";name.append(label||(group?group.name:who(key)+((me.verified||{})[key]?" ✅":"")));b.append(a,name);
+  if(!group&&!label&&who(key)!==key&&!(setting("preview")&&previews[key])){const t=document.createElement("small");t.className="sub";t.textContent=key;name.append(t)}
   // Vorschau nur im Arbeitsspeicher: Nach dem Sperren ist sie weg.
   if(setting("preview")&&previews[key]){const t=document.createElement("small");t.textContent=previews[key];name.append(t)}
   const n=(me.unread||{})[key];if(n){const x=document.createElement("span");x.className="badge";x.textContent=n;b.append(x)}
@@ -407,11 +424,12 @@ function list(){
   const picked=new Set([...document.querySelectorAll("#gpick input:checked")].map(x=>x.value));
   $("gpick").replaceChildren(...all.map(id=>{
     const row=document.createElement("label"),box=document.createElement("input");row.className="row";box.type="checkbox";box.value=id;box.checked=picked.has(id);
-    row.append(id,box);return row;
+    row.append(who(id),box);return row;
   }));
 }
 function markChat(id){if(!(me.chats||{})[id]){me.chats={...me.chats,[id]:true};save()}}
 function tab(name){
+  if(name==="me"){showProfile();$("profiledone").textContent="";newPic=null}
   for(const el of document.querySelectorAll("[data-tab]"))el.hidden=el.dataset.tab!==name;
   for(const el of document.querySelectorAll("[data-go]"))el.toggleAttribute("aria-current",false),el.dataset.go===name&&el.setAttribute("aria-current","page");
   if(name==="settings")page("main");
@@ -474,10 +492,10 @@ async function chat(target){
   me.unread={...me.unread,[target]:0};delete previews[target];save();
   const peers=await Promise.all((group?group.members.filter(x=>x!==me.id):[target]).map(pair));
   open={id:target,gid:group?target:null,peers,seen:new Set(),bubbles:new Map()};
-  paint($("peeravatar"),target);$("peer").textContent=group?group.name:target+((me.verified||{})[target]?" ✅":"");$("verify").hidden=!!group;
+  paint($("peeravatar"),target);$("peer").textContent=group?group.name:who(target)+((me.verified||{})[target]?" ✅":"");$("nickbox").hidden=!!group;$("nick").value=(me.nick||{})[target]||"";$("verify").hidden=!!group;
   $("verify").textContent=(me.verified||{})[target]?"Prüfung entfernen":"Als geprüft markieren";$("msgs").replaceChildren();
   if(group){
-    $("leave").textContent="Gruppe verlassen";$("safetytitle").textContent="Verschlüsselt · Mitglieder";$("safety").textContent=group.members.join(", ");
+    $("leave").textContent="Gruppe verlassen";$("safetytitle").textContent="Verschlüsselt · Mitglieder";$("safety").textContent=group.members.map(who).join(", ");
   }else{
     const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode([me.pub,me.contacts[target]].sort().join(""))));
     $("safetytitle").textContent="Verschlüsselt · Prüfen";
@@ -495,7 +513,7 @@ function groupTools(group){
   const ids=[...new Set([...group.members,...Object.keys(me.contacts)])].filter(x=>x!==me.id);
   $("gmembers").replaceChildren(...(admin?ids:[]).map(id=>{
     const row=document.createElement("label"),box=document.createElement("input");row.className="row";box.type="checkbox";box.value=id;box.checked=group.members.includes(id);
-    row.append(id,box);return row;
+    row.append(who(id),box);return row;
   }));
 }
 // Änderung an alle Betroffenen schicken (ohne Selbstlöschen).
@@ -538,23 +556,58 @@ $("group").onsubmit=async e=>{
 $("verify").onclick=()=>{
   if(!open||open.gid)return;const id=open.id,done=!(me.verified||{})[id];
   me.verified={...me.verified,[id]:done};save();
-  $("peer").textContent=id+(done?" ✅":"");$("verify").textContent=done?"Prüfung entfernen":"Als geprüft markieren";
+  $("peer").textContent=who(id)+(done?" ✅":"");$("verify").textContent=done?"Prüfung entfernen":"Als geprüft markieren";
 };
 $("back").onclick=()=>{closeSheet();home();if(recorder)recorder.stop()};
 $("ttl").onchange=()=>{if(open){me.ttl={...me.ttl,[open.id]:$("ttl").value};save()}};
+function showProfile(){paint($("myavatar"),me.id);$("myname").value=(me.profile||{}).n||"";$("picdel").hidden=!(me.profile||{}).p}
+let newPic=null;
+async function avatarPhoto(file){
+  const img=await createImageBitmap(file,{imageOrientation:"from-image"}),s=Math.min(img.width,img.height),cv=document.createElement("canvas");
+  cv.width=cv.height=256;cv.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+  return cv.toDataURL("image/jpeg",.7);
+}
+$("mypic").onclick=()=>{picking=Date.now();$("picfile").click()};
+$("picfile").onchange=async()=>{
+  picking=0;const f=$("picfile").files[0];$("picfile").value="";if(!f)return;
+  try{newPic=await avatarPhoto(f);const img=document.createElement("img");img.alt="";img.src=newPic;$("myavatar").replaceChildren(img);$("picdel").hidden=false;$("profiledone").textContent="Zum Übernehmen auf „Profil speichern“ tippen."}catch(err){fail(err)}
+};
+$("picdel").onclick=()=>{newPic="";$("myavatar").textContent=[...($("myname").value||me.id)].slice(0,2).join("").toUpperCase();$("picdel").hidden=true;$("profiledone").textContent="Zum Übernehmen auf „Profil speichern“ tippen."};
+$("profileform").onsubmit=async e=>{
+  e.preventDefault();const button=e.submitter;button.disabled=true;$("error").textContent="";
+  const old=me.profile||{};
+  me.profile={n:$("myname").value.trim().slice(0,30),p:newPic===null?old.p||"":newPic,v:randomId()};newPic=null;save();showProfile();
+  // Gleich an alle schicken, mit denen schon geschrieben wurde.
+  let n=0;
+  for(const id of Object.keys(me.contacts).filter(x=>(me.chats||{})[x]||Object.values(me.groups||{}).some(g=>g.members.includes(x)))){
+    try{await shareProfile(await pair(id));n++}catch{}
+  }
+  $("profiledone").textContent="Gespeichert"+(n?" und an "+n+(n===1?" Kontakt":" Kontakte")+" geschickt.":".");
+  button.disabled=false;list();
+};
+$("nicksave").onclick=()=>{
+  if(!open||open.gid)return;const v=$("nick").value.trim().slice(0,30);
+  me.nick={...me.nick};if(v)me.nick[open.id]=v;else delete me.nick[open.id];save();
+  paint($("peeravatar"),open.id);$("peer").textContent=who(open.id)+((me.verified||{})[open.id]?" ✅":"");
+};
 $("copy").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>{$("copy").textContent="Kopiert ✓"},()=>{});
-async function send(peer,plain){
+async function send(peer,plain,quiet){
   const iv=crypto.getRandomValues(new Uint8Array(12));
   const box=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode(peer.room+"|"+mySid)},peer.key,enc.encode("\u0000from:"+me.id+"\n"+plain)));
   let bin="";for(let i=0;i<box.length;i+=32768)bin+=String.fromCharCode(...box.subarray(i,i+32768));
   await api("send_message",{...auth(),p_peer:peer.sid,p_iv:b64(iv),p_data:btoa(bin)});
-  pushCall({...auth(),p_peer:peer.sid}).catch(()=>{});
+  if(!quiet)pushCall({...auth(),p_peer:peer.sid}).catch(()=>{});
+}
+async function shareProfile(peer){
+  const pr=me.profile;if(!pr||!pr.v||(me.profileSent||{})[peer.id]===pr.v)return;
+  await send(peer,PROFILE+JSON.stringify({n:pr.n||"",p:pr.p||""}),true);
+  me.profileSent={...me.profileSent,[peer.id]:pr.v};save();
 }
 async function post(c,content){
   // Löschzeit und Gruppenangaben reisen verschlüsselt mit der Nachricht.
   const ttl=Number($("ttl").value);
   const plain=(ttl?"\u0000ttl:"+ttl+"\n":"")+(c.gid?groupHead(c.gid,randomId()):"")+content;
-  for(const peer of c.peers)await send(peer,plain);
+  for(const peer of c.peers){await shareProfile(peer);await send(peer,plain)}
   poll();
 }
 // Das Foto wird neu gezeichnet: Es bleiben nur die Bildpunkte, keine Metadaten.
@@ -647,7 +700,17 @@ async function read(peer,m){
     try{group=JSON.parse(text.slice(GROUP.length,end))}catch{return null}
     text=text.slice(end+1);
   }
-  return {text,ttl,group,from};
+  let profile=null;
+  if(!group&&text.startsWith(PROFILE)){
+    try{const x=JSON.parse(text.slice(PROFILE.length));profile={n:typeof x.n==="string"?x.n.replace(/[\u0000-\u001f]/g,"").slice(0,30):"",
+      p:typeof x.p==="string"&&x.p.length<80000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.p)?x.p:""}}catch{return null}
+  }
+  return {text,ttl,group,from,profile};
+}
+const PROFILE="\u0000profile:";
+function learnProfile(id,x){
+  const old=(me.profiles||{})[id]||{};if(old.n===x.n&&old.p===x.p)return false;
+  me.profiles={...me.profiles,[id]:x};save();return true;
 }
 // Neue Gruppe nur annehmen, wenn Absender und ich Mitglied sind.
 // Änderungen gelten nur vom Ersteller, oder wenn jemand sich selbst austrägt.
@@ -698,6 +761,7 @@ async function scan(){
         if(m.sender!==sid)continue;
         const r=await read(peer,m);
         if(!r)continue;
+        if(r.profile){changed=learnProfile(id,r.profile)||changed;continue}
         if(r.group){
           changed=learnGroup(r.group,id)||changed;
           const g=(me.groups||{})[r.group.g];
@@ -742,7 +806,7 @@ function show_message(c,m,r){
     }else if(r.text.startsWith(VOICE+"data:audio/wav;base64,")){
       const a=document.createElement("audio");a.controls=true;a.src=r.text.slice(VOICE.length);el.append(a);
     }else el.textContent=r.text;
-    time.textContent=(c.gid&&m.sender!==mySid?c.peers.find(x=>x.sid===m.sender)?.id+" · ":"")+new Date(m.created_at).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(r.ttl?" · ⏱":"");
+    time.textContent=(c.gid&&m.sender!==mySid?who(c.peers.find(x=>x.sid===m.sender)?.id||"?")+" · ":"")+new Date(m.created_at).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(r.ttl?" · ⏱":"");
     el.append(time);c.bubbles.set(key,el);
     const later=[...$("msgs").children].find(x=>Number(x.dataset.id)>m.id);
     $("msgs").insertBefore(el,later||null);$("msgs").scrollTop=$("msgs").scrollHeight;
@@ -766,6 +830,7 @@ async function fetchNew(){
       if(c.seen.has(m.iv)||(me.hidden||[]).includes(m.id))continue;
       const r=await read(peer,m);
       if(open!==c)return;
+      if(r&&r.profile){c.seen.add(m.iv);if(m.sender!==mySid&&learnProfile(peer.id,r.profile)&&!c.gid){paint($("peeravatar"),c.id);$("peer").textContent=who(c.id)+((me.verified||{})[c.id]?" ✅":"")}continue}
       if(!r||(c.gid?!r.group||r.group.g!==c.gid:!!r.group))continue;
       c.seen.add(m.iv);
       if(m.id>((me.seenMax||{})[c.id]||0)){if(m.sender!==mySid)buzz();me.seenMax={...me.seenMax,[c.id]:m.id};save()}
