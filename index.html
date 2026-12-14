@@ -177,15 +177,6 @@ html[data-compact=true] #chats .contact,html[data-compact=true] #contacts .conta
 <details id="newgroup"><summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Neue Gruppe</summary>
 <form id="group" class="col"><input id="gname" placeholder="Name der Gruppe" maxlength="30" required autocomplete="off"><div id="gpick"></div><button class="main">Gruppe erstellen</button></form></details>
 <div id="contacts"></div></div>
-<div data-tab="me" hidden><h1>Profil</h1>
-<div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
-<button id="picdel" type="button" hidden>Bild entfernen</button></div>
-<form id="profileform" class="col"><input id="myname" placeholder="Dein Name (freiwillig)" maxlength="30" autocomplete="off"><button class="main">Profil speichern</button></form>
-<p id="profiledone" role="status"></p>
-<p>Name und Bild gehen verschlüsselt nur an deine Kontakte. Der Server sieht sie nicht.</p>
-<h2>Deine ID</h2>
-<div class="card"><div id="myid"></div><button id="copy" type="button">Kopieren</button></div>
-<p>Schick diese ID an Freunde, damit sie dich finden.</p></div>
 <div data-tab="settings" hidden>
 <div data-page="main"><h1>Einstellungen</h1>
 <button class="row nav me" type="button" data-open="account"><span class="avatar" id="setavatar"></span><span><b id="setname"></b><br><small id="setid"></small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
@@ -199,12 +190,17 @@ html[data-compact=true] #chats .contact,html[data-compact=true] #contacts .conta
 <button class="row nav" type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden<br><small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<p style="text-align:center;font-size:.75rem">Version 25</p></div>
-<div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Konto</h1>
-<div class="group">
-<button class="row nav" type="button" id="toprofile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Profil bearbeiten<br><small>Name und Bild für deine Kontakte</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<div class="row"><span>Deine ID<br><small id="accid"></small></span><button id="copy2" type="button" class="mini">Kopieren</button></div>
-</div>
+<p style="text-align:center;font-size:.75rem">Version 26</p></div>
+<div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
+<div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
+<button id="picdel" type="button" hidden>Bild entfernen</button></div>
+<form id="profileform" class="col"><input id="myname" placeholder="Dein Name (freiwillig)" maxlength="30" autocomplete="off"><button class="main">Profil speichern</button></form>
+<p id="profiledone" role="status"></p>
+<p>Name und Bild gehen verschlüsselt nur an deine Kontakte. Der Server sieht sie nicht.</p>
+<h2>Deine ID</h2>
+<div class="card"><div id="myid"></div><button id="copy" type="button">Kopieren</button></div>
+<p>Schick diese ID an Freunde, damit sie dich finden.</p>
+<h2>Sicherheit</h2>
 <h2>Passwort ändern</h2>
 <form id="pwform" class="col"><input id="pwold" type="password" placeholder="Altes Passwort" required autocomplete="current-password"><input id="pw1" type="password" placeholder="Neues Passwort (mind. 8 Zeichen)" minlength="8" required autocomplete="new-password"><input id="pw2" type="password" placeholder="Neues Passwort wiederholen" minlength="8" required autocomplete="new-password"><button class="main">Passwort ändern</button></form>
 <p id="pwdone" role="status"></p>
@@ -234,7 +230,7 @@ html[data-compact=true] #chats .contact,html[data-compact=true] #contacts .conta
 <div class="group">
 <label class="row"><span>Automatisch sperren<br><small>Nach dem Verlassen der App.</small></span><select data-sel="lockAfter"><option value="0">Sofort</option><option value="60">Nach 1 Min</option><option value="300">Nach 5 Min</option><option value="900">Nach 15 Min</option><option value="-1">Nie</option></select></label>
 </div>
-<p>Dein Passwort änderst du unter Konto.</p>
+<p>Dein Passwort änderst du unter Profil und Konto, ganz oben.</p>
 </div>
 <div data-page="notify" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Mitteilungen</h1>
 <div class="group">
@@ -292,7 +288,6 @@ html[data-compact=true] #chats .contact,html[data-compact=true] #contacts .conta
 <nav>
 <button type="button" data-go="chats" aria-current="page"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><i class="badge" id="total"></i></span>Chats</button>
 <button type="button" data-go="contacts"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>Kontakte</button>
-<button type="button" data-go="me"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg></span>Profil</button>
 <button type="button" data-go="settings"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span>Einstellungen</button>
 </nav>
 </section>
@@ -321,7 +316,7 @@ html[data-compact=true] #chats .contact,html[data-compact=true] #contacts .conta
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 25</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 26</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
@@ -1292,7 +1287,7 @@ const setting=key=>key==="lockAfter"?me.lockAfter??(me.autolock===false?"-1":"0"
 function look(){const r=document.documentElement;r.dataset.accent=setting("accent");r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
 function page(name){
   if(name==="main"){paint($("setavatar"),me.id);$("setname").textContent=(me.profile||{}).n||"Kein Name";$("setid").textContent=me.id}
-  if(name==="account")$("accid").textContent=me.id;
+  if(name==="account"){showProfile();$("profiledone").textContent="";newPic=null;$("copy").textContent="Kopieren"}
   if(name==="privacy")fillBlocked();
   if(name==="data")fillData();for(const el of document.querySelectorAll("[data-page]"))el.hidden=el.dataset.page!==name;$("error").textContent="";$("pwdone").textContent="";$("pwform").reset();scrollTo(0,0)}
 let sounder=null,buzzed=0;
@@ -1563,8 +1558,6 @@ $("reportform").onsubmit=async e=>{
   }catch(err){fail(err)}
   button.disabled=false;
 };
-$("toprofile").onclick=()=>tab("me");
-$("copy2").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>{$("copy2").textContent="Kopiert ✓"},()=>{});
 $("delform").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";const button=e.submitter;
   if(button.textContent!=="Wirklich löschen?"){button.textContent="Wirklich löschen?";return}
