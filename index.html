@@ -108,13 +108,21 @@ body.cover main{visibility:hidden}
 .nav.me{margin:0 0 14px;gap:14px}.nav.me>.avatar{width:56px;height:56px;flex:none}#setid{font-family:ui-monospace,monospace;letter-spacing:.08em}
 .mini{padding:8px 12px;font-size:.85rem;background:var(--card2);color:var(--accent)}
 #blockedlist:empty::before{content:"Niemand blockiert.";display:block;padding:14px 16px;color:var(--muted)}
+#reacts{display:flex;justify-content:space-between;background:var(--card);border-radius:999px;padding:4px;margin-bottom:8px}#reacts button{background:none;font-size:1.5rem;padding:6px 8px;border-radius:50%}#reacts button.on{background:var(--card2)}
+#msginfo{font-size:.85rem;text-align:center;margin:4px 0 6px}#msginfo:empty{display:none}
+#replybtn{display:flex;align-items:center;justify-content:center;gap:8px}
+.quote{border-left:3px solid var(--accent);background:rgba(255,255,255,.07);border-radius:8px;padding:4px 8px;margin:2px 0 6px;font-size:.85rem;cursor:pointer}.quote b{display:block;color:var(--accent);font-size:.78rem}
+.msg .rx{display:inline-block;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:.85rem}
+.tick{margin-left:3px;letter-spacing:-.25em}.tick.read{color:var(--accent);filter:brightness(1.4)}
+#replybar{display:flex;align-items:center;gap:8px;margin:0 -20px;padding:8px 14px 0;border-top:1px solid var(--line)}#replybar>div{flex:1;min-width:0;border-left:3px solid var(--accent);padding-left:8px;font-size:.85rem;color:var(--muted)}#replybar b{display:block;color:var(--accent);font-size:.8rem}#replytext{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#replyx{background:none;padding:6px 10px}
+#reporttext{width:100%;min-height:140px;font:inherit;color:inherit;background:var(--card);border:0;border-radius:14px;padding:14px;resize:vertical}
 #version{font-size:.72rem;opacity:.6}
 #error{color:var(--bad);text-align:center;font-size:.9rem;padding-top:8px}#error:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M4 12h3M17 12h3M5 18l2.5-1.5M19 18l-2.5-1.5M5 6l2.5 2M19 6l-2.5 2"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 7 4 12l6 5M4 12h10a6 6 0 0 1 6 6"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
 <main>
 <div id="error" role="alert"></div>
 
@@ -183,10 +191,10 @@ body.cover main{visibility:hidden}
 <button class="row nav" type="button" data-open="chats"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Chats<br><small>Selbstlöschen, Fotos, Stimme</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 <button class="row nav" type="button" data-open="look"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Darstellung<br><small>Farbe, Schrift, Hintergrund</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 <button class="row nav" type="button" data-open="data"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span>Daten und Speicher<br><small>Was auf diesem Gerät liegt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden<br><small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<p style="text-align:center;font-size:.75rem">Version 22</p></div>
+<p style="text-align:center;font-size:.75rem">Version 23</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Konto</h1>
 <div class="group">
 <button class="row nav" type="button" id="toprofile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Profil bearbeiten<br><small>Name und Bild für deine Kontakte</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
@@ -206,6 +214,7 @@ body.cover main{visibility:hidden}
 <label class="row"><span>Vorschau in der Chatliste<br><small>Aus: Nur der Zähler, kein Text.</small></span><input type="checkbox" role="switch" data-set="preview"></label>
 <label class="row"><span>Beim App-Wechsel verdecken<br><small>Versteckt den Inhalt, soweit das Handy es zulässt.</small></span><input type="checkbox" role="switch" data-set="cover"></label>
 </div>
+<div class="group"><label class="row"><span>Lesebestätigungen senden<br><small>Aus: Andere sehen nicht, wann du gelesen hast.</small></span><input type="checkbox" role="switch" data-set="readReceipts"></label></div>
 <h2>Blockierte Kontakte</h2>
 <div id="blockedlist" class="group"></div>
 </div>
@@ -248,6 +257,11 @@ body.cover main{visibility:hidden}
 <div class="group acts"><button id="clearall" type="button">Alle Chats auf diesem Gerät leeren</button></div>
 <p id="datanote"></p>
 </div>
+<div data-page="report" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Fehler melden</h1>
+<p>Beschreib kurz, was nicht geklappt hat. Die Meldung geht <b>unverschlüsselt</b> an den Entwickler, also bitte keine privaten Nachrichten oder Passwörter hineinschreiben.</p>
+<form id="reportform" class="col"><textarea id="reporttext" maxlength="2000" minlength="3" required placeholder="Was ist passiert?"></textarea><label class="row"><span>Technische Infos mitsenden<br><small>App-Version und Browser, keine Chats.</small></span><input type="checkbox" role="switch" id="reportinfo" checked></label><button class="main">Meldung senden</button></form>
+<p id="reportdone" role="status"></p>
+</div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
 <h2>Probier es aus</h2>
@@ -283,6 +297,7 @@ body.cover main{visibility:hidden}
 <p id="infonote"></p>
 </div>
 <div id="msgs" aria-live="polite"></div>
+<div id="replybar" hidden><div><b id="replywho"></b><span id="replytext"></span></div><button id="replyx" type="button" aria-label="Antwort abbrechen">✕</button></div>
 <form id="send">
 <button id="attach" type="button" aria-label="Foto senden"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></button><input id="file" type="file" accept="image/*" hidden>
 <input id="text" placeholder="Nachricht" maxlength="500" autocomplete="off">
@@ -290,8 +305,11 @@ body.cover main{visibility:hidden}
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 22</p>
-<div id="sheet" hidden role="dialog" aria-label="Nachricht löschen">
+<p style="text-align:center;font-size:.75rem" id="version">Version 23</p>
+<div id="sheet" hidden role="dialog" aria-label="Nachricht">
+<div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
+<p id="msginfo"></p>
+<button id="replybtn" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg> Antworten</button>
 <button id="delall" class="wide" type="button">Für alle löschen</button>
 <button id="delme" class="wide" type="button">Nur bei mir löschen</button>
 <button id="delcancel" class="wide" type="button">Abbrechen</button>
@@ -1245,7 +1263,7 @@ function notice(key,m,r){
   if(m.id<=((me.seenMax||{})[key]||0))return false;
   me.unread={...me.unread,[key]:((me.unread||{})[key]||0)+1};previews[key]=preview(r);return true;
 }
-const DEFAULTS={requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
+const DEFAULTS={readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
 const setting=key=>key==="lockAfter"?me.lockAfter??(me.autolock===false?"-1":"0"):me[key]??DEFAULTS[key];
 function look(){const r=document.documentElement;r.dataset.accent=setting("accent");r.style.fontSize=setting("font")+"%"}
 function page(name){
@@ -1431,7 +1449,7 @@ $("verify").onclick=()=>{
   me.verified={...me.verified,[id]:done};save();
   $("peer").textContent=who(id)+(done?" ✅":"");$("verify").textContent=done?"Prüfung entfernen":"Als geprüft markieren";
 };
-$("back").onclick=()=>{if(!$("info").hidden)return info(false);closeSheet();home();if(recorder)recorder.stop()};
+$("back").onclick=()=>{if(!$("info").hidden)return info(false);$("replybar").hidden=true;closeSheet();home();if(recorder)recorder.stop()};
 $("ttl").onchange=()=>{if(open){me.ttl={...me.ttl,[open.id]:$("ttl").value};save()}};
 function showProfile(){paint($("myavatar"),me.id);$("myname").value=(me.profile||{}).n||"";$("picdel").hidden=!(me.profile||{}).p}
 let newPic=null;
@@ -1507,6 +1525,15 @@ $("clearall").onclick=async()=>{
   try{await tx("msgs","readwrite",o=>o.clear());me.unread={};save();list();$("datanote").textContent="Alle Chats auf diesem Gerät geleert."}catch(err){fail(err)}
   $("clearall").textContent="Alle Chats auf diesem Gerät leeren";fillData();
 };
+$("reportform").onsubmit=async e=>{
+  e.preventDefault();$("error").textContent="";$("reportdone").textContent="";const button=e.submitter;button.disabled=true;
+  try{
+    const info=$("reportinfo").checked?($("version").textContent+" | "+navigator.userAgent).slice(0,450):"";
+    await api("report_bug",{...auth(),p_text:$("reporttext").value.trim(),p_info:info});
+    $("reporttext").value="";$("reportdone").textContent="Danke! Die Meldung ist angekommen.";
+  }catch(err){fail(err)}
+  button.disabled=false;
+};
 $("toprofile").onclick=()=>tab("me");
 $("copy2").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>{$("copy2").textContent="Kopiert ✓"},()=>{});
 $("delform").onsubmit=async e=>{
@@ -1530,6 +1557,14 @@ async function send(peer,plain,quiet){
   await api("send_message",{...auth(),p_peer:peer.sid,p_iv:iv,p_data:body+"=".repeat((4-body.length%4)%4)});
   if(!quiet)pushCall({...auth(),p_peer:peer.sid}).catch(()=>{});
 }
+function setReact(chat,id,who_,e){
+  const all={...me.reacts},c={...all[chat]},one={...c[id]};
+  if(e)one[who_]=e;else delete one[who_];
+  c[id]=one;all[chat]=c;
+  // Nur die letzten 300 Nachrichten pro Chat merken.
+  const keys=Object.keys(c);if(keys.length>300)for(const k of keys.slice(0,keys.length-300))delete c[k];
+  me.reacts=all;save();
+}
 async function shareProfile(peer){
   const pr=me.profile;if(!pr||!pr.v||(me.profileSent||{})[peer.id]===pr.v)return;
   await send(peer,PROFILE+JSON.stringify({n:pr.n||"",p:pr.p||""}),true);
@@ -1540,7 +1575,8 @@ async function post(c,content){
   if(!c.gid&&setting("requireVerify")&&!(me.verified||{})[c.id])throw new Error("Prüfe zuerst die Sicherheitsnummer: Oben auf den Namen tippen.");
   // Löschzeit und Gruppenangaben reisen verschlüsselt mit der Nachricht.
   const ttl=Number($("ttl").value);
-  const plain=(ttl?"\u0000ttl:"+ttl+"\n":"")+(c.gid?groupHead(c.gid,randomId()):"")+content;
+  const rp=c.reply;c.reply=null;$("replybar").hidden=true;
+  const plain=(ttl?"\u0000ttl:"+ttl+"\n":"")+(c.gid?groupHead(c.gid,randomId()):"")+(rp?REPLY+JSON.stringify(rp)+"\n":"")+content;
   for(const peer of c.peers){await shareProfile(peer).catch(()=>{});await send(peer,plain)}
   poll();
 }
@@ -1636,13 +1672,23 @@ function parse(text){
     try{group=JSON.parse(text.slice(GROUP.length,end))}catch{return null}
     text=text.slice(end+1);
   }
+  let reply=null,react=null;
+  if(text.startsWith(REPLY)){
+    const end=text.indexOf("\n");
+    try{const x=JSON.parse(text.slice(REPLY.length,end));if(typeof x.id==="string"&&x.id.length<40)reply={id:x.id,t:String(x.t||"").slice(0,100),w:/^[A-Z0-9]{8}$/.test(x.w)?x.w:""}}catch{}
+    text=text.slice(end+1);
+  }else if(text.startsWith(REACT)){
+    try{const x=JSON.parse(text.slice(REACT.length));if(typeof x.id==="string"&&x.id.length<40&&(x.e===""||EMOJI.includes(x.e)))react={id:x.id,e:x.e}}catch{}
+    if(!react)return null;
+  }
   let profile=null;
   if(!group&&text.startsWith(PROFILE)){
     try{const x=JSON.parse(text.slice(PROFILE.length));profile={n:typeof x.n==="string"?x.n.replace(/[\u0000-\u001f]/g,"").slice(0,30):"",
       p:typeof x.p==="string"&&x.p.length<80000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.p)?x.p:""}}catch{return null}
   }
-  return {text,ttl,group,from,profile};
+  return {text,ttl,group,from,profile,reply,react};
 }
+const REPLY="\u0000reply:",REACT="\u0000react:",EMOJI=["👍","❤️","😂","😮","😢","🙏"];
 const PROFILE="\u0000profile:";
 function learnProfile(id,x){
   const old=(me.profiles||{})[id]||{};if(old.n===x.n&&old.p===x.p)return false;
@@ -1664,7 +1710,7 @@ async function ingest(peer,m){
   }
   const r=text===null?null:parse(text);
   if(!r||(m.sender!==mySid&&r.from&&r.from!==peer.id))return null;
-  const rec={mid:m.id,chat:r.group?r.group.g:peer.id,peer:peer.id,mine:m.sender===mySid,text:r.text,ttl:r.ttl,gmid:r.group?r.group.mid:null,at:m.created_at,olm:isOlm(m)};
+  const rec={mid:m.id,chat:r.group?r.group.g:peer.id,peer:peer.id,mine:m.sender===mySid,text:r.text,ttl:r.ttl,gmid:r.group?r.group.mid:null,at:m.created_at,olm:isOlm(m),reply:r.reply};
   return {rec,r,out};
 }
 // Neue Gruppe nur annehmen, wenn Absender und ich Mitglied sind.
@@ -1707,13 +1753,16 @@ async function discover(sid){
 }
 // Holt alles Neue von einem Kontakt, öffnet es und legt es im Verlauf ab.
 async function pull(peer){
-  let changed=false;
+  let changed=false;const arrived=[];
   for(const m of await api("get_messages",{...auth(),p_peer:peer.sid,p_after:(me.rx||{})[peer.id]||0})){
     if(!priv)break;
     const got=(me.hidden||[]).includes(m.id)?null:await ingest(peer,m);
     // Profil-Nachrichten und Blockierte kommen nicht in den Verlauf.
-    if(got&&(got.r.profile||(!got.rec.mine&&(me.blocked||{})[peer.id]))){
+    if(got&&!got.rec.mine)arrived.push(m.id);
+    if(got&&(got.r.profile||got.r.react||(!got.rec.mine&&(me.blocked||{})[peer.id]))){
       if(got.r.profile&&!got.rec.mine&&learnProfile(peer.id,got.r.profile))changed=true;
+      const g=got.r.group&&(me.groups||{})[got.r.group.g];
+      if(got.r.react&&!got.rec.mine&&!(me.blocked||{})[peer.id]&&(!got.r.group||g&&g.members.includes(peer.id))){setReact(got.rec.chat,got.r.react.id,peer.id,got.r.react.e);changed=true}
       if(got.out)await tx("out","readwrite",o=>o.delete(got.out));
     }else if(got){
       const {rec,r}=got;
@@ -1727,6 +1776,7 @@ async function pull(peer){
     }
     me.rx={...me.rx,[peer.id]:m.id};save();
   }
+  if(arrived.length)api("mark_seen",{...auth(),p_msgs:arrived,p_read:false}).catch(()=>{});
   return changed;
 }
 async function scan(){
@@ -1752,8 +1802,37 @@ $("msgs").onclick=e=>{
   if(e.target.tagName==="AUDIO")return;
   const el=e.target.closest(".msg");if(!el)return closeSheet();
   selected=el;$("delall").hidden=!el.classList.contains("me");$("sheet").hidden=false;
+  const mineR=(((me.reacts||{})[open.id]||{})[el.key]||{})[me.id];
+  for(const b of document.querySelectorAll("[data-react]"))b.classList.toggle("on",b.dataset.react===mineR);
+  const fmt=d=>new Date(d).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  let t="";
+  if(el.rec&&el.rec.mine){
+    const cs=[...el.copies.values()],n=cs.length,dv=cs.filter(x=>x.dv),rd=cs.filter(x=>x.rd);
+    t="Gesendet "+fmt(el.rec.at);
+    if(n>1)t+=" · Angekommen bei "+dv.length+" von "+n+" · Gelesen von "+rd.length+" von "+n;
+    else t+=dv.length?" · Angekommen "+fmt(dv[0].dv):" · Noch nicht angekommen";
+    if(n===1&&rd.length)t+=" · Gelesen "+fmt(rd[0].rd);
+  }else if(el.rec)t="Empfangen "+fmt(el.rec.at)+(el.rec.olm?" · Eigener Schlüssel 🔑":"");
+  $("msginfo").textContent=t;
 };
 $("delcancel").onclick=closeSheet;
+const snippet=el=>{const r=el.rec;if(!r)return "";if(r.text.startsWith(PHOTO))return "📷 Foto";if(r.text.startsWith(VOICE))return "🎤 Sprachnachricht";return r.text.slice(0,100)};
+$("replybtn").onclick=()=>{
+  const el=selected,c=open;if(!el||!c)return;closeSheet();
+  c.reply={id:el.key,t:snippet(el),w:el.rec.mine?me.id:el.rec.peer};
+  $("replywho").textContent=el.rec.mine?"Du":who(el.rec.peer);$("replytext").textContent=c.reply.t;$("replybar").hidden=false;$("text").focus();
+};
+$("replyx").onclick=()=>{if(open)open.reply=null;$("replybar").hidden=true};
+for(const b of document.querySelectorAll("[data-react]"))b.onclick=async()=>{
+  const el=selected,c=open;if(!el||!c)return;closeSheet();
+  const mine=(((me.reacts||{})[c.id]||{})[el.key]||{})[me.id],e=mine===b.dataset.react?"":b.dataset.react;
+  setReact(c.id,el.key,me.id,e);decorate(c,el);
+  try{
+    if(!c.gid&&(me.blocked||{})[c.id])throw new Error("Du hast diesen Kontakt blockiert.");
+    const plain=(c.gid?groupHead(c.gid,randomId()):"")+REACT+JSON.stringify({id:el.key,e});
+    for(const peer of c.peers)await send(peer,plain,true);
+  }catch(err){fail(err)}
+};
 // "Nur bei mir löschen" entfernt den Eintrag aus dem Verlauf auf diesem Gerät.
 $("delme").onclick=async()=>{
   const el=selected;if(!el)return;closeSheet();
@@ -1763,6 +1842,18 @@ $("delall").onclick=async()=>{
   const el=selected;if(!el)return;closeSheet();
   try{await api("delete_messages",{...auth(),p_msgs:[...el.copies.keys()]});await delMsgs([...el.copies.keys()]);el.remove()}catch(err){fail(err)}
 };
+// Haken und Reaktionen an einer Blase auffrischen.
+function decorate(c,el){
+  const t=el.querySelector(".tick");
+  if(t){const cs=[...el.copies.values()],rd=cs.length&&cs.every(x=>x.rd),dv=cs.length&&cs.every(x=>x.dv);
+    t.textContent=dv||rd?"✓✓":"✓";t.classList.toggle("read",!!rd);t.title=rd?"Gelesen":dv?"Angekommen":"Gesendet"}
+  const rs=((me.reacts||{})[c.id]||{})[el.key]||{},counts={};
+  for(const e of Object.values(rs))counts[e]=(counts[e]||0)+1;
+  let box=el.querySelector(".rx");const txt=Object.entries(counts).map(([e,n])=>n>1?e+n:e).join(" ");
+  if(!txt){box&&box.remove();return}
+  if(!box){box=document.createElement("span");box.className="rx";el.append(box)}
+  if(box.textContent!==txt)box.textContent=txt;
+}
 function dropCopy(el,id){el.copies.delete(id);delMsgs([id]).catch(()=>{});if(!el.copies.size){el.remove()}}
 function show_message(c,rec){
   const key=rec.gmid||"m"+rec.mid;
@@ -1775,10 +1866,13 @@ function show_message(c,rec){
       pic.onload=()=>{$("msgs").scrollTop=$("msgs").scrollHeight};el.append(pic);
     }else if(rec.text.startsWith(VOICE+"data:audio/wav;base64,")){
       const a=document.createElement("audio");a.controls=true;a.src=rec.text.slice(VOICE.length);el.append(a);
-    }else el.textContent=rec.text;
+    }else{const t=document.createElement("span");t.textContent=rec.text;el.append(t)}
+    if(rec.reply){const q=document.createElement("div");q.className="quote";const b=document.createElement("b");b.textContent=rec.reply.w===me.id?"Du":who(rec.reply.w);q.append(b,rec.reply.t);
+      q.onclick=e=>{e.stopPropagation();const t=c.bubbles.get(rec.reply.id);if(t)t.scrollIntoView({block:"center"})};el.prepend(q)}
     time.textContent=(c.gid&&!rec.mine?who(rec.peer)+" · ":"")+new Date(rec.at).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(rec.ttl?" · ⏱":"")+(rec.olm?" · 🔑":"");
     time.title=rec.olm?"Mit eigenem Schlüssel verschlüsselt":"";
-    el.append(time);c.bubbles.set(key,el);
+    el.append(time);el.key=key;el.rec=rec;c.bubbles.set(key,el);
+    if(rec.mine){const t=document.createElement("span");t.className="tick";time.append(t)}
     const later=[...$("msgs").children].find(x=>Number(x.dataset.id)>rec.mid);
     $("msgs").insertBefore(el,later||null);$("msgs").scrollTop=$("msgs").scrollHeight;
   }
@@ -1790,11 +1884,12 @@ async function fetchNew(){
   let fresh=false;
   for(const peer of c.peers){fresh=await pull(peer)||fresh;if(open!==c)return}
   if(fresh&&!c.gid&&$("info").hidden){paint($("peeravatar"),c.id);$("peer").textContent=who(c.id)+((me.verified||{})[c.id]?" ✅":"")}
-  const recs=await chatMsgs(c.id),gone=new Set(),ends=new Map();
+  const recs=await chatMsgs(c.id),gone=new Set(),ends=new Map(),marks=new Map();
   if(open!==c)return;
   // Was der Server nicht mehr hat (selbstgelöscht oder "für alle gelöscht"), verschwindet auch hier.
   for(const peer of c.peers){
-    const state=new Map((await api("sync_chat",{...auth(),p_peer:peer.sid})).map(x=>[x.msg_id,x.seconds_left]));
+    const rows=await msgState(peer),state=new Map(rows.map(x=>[x.msg_id,x.seconds_left]));
+    for(const x of rows)marks.set(x.msg_id,{dv:x.delivered_at||null,rd:x.read_at||null});
     if(open!==c)return;
     for(const rec of recs){
       if(rec.peer!==peer.id)continue;
@@ -1808,11 +1903,24 @@ async function fetchNew(){
     if(gone.has(rec.mid))continue;
     const el=show_message(c,rec),copy=el.copies.get(rec.mid)||{peer:rec.peer,end:0};
     if(ends.has(rec.mid))copy.end=ends.get(rec.mid);
+    if(marks.has(rec.mid))Object.assign(copy,marks.get(rec.mid));
     el.copies.set(rec.mid,copy);
     if(rec.mid>((me.seenMax||{})[c.id]||0)){if(!rec.mine)buzz();me.seenMax={...me.seenMax,[c.id]:rec.mid};save()}
     if(rec.ttl&&!rec.mine&&!document.hidden&&!c.marked.has(rec.mid)){c.marked.add(rec.mid);await api("mark_read",{...auth(),p_msg:rec.mid,p_seconds:rec.ttl})}
   }
+  for(const el of c.bubbles.values())decorate(c,el);
+  c.readSent=c.readSent||new Set();
+  const unread=recs.filter(r=>!r.mine&&!gone.has(r.mid)&&!c.readSent.has(r.mid)).map(r=>r.mid);
+  if(unread.length&&!document.hidden&&$("info").hidden){
+    unread.forEach(x=>c.readSent.add(x));
+    api("mark_seen",{...auth(),p_msgs:unread.slice(-200),p_read:!!setting("readReceipts")}).catch(()=>{});
+  }
 }
+async function msgState(peer){
+  if(!noState)try{return await api("msg_state",{...auth(),p_peer:peer.sid})}catch(err){if(/ 404 /.test(err.message))noState=true;else throw err}
+  return api("sync_chat",{...auth(),p_peer:peer.sid});
+}
+let noState=false;
 setInterval(()=>{for(const el of [...$("msgs").children])for(const [id,copy] of [...el.copies])if(copy.end&&Date.now()>=copy.end)dropCopy(el,id)},500);
 let busy=false;
 async function poll(){
