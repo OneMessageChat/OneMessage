@@ -62,6 +62,12 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 .badge{background:var(--accent);color:var(--on);border-radius:999px;min-width:24px;padding:0 7px;text-align:center;font-size:.8rem}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:auto;background:#0b0d0d;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 #delall{color:var(--bad)}
+.row small{color:var(--muted)}
+.row input[role=switch]{appearance:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;padding:0}
+.row input[role=switch]::after{content:"";position:absolute;width:22px;height:22px;top:3px;left:3px;border-radius:50%;background:#fff;transition:left .15s}
+.row input[role=switch]:checked{background:var(--accent)}.row input[role=switch]:checked::after{left:21px}
+#msgs.plain{background-image:none}
+#gmembers .row{padding:8px 14px;margin:4px 0}#gmembers{max-height:30vh;overflow-y:auto}#gbox button{padding:8px 14px;margin:6px 6px 0 0}#leave{color:var(--bad)}
 #error{color:var(--bad);text-align:center;font-size:.9rem}#error:empty{display:none}
 </style>
 </head>
@@ -93,10 +99,10 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 <li>🔒 <b>Ende-zu-Ende verschlüsselt:</b> Der Server sieht nicht, was du schreibst.</li>
 <li>🪪 <b>Nur eine ID:</b> keine Handynummer, keine E-Mail.</li>
 <li>📷 <b>Fotos ohne Metadaten:</b> Ort und Gerät werden vor dem Senden entfernt.</li>
-<li>🎤 <b>Sprachnachrichten:</b> mit verstellter Stimme. Geübte Leute können das teils zurückrechnen.</li>
+<li>🎤 <b>Sprachnachrichten:</b> auf Wunsch mit verstellter Stimme. Geübte Leute können das teils zurückrechnen.</li>
 <li>👥 <b>Gruppen:</b> bis 15 Personen, jede Nachricht einzeln verschlüsselt.</li>
 <li>⏱ <b>Selbstlöschen:</b> 10 Sekunden bis 1 Tag nach dem Anschauen.</li>
-<li>🔑 <b>Passwort und Backup:</b> schützt deine ID und holt sie zurück.</li>
+<li>🔑 <b>Passwort:</b> schützt deine ID. Es gibt kein Backup: Gerät weg heißt ID weg.</li>
 <li>⚠️ <b>Testversion:</b> noch nicht von Fachleuten geprüft. Der Server sieht, welche ID wann an welche schreibt.</li>
 </ul>
 <button id="start" class="main wide" type="button">Los geht's</button>
@@ -116,18 +122,13 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 <div class="card"><div><small>Deine ID</small><div id="myid"></div></div><button id="copy" type="button">Kopieren</button></div>
 <p>Schick diese ID an Freunde, damit sie dich finden.</p></div>
 <div data-tab="settings" hidden><h1>Einstellungen</h1>
-<label class="row"><span>Beim Verlassen sperren<br><small>Aus: Die App bleibt offen, bis du sie ganz schließt.</small></span><input id="autolock" type="checkbox"></label>
+<label class="row"><span>Beim Verlassen sperren<br><small>Aus: Die App bleibt offen, bis du sie ganz schließt.</small></span><input type="checkbox" role="switch" data-set="autolock"></label>
+<label class="row"><span>Vorschau in der Chatliste<br><small>Aus: Nur der Zähler, kein Text.</small></span><input type="checkbox" role="switch" data-set="preview"></label>
+<label class="row"><span>Stimme verstellen<br><small>Für deine Sprachnachrichten.</small></span><input type="checkbox" role="switch" data-set="disguise"></label>
+<label class="row"><span>Unbekannte blockieren<br><small>Nur Leute aus deinen Kontakten erreichen dich.</small></span><input type="checkbox" role="switch" data-set="blockUnknown"></label>
+<label class="row"><span>Chat-Hintergrund<br><small>Muster im Chat.</small></span><input type="checkbox" role="switch" data-set="wallpaper"></label>
 <button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<details id="backup"><summary>🔑 Backup erstellen</summary>
-<p>Mit dem Code und dem Passwort kommst du wieder in deinen Account. Beides sicher und getrennt aufbewahren. Wer beides hat, kann deine Nachrichten lesen.</p>
-<form id="export" class="col">
-<input id="expin" type="password" placeholder="Deine PIN" required autocomplete="current-password">
-<input id="expass" type="password" placeholder="Backup-Passwort (mind. 10 Zeichen)" minlength="10" required autocomplete="new-password">
-<button class="main">Code erstellen</button>
-</form>
-<div id="codebox" hidden><textarea id="code" readonly aria-label="Backup-Code"></textarea><button id="copycode" type="button">Code kopieren</button></div>
-</details>
-<p style="text-align:center;font-size:.75rem">Version 13</p></div>
+<p style="text-align:center;font-size:.75rem">Version 15</p></div>
 <nav>
 <button type="button" data-go="chats" aria-current="page"><span>💬</span>Chats</button>
 <button type="button" data-go="contacts"><span>👥</span>Kontakte</button>
@@ -137,7 +138,8 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 </section>
 
 <section id="chat" hidden>
-<header><button id="back" aria-label="Zurück">‹</button><div><h1 id="peer"></h1><details><summary id="safetytitle">🔒 Verschlüsselt · Sicherheitsnummer</summary><span id="safety"></span><br><button id="verify" type="button">Als geprüft markieren</button></details></div><select id="ttl" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></header>
+<header><button id="back" aria-label="Zurück">‹</button><div><h1 id="peer"></h1><details><summary id="safetytitle">🔒 Verschlüsselt · Sicherheitsnummer</summary><span id="safety"></span><br><button id="verify" type="button">Als geprüft markieren</button>
+<div id="gbox" hidden><div id="gmembers"></div><button id="gsave" type="button">Mitglieder speichern</button><button id="leave" type="button">Gruppe verlassen</button></div></details></div><select id="ttl" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></header>
 <div id="msgs" aria-live="polite"></div>
 <form id="send">
 <button id="attach" type="button" aria-label="Foto senden">📷</button><input id="file" type="file" accept="image/*" hidden>
@@ -146,15 +148,7 @@ nav button[aria-current=page]{color:var(--accent);background:var(--card)}
 <button class="main" aria-label="Senden">➤</button>
 </form>
 </section>
-<details id="restore" hidden><summary>Ich habe schon eine ID (Backup)</summary>
-<form id="import" class="col">
-<textarea id="incode" placeholder="Backup-Code einfügen" required aria-label="Backup-Code"></textarea>
-<input id="inpass" type="password" placeholder="Backup-Passwort" required autocomplete="off">
-<input id="inpin" type="password" placeholder="Neues Passwort (mind. 8)" minlength="8" required autocomplete="new-password">
-<button class="main">Wiederherstellen</button>
-</form>
-</details>
-<p style="text-align:center;font-size:.75rem" id="version">Version 13</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 15</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht löschen">
 <button id="delall" class="wide" type="button">🗑 Für alle löschen</button>
 <button id="delme" class="wide" type="button">Nur bei mir löschen</button>
@@ -177,7 +171,7 @@ const authToken=async jwk=>b64(await crypto.subtle.digest("SHA-256",enc.encode("
 
 const load=()=>JSON.parse(localStorage.getItem(STORE)||"null");
 const save=()=>localStorage.setItem(STORE,JSON.stringify(me));
-const show=id=>{for(const s of ["intro","setup","lock","home","chat"])$(s).hidden=s!==id;$("restore").hidden=id!=="setup"&&id!=="lock";$("version").hidden=id==="chat"||id==="home"};
+const show=id=>{for(const s of ["intro","setup","lock","home","chat"])$(s).hidden=s!==id;$("version").hidden=id==="chat"||id==="home"};
 const fail=e=>{$("error").textContent=e&&e.message||"Etwas ist schiefgelaufen."};
 
 async function api(name,args){
@@ -223,31 +217,6 @@ async function readKey(pin){
     .catch(()=>{throw new Error("Falsche PIN.")});
   return JSON.parse(dec.decode(raw));
 }
-$("export").onsubmit=async e=>{
-  e.preventDefault();$("error").textContent="";
-  try{
-    const data={id:me.id,pub:me.pub,jwk:await readKey($("expin").value),contacts:me.contacts,groups:me.groups,chats:me.chats,hidden:me.hidden,verified:me.verified};
-    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-    const box=await crypto.subtle.encrypt({name:"AES-GCM",iv},await pinKey($("expass").value,salt),enc.encode(JSON.stringify(data)));
-    $("code").value=["OM1",b64(salt),b64(iv),b64(box)].join(".");$("codebox").hidden=false;
-    $("expin").value=$("expass").value="";
-  }catch(err){fail(err);scrollTo(0,0)}
-};
-$("copycode").onclick=()=>navigator.clipboard.writeText($("code").value).then(()=>{$("copycode").textContent="Kopiert ✓"},()=>{$("code").select()});
-$("import").onsubmit=async e=>{
-  e.preventDefault();$("error").textContent="";
-  try{
-    const [version,salt,iv,box]=$("incode").value.replace(/\s/g,"").split(".");
-    let data;
-    try{
-      if(version!=="OM1")throw 0;
-      const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(iv)},await pinKey($("inpass").value,un64(salt)),un64(box));
-      data=JSON.parse(dec.decode(raw));
-    }catch{throw new Error("Code oder Passwort ist falsch.")}
-    await store(data,$("inpin").value);
-    $("incode").value=$("inpass").value=$("inpin").value="";$("restore").open=false;
-  }catch(err){fail(err);scrollTo(0,0)}
-};
 async function unlock(pin){
   const jwk=await readKey(pin);token=await authToken(jwk);
   priv=await crypto.subtle.importKey("jwk",jwk,EC,false,["deriveKey"]);
@@ -283,11 +252,13 @@ function notice(key,m,r){
   if(m.id<=((me.seenMax||{})[key]||0))return false;
   me.unread={...me.unread,[key]:((me.unread||{})[key]||0)+1};previews[key]=preview(r);return true;
 }
+const DEFAULTS={autolock:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true};
+const setting=key=>me[key]??DEFAULTS[key];
 function entry(key,label){
   const b=document.createElement("button");b.className="contact";const a=document.createElement("span");a.className="avatar";
   const group=(me.groups||{})[key];a.textContent=group?"👥":key.slice(0,2);const name=document.createElement("span");name.className="name";name.append(label||(group?group.name:key+((me.verified||{})[key]?" ✅":"")));b.append(a,name);
   // Vorschau nur im Arbeitsspeicher: Nach dem Sperren ist sie weg.
-  if(previews[key]){const t=document.createElement("small");t.textContent=previews[key];name.append(t)}
+  if(setting("preview")&&previews[key]){const t=document.createElement("small");t.textContent=previews[key];name.append(t)}
   const n=(me.unread||{})[key];if(n){const x=document.createElement("span");x.className="badge";x.textContent=n;b.append(x)}
   b.onclick=()=>chat(key).catch(fail);return b;
 }
@@ -296,7 +267,7 @@ function list(){
   $("contacts").replaceChildren(...all.map(id=>entry(id)));$("chats").replaceChildren(...[...groups,...active].map(id=>entry(id)));
   const total=Object.values(me.unread||{}).reduce((a,b)=>a+b,0);
   document.querySelector("[data-go=chats] span").textContent=total?"💬"+total:"💬";
-  $("nochats").hidden=groups.length+active.length>0;$("autolock").checked=me.autolock!==false;
+  $("nochats").hidden=groups.length+active.length>0;for(const x of document.querySelectorAll("[data-set]"))x.checked=setting(x.dataset.set);
   const picked=new Set([...document.querySelectorAll("#gpick input:checked")].map(x=>x.value));
   $("gpick").replaceChildren(...all.map(id=>{
     const row=document.createElement("label"),box=document.createElement("input");row.className="row";box.type="checkbox";box.value=id;box.checked=picked.has(id);
@@ -310,7 +281,7 @@ function tab(name){
   $("error").textContent="";scrollTo(0,0);
 }
 for(const el of document.querySelectorAll("[data-go]"))el.onclick=()=>tab(el.dataset.go);
-$("autolock").onchange=()=>{me.autolock=$("autolock").checked;save()};
+for(const x of document.querySelectorAll("[data-set]"))x.onchange=()=>{me[x.dataset.set]=x.checked;save();list()};
 $("locknow").onclick=()=>lock();
 $("start").onclick=()=>show("setup");
 // Der Schlüssel eines Kontakts wird beim ersten Mal gemerkt und danach nicht ersetzt.
@@ -344,17 +315,53 @@ async function chat(target){
   $("peer").textContent=group?group.name:target+((me.verified||{})[target]?" ✅":"");$("verify").hidden=!!group;
   $("verify").textContent=(me.verified||{})[target]?"Prüfung entfernen":"Als geprüft markieren";$("msgs").replaceChildren();
   if(group){
-    $("safetytitle").textContent="🔒 Verschlüsselt · Mitglieder";$("safety").textContent=group.members.join(", ");
+    $("leave").textContent="Gruppe verlassen";$("safetytitle").textContent="🔒 Verschlüsselt · Mitglieder";$("safety").textContent=group.members.join(", ");
   }else{
     const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode([me.pub,me.contacts[target]].sort().join(""))));
     $("safetytitle").textContent="🔒 Verschlüsselt · Sicherheitsnummer";
     $("safety").textContent=[...hash.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("").match(/.{4}/g).join(" ");
   }
-  $("ttl").value=(me.ttl||{})[target]||"0";show("chat");poll();
+  groupTools(group);$("ttl").value=(me.ttl||{})[target]||"0";$("msgs").classList.toggle("plain",!setting("wallpaper"));show("chat");poll();
 }
 const randomId=()=>b64(crypto.getRandomValues(new Uint8Array(12)));
 const GROUP="\u0000group:";
-const groupHead=(gid,mid)=>GROUP+JSON.stringify({g:gid,n:me.groups[gid].name,m:me.groups[gid].members,mid})+"\n";
+const groupHead=(gid,mid,extra)=>GROUP+JSON.stringify({g:gid,n:me.groups[gid].name,m:me.groups[gid].members,mid,...extra})+"\n";
+// Wer die Gruppe erstellt hat, steht vorne und darf Mitglieder ändern.
+function groupTools(group){
+  $("gbox").hidden=!group;if(!group)return;
+  const admin=group.members[0]===me.id;$("gsave").hidden=!admin;
+  const ids=[...new Set([...group.members,...Object.keys(me.contacts)])].filter(x=>x!==me.id);
+  $("gmembers").replaceChildren(...(admin?ids:[]).map(id=>{
+    const row=document.createElement("label"),box=document.createElement("input");row.className="row";box.type="checkbox";box.value=id;box.checked=group.members.includes(id);
+    row.append(id,box);return row;
+  }));
+}
+// Änderung an alle Betroffenen schicken (ohne Selbstlöschen).
+async function announce(gid,targets,text){
+  const plain=groupHead(gid,randomId(),{u:true})+text;
+  for(const id of targets)if(id!==me.id)await send(await pair(id),plain);
+}
+$("gsave").onclick=async()=>{
+  const c=open;if(!c||!c.gid)return;$("error").textContent="";
+  try{
+    const old=me.groups[c.gid],picked=[...document.querySelectorAll("#gmembers input:checked")].map(x=>x.value);
+    if(!picked.length||picked.length>14)throw new Error("Wähle 1 bis 14 Personen.");
+    me.groups={...me.groups,[c.gid]:{...old,members:[me.id,...picked]}};save();
+    await announce(c.gid,[...new Set([...old.members,...picked])],"Mitglieder geändert");
+    await chat(c.gid);
+  }catch(err){fail(err)}
+};
+$("leave").onclick=async()=>{
+  const c=open;if(!c||!c.gid)return;$("error").textContent="";
+  if($("leave").textContent!=="Wirklich verlassen?"){$("leave").textContent="Wirklich verlassen?";return}
+  try{
+    const old=me.groups[c.gid],rest=old.members.filter(x=>x!==me.id);
+    me.groups[c.gid]={...old,members:rest};
+    await announce(c.gid,rest,me.id+" hat die Gruppe verlassen");
+    removeGroup(c.gid);me.left=[...(me.left||[]),c.gid];save();home();
+  }catch(err){fail(err)}
+};
+function removeGroup(gid){delete me.groups[gid];delete (me.unread||{})[gid];delete previews[gid];save()}
 $("group").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";
   try{
@@ -434,7 +441,8 @@ async function voiceData(blob){
   const ctx=new AudioContext(),audio=await ctx.decodeAudioData(await blob.arrayBuffer());ctx.close();
   const off=new OfflineAudioContext(1,Math.max(1,Math.min(Math.round(audio.duration*8000),8000*15)),8000),src=off.createBufferSource();
   src.buffer=audio;src.connect(off.destination);src.start();
-  return wav(disguise((await off.startRendering()).getChannelData(0)));
+  const samples=(await off.startRendering()).getChannelData(0);
+  return wav(setting("disguise")?disguise(samples):samples);
 }
 let recorder=null;
 $("mic").onclick=async()=>{
@@ -477,17 +485,29 @@ async function read(peer,m){
   return {text,ttl,group};
 }
 // Neue Gruppe nur annehmen, wenn Absender und ich Mitglied sind.
+// Änderungen gelten nur vom Ersteller, oder wenn jemand sich selbst austrägt.
 function learnGroup(g,sender){
-  const ok=g&&typeof g.g==="string"&&/^[A-Za-z0-9+\/]{16}$/.test(g.g)&&typeof g.n==="string"&&Array.isArray(g.m)&&g.m.length<=15
-    &&g.m.every(x=>/^[A-Z0-9]{8}$/.test(x))&&g.m.includes(me.id)&&g.m.includes(sender);
-  if(!ok||(me.groups||{})[g.g])return false;
-  me.groups={...me.groups,[g.g]:{name:g.n.slice(0,30),members:[...new Set(g.m)]}};save();return true;
+  const ok=g&&typeof g.g==="string"&&/^[A-Za-z0-9+\/]{16}$/.test(g.g)&&typeof g.n==="string"&&Array.isArray(g.m)&&g.m.length>0&&g.m.length<=15
+    &&g.m.every(x=>/^[A-Z0-9]{8}$/.test(x));
+  if(!ok||(me.left||[]).includes(g.g))return false;
+  const known=(me.groups||{})[g.g],members=[...new Set(g.m)];
+  if(!known){
+    if(!members.includes(me.id)||!members.includes(sender))return false;
+    me.groups={...me.groups,[g.g]:{name:g.n.slice(0,30),members}};save();return true;
+  }
+  if(!g.u)return false;
+  const onlyLeft=known.members.includes(sender)&&members.join()===known.members.filter(x=>x!==sender).join();
+  if(sender!==known.members[0]&&!onlyLeft)return false;
+  if(!members.includes(me.id))removeGroup(g.g);
+  else{me.groups={...me.groups,[g.g]:{...known,members}};save()}
+  return true;
 }
 async function scan(){
   let changed=false;
   for(const id of await api("get_senders",auth())){
     if(!priv||open)return;
     if(!/^[A-Z0-9]{8}$/.test(id))continue;
+    if(setting("blockUnknown")&&!me.contacts[id])continue;
     try{
       const peer=await pair(id);
       for(const m of await api("get_messages",{...auth(),p_peer:id,p_after:(me.scan||{})[id]||0})){
