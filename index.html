@@ -116,6 +116,10 @@ body.cover main{visibility:hidden}
 .tick{margin-left:3px;letter-spacing:-.25em}.tick.read{color:var(--accent);filter:brightness(1.4)}
 #replybar{display:flex;align-items:center;gap:8px;margin:0 -20px;padding:8px 14px 0;border-top:1px solid var(--line)}#replybar>div{flex:1;min-width:0;border-left:3px solid var(--accent);padding-left:8px;font-size:.85rem;color:var(--muted)}#replybar b{display:block;color:var(--accent);font-size:.8rem}#replytext{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#replyx{background:none;padding:6px 10px}
 #reporttext{width:100%;min-height:140px;font:inherit;color:inherit;background:var(--card);border:0;border-radius:14px;padding:14px;resize:vertical}
+.tick.bad{color:var(--bad);letter-spacing:0}
+html[data-bubble=square] .msg{border-radius:6px!important}
+html[data-compact=true] #chats .contact,html[data-compact=true] #contacts .contact{padding:6px 0}html[data-compact=true] .contact .name{min-height:56px;margin:-6px 0;padding:6px 0}html[data-compact=true] #chats .avatar,html[data-compact=true] #contacts .avatar{width:40px;height:40px;font-size:.85rem}
+.group.pad p{margin:0 0 8px}.group.pad p:last-child{margin:0}
 #version{font-size:.72rem;opacity:.6}
 #error{color:var(--bad);text-align:center;font-size:.9rem;padding-top:8px}#error:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -157,7 +161,7 @@ body.cover main{visibility:hidden}
 <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><div><b>Gruppen</b>bis 15 Personen, jede Nachricht einzeln verschlüsselt.</div></li>
 <li><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><div><b>Selbstlöschen</b>10 Sekunden bis 1 Tag nach dem Anschauen.</div></li>
 <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><div><b>Passwort</b>schützt deine ID. Es gibt kein Backup: Gerät weg heißt ID weg.</div></li>
-<li><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><div><b>Testversion</b>noch nicht von Fachleuten geprüft. Der Server sieht, welche ID wann an welche schreibt.</div></li>
+<li><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><div><b>Testversion</b>noch nicht von Fachleuten geprüft. Der Server sieht nicht, wer schreibt, nur welcher Briefkasten Post bekommt.</div></li>
 </ul>
 <button id="start" class="main wide" type="button">Los geht's</button>
 </section>
@@ -194,7 +198,7 @@ body.cover main{visibility:hidden}
 <button class="row nav" type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden<br><small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<p style="text-align:center;font-size:.75rem">Version 23</p></div>
+<p style="text-align:center;font-size:.75rem">Version 24</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Konto</h1>
 <div class="group">
 <button class="row nav" type="button" id="toprofile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Profil bearbeiten<br><small>Name und Bild für deine Kontakte</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
@@ -214,9 +218,16 @@ body.cover main{visibility:hidden}
 <label class="row"><span>Vorschau in der Chatliste<br><small>Aus: Nur der Zähler, kein Text.</small></span><input type="checkbox" role="switch" data-set="preview"></label>
 <label class="row"><span>Beim App-Wechsel verdecken<br><small>Versteckt den Inhalt, soweit das Handy es zulässt.</small></span><input type="checkbox" role="switch" data-set="cover"></label>
 </div>
-<div class="group"><label class="row"><span>Lesebestätigungen senden<br><small>Aus: Andere sehen nicht, wann du gelesen hast.</small></span><input type="checkbox" role="switch" data-set="readReceipts"></label></div>
+<div class="group"><label class="row"><span>Zufällige Sendeverzögerung<br><small>Wartet 0,3 bis 3 Sekunden, damit die Uhrzeit weniger verrät.</small></span><input type="checkbox" role="switch" data-set="jitter"></label><label class="row"><span>Lesebestätigungen senden<br><small>Aus: Andere sehen nicht, wann du gelesen hast.</small></span><input type="checkbox" role="switch" data-set="readReceipts"></label></div>
+<button class="row nav" type="button" data-open="meta"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Was der Server sieht<br><small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 <h2>Blockierte Kontakte</h2>
 <div id="blockedlist" class="group"></div>
+</div>
+<div data-page="meta" hidden><button class="up" type="button" data-open="privacy"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Privatsphäre</button><h1>Was der Server sieht</h1>
+<h2>Sieht er nicht</h2>
+<div class="group pad"><p>Inhalt, Fotos, Sprachnachrichten, Namen, Profilbilder, Gruppen, Reaktionen, gelesen oder nicht, wer schreibt, deine echte ID, wann genau geschrieben wurde. Umschläge gibt es nur in vier festen Größen, darum verrät die Größe kaum etwas.</p></div>
+<h2>Sieht er</h2>
+<div class="group pad"><p>Dass ein Briefkasten-Code Post bekommt und ungefähr wann. Die Post wird nach dem Abholen sofort gelöscht, spätestens nach 30 Tagen.</p><p>Deine IP-Adresse beim Verbinden. Die lässt sich nur mit einem VPN oder Tor verstecken.</p></div>
 </div>
 <div data-page="security" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Sicherheit</h1>
 <div class="group">
@@ -230,6 +241,7 @@ body.cover main{visibility:hidden}
 <label class="row"><span>Ton in der App<br><small>Kurzer Ton bei neuen Nachrichten.</small></span><input type="checkbox" role="switch" data-set="sound"></label>
 <label class="row"><span>Vibrieren<br><small>Nur auf Geräten, die das unterstützen.</small></span><input type="checkbox" role="switch" data-set="vibrate"></label>
 <label class="row"><span>Ruhezeit<br><small>Kein Ton und kein Vibrieren in dieser Zeit.</small></span><select data-sel="quiet"><option value="off">Aus</option><option value="22-7">22 bis 7 Uhr</option><option value="23-8">23 bis 8 Uhr</option><option value="0-24">Immer</option></select></label>
+<label class="row"><span>Ton<br><small>Klang bei neuen Nachrichten.</small></span><select data-sel="tone"><option value="ping">Ping</option><option value="double">Doppel</option><option value="low">Tief</option></select></label>
 </div>
 </div>
 <div data-page="chats" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Chats</h1>
@@ -238,6 +250,7 @@ body.cover main{visibility:hidden}
 <label class="row"><span>Fotoqualität<br><small>Klein spart Daten.</small></span><select data-sel="photoSize"><option value="1280">Normal</option><option value="800">Klein</option></select></label>
 <label class="row"><span>Stimme verstellen<br><small>Für deine Sprachnachrichten.</small></span><input type="checkbox" role="switch" data-set="disguise"></label>
 <label class="row"><span>Senden-Knopf bei Enter<br><small>Auf der Tastatur schickt Enter die Nachricht ab.</small></span><input type="checkbox" role="switch" data-set="enterSend"></label>
+<label class="row"><span>Verlauf automatisch löschen<br><small>Ältere Nachrichten auf diesem Gerät entfernen.</small></span><select data-sel="keepDays"><option value="0">Nie</option><option value="1">Nach 1 Tag</option><option value="7">Nach 7 Tagen</option><option value="30">Nach 30 Tagen</option><option value="90">Nach 90 Tagen</option></select></label>
 </div>
 </div>
 <div data-page="look" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Darstellung</h1>
@@ -246,6 +259,8 @@ body.cover main{visibility:hidden}
 <label class="row"><span>Schriftgröße<br><small>Für die ganze App.</small></span><select data-sel="font"><option value="90">Klein</option><option value="100">Normal</option><option value="115">Groß</option><option value="130">Sehr groß</option></select></label>
 <label class="row"><span>Chat-Hintergrund<br><small>Muster im Chat.</small></span><input type="checkbox" role="switch" data-set="wallpaper"></label>
 <label class="row"><span>Profilbilder anzeigen<br><small>Aus: nur Buchstaben in den Kreisen.</small></span><input type="checkbox" role="switch" data-set="showPics"></label>
+<label class="row"><span>Blasenform<br><small>Form der Nachrichten.</small></span><select data-sel="bubble"><option value="round">Rund</option><option value="square">Eckig</option></select></label>
+<label class="row"><span>Kompakte Liste<br><small>Kleinere Einträge in Chats und Kontakten.</small></span><input type="checkbox" role="switch" data-set="compact"></label>
 </div>
 </div>
 <div data-page="data" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Daten und Speicher</h1>
@@ -270,7 +285,7 @@ body.cover main{visibility:hidden}
 <h2>Neuer Schlüssel für jede Nachricht</h2>
 <p>Jede Nachricht wird mit einem eigenen Schlüssel verschlüsselt, der danach weggeworfen wird (Double Ratchet, das Verfahren hinter Signal). Selbst wenn jemand einen Schlüssel stiehlt, kann er damit keine älteren Nachrichten lesen. Dafür nutzt die App die Bibliothek vodozemac. Nachrichten mit eigenem Schlüssel zeigen ein 🔑.</p>
 <h2>Gut zu wissen</h2>
-<p>Die App ist eine Testversion und noch nicht von Fachleuten geprüft. Der Server sieht, welcher Code wann an welchen schreibt.</p>
+<p>Die App ist eine Testversion und noch nicht von Fachleuten geprüft. Der Server sieht nicht, wer schreibt: Er kennt nur den Briefkasten des Empfängers. Mehr dazu unter Privatsphäre → Was der Server sieht.</p>
 </div>
 </div>
 <nav>
@@ -305,7 +320,7 @@ body.cover main{visibility:hidden}
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 23</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 24</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
@@ -1054,7 +1069,7 @@ const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const EC={name:"ECDH",namedCurve:"P-256"};
 let me=null,priv=null,open=null,timer=null,token=null;
 // Neuer Schlüssel pro Nachricht: vodozemac (Olm / Double Ratchet), als WebAssembly in dieser Datei.
-let acct=null,PK=null,HK=null;const sess={};
+let acct=null,PK=null,HK=null,privBits=null;const sess={};
 // Ausweis gegenüber dem Server, abgeleitet aus dem privaten Schlüssel.
 const authToken=async jwk=>b64(await crypto.subtle.digest("SHA-256",enc.encode("onemessage-auth|"+jwk.d)));
 
@@ -1151,6 +1166,7 @@ async function unlock(pin){
   if(!secret.pk){secret.pk=b64(crypto.getRandomValues(new Uint8Array(32)));await lockSecret(secret,pin);save()}
   token=await authToken(secret.jwk);mySid=await serverId(me.id);
   priv=await crypto.subtle.importKey("jwk",secret.jwk,EC,false,["deriveKey"]);
+  const jb={...secret.jwk};delete jb.key_ops;privBits=await crypto.subtle.importKey("jwk",jb,EC,false,["deriveBits"]);
   olmInit();PK=un64(secret.pk);
   HK=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",enc.encode("onemessage-hist|"+secret.pk)),"AES-GCM",false,["encrypt","decrypt"]);
   acct=me.olm?wasm_bindgen.Account.from_pickle(me.olm,PK):new wasm_bindgen.Account();
@@ -1160,7 +1176,7 @@ async function unlock(pin){
   if(!me.v20){me.verified={};me.v20=true;save()}
   for(const i of ["pin","pin1","pin2"])$(i).value="";
   keysUp().catch(err=>fail(new Error("Schlüssel konnten nicht hochgeladen werden: "+err.message)));
-  home();
+  home();cleanOld().catch(()=>{});
 }
 function keepAcct(){me.olm=acct.pickle(PK);save()}
 function keep(id){me.sess={...me.sess,[id]:sess[id].slice(0,5).map(s=>s.pickle(PK))};keepAcct()}
@@ -1228,7 +1244,7 @@ const unseal=async r=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"A
 async function putMsg(rec){const s=await seal(rec);await tx("msgs","readwrite",o=>o.put({mid:rec.mid,chat:rec.chat,...s}))}
 async function chatMsgs(chat){
   const rows=await tx("msgs","readonly",o=>o.index("chat").getAll(chat));
-  return (await Promise.all(rows.map(r=>unseal(r).catch(()=>null)))).filter(Boolean).sort((a,b)=>a.mid-b.mid);
+  return (await Promise.all(rows.map(r=>unseal(r).catch(()=>null)))).filter(Boolean).sort((a,b)=>new Date(a.at)-new Date(b.at)||String(a.mid).localeCompare(String(b.mid)));
 }
 const delMsgs=mids=>tx("msgs","readwrite",o=>{for(const m of mids)o.delete(m)});
 // Ab 5 Fehlversuchen wird die Wartezeit jedes Mal doppelt so lang.
@@ -1263,9 +1279,9 @@ function notice(key,m,r){
   if(m.id<=((me.seenMax||{})[key]||0))return false;
   me.unread={...me.unread,[key]:((me.unread||{})[key]||0)+1};previews[key]=preview(r);return true;
 }
-const DEFAULTS={readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
+const DEFAULTS={jitter:false,tone:"ping",keepDays:"0",bubble:"round",compact:false,readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
 const setting=key=>key==="lockAfter"?me.lockAfter??(me.autolock===false?"-1":"0"):me[key]??DEFAULTS[key];
-function look(){const r=document.documentElement;r.dataset.accent=setting("accent");r.style.fontSize=setting("font")+"%"}
+function look(){const r=document.documentElement;r.dataset.accent=setting("accent");r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
 function page(name){
   if(name==="main"){paint($("setavatar"),me.id);$("setname").textContent=(me.profile||{}).n||"Kein Name";$("setid").textContent=me.id}
   if(name==="account")$("accid").textContent=me.id;
@@ -1277,8 +1293,9 @@ function buzz(){
   if(setting("vibrate")&&navigator.vibrate)navigator.vibrate(80);
   if(!setting("sound"))return;
   try{
-    sounder=sounder||new AudioContext();const o=sounder.createOscillator(),g=sounder.createGain(),t=sounder.currentTime;
-    o.frequency.value=880;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(sounder.destination);o.start(t);o.stop(t+.25);
+    sounder=sounder||new AudioContext();const t=sounder.currentTime;
+    const beep=(f,at,len)=>{const o=sounder.createOscillator(),g=sounder.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g).connect(sounder.destination);o.start(at);o.stop(at+len)};
+    const tone=setting("tone");if(tone==="double"){beep(880,t,.12);beep(1175,t+.15,.18)}else if(tone==="low")beep(440,t,.35);else beep(880,t,.25);
   }catch(e){}
 }
 const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
@@ -1327,8 +1344,8 @@ function tab(name){
 }
 for(const el of document.querySelectorAll(".logo"))el.src=document.querySelector("link[rel=apple-touch-icon]").href;
 for(const el of document.querySelectorAll("[data-go]"))el.onclick=()=>tab(el.dataset.go);
-for(const x of document.querySelectorAll("[data-set]"))x.onchange=()=>{me[x.dataset.set]=x.checked;save();list()};
-for(const x of document.querySelectorAll("[data-sel]"))x.onchange=()=>{me[x.dataset.sel]=x.value;save();look();list()};
+for(const x of document.querySelectorAll("[data-set]"))x.onchange=()=>{me[x.dataset.set]=x.checked;save();look();list()};
+for(const x of document.querySelectorAll("[data-sel]"))x.onchange=()=>{me[x.dataset.sel]=x.value;save();look();list();if(x.dataset.sel==="keepDays")cleanOld().catch(()=>{})};
 for(const x of document.querySelectorAll("[data-open]"))x.onclick=()=>page(x.dataset.open);
 $("pwform").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";$("pwdone").textContent="";const button=e.submitter;button.disabled=true;
@@ -1549,14 +1566,51 @@ $("delform").onsubmit=async e=>{
   }catch(err){fail(err);button.disabled=false;button.textContent="ID endgültig löschen"}
 };
 $("copy").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>{$("copy").textContent="Kopiert ✓"},()=>{});
-async function send(peer,plain,quiet){
-  // Jede Nachricht: neuer Schlüssel aus der Ratsche. Der Klartext für den eigenen Verlauf wartet kurz im Ausgang.
-  const s=await outbound(peer),[type,body]=s.encrypt("\u0000from:"+me.id+"\n"+plain);keep(peer.id);
-  const iv="olm"+type+b64(crypto.getRandomValues(new Uint8Array(9)));
-  const box=await seal({plain});await tx("out","readwrite",o=>o.put({iv,...box}));
-  await api("send_message",{...auth(),p_peer:peer.sid,p_iv:iv,p_data:body+"=".repeat((4-body.length%4)%4)});
-  if(!quiet)pushCall({...auth(),p_peer:peer.sid}).catch(()=>{});
+// ---------- Briefkasten ----------
+// Der Server sieht nur den Code des Empfängers. Absender, Inhalt, Art und Uhrzeit stecken verschlüsselt im Umschlag,
+// und jeder Umschlag wird auf eine feste Größe aufgefüllt.
+const BUCKETS=[2048,16384,131072,524288];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function b64big(a){let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)}
+async function envKey(bits,ephRaw,box){
+  const base=await crypto.subtle.importKey("raw",bits,"HKDF",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:ephRaw,info:enc.encode("onemessage-seal-v1|"+box)},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
 }
+async function sealEnv(peer,obj){
+  const data=enc.encode(JSON.stringify(obj));
+  const size=BUCKETS.find(b=>b>=data.length+4);if(!size)throw new Error("Die Nachricht ist zu groß.");
+  const pt=new Uint8Array(size);new DataView(pt.buffer).setUint32(0,data.length);pt.set(data,4);
+  const eph=await crypto.subtle.generateKey(EC,true,["deriveBits"]);
+  const ephRaw=new Uint8Array(await crypto.subtle.exportKey("raw",eph.publicKey));
+  const them=await crypto.subtle.importKey("raw",un64(me.contacts[peer.id]),EC,false,[]);
+  const key=await envKey(await crypto.subtle.deriveBits({name:"ECDH",public:them},eph.privateKey,256),ephRaw,peer.sid);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode(peer.sid)},key,pt));
+  const all=new Uint8Array(77+ct.length);all.set(ephRaw,0);all.set(iv,65);all.set(ct,77);
+  return b64big(all);
+}
+async function openEnv(env){
+  const all=un64(env);if(all.length<77+20)return null;
+  const ephRaw=all.slice(0,65),iv=all.slice(65,77),ct=all.slice(77);
+  const eph=await crypto.subtle.importKey("raw",ephRaw,EC,false,[]);
+  const key=await envKey(await crypto.subtle.deriveBits({name:"ECDH",public:eph},privBits,256),ephRaw,mySid);
+  const pt=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:enc.encode(mySid)},key,ct));
+  const n=new DataView(pt.buffer).getUint32(0);if(n>pt.length-4)return null;
+  return JSON.parse(dec.decode(pt.subarray(4,4+n)));
+}
+// Immer nur eine Nachricht gleichzeitig verschlüsseln, damit die Schlüssel-Ratsche sauber weiterläuft.
+let sendQ=Promise.resolve();
+function send(peer,plain,quiet,meta){const p=sendQ.then(()=>sendNow(peer,plain,quiet,meta));sendQ=p.catch(()=>{});return p}
+async function sendNow(peer,plain,quiet,meta){
+  const m=meta||{u:randomId(),s:Date.now()};
+  const s=await outbound(peer),[type,body]=s.encrypt("\u0000from:"+me.id+"\n\u0000id:"+m.u+"|"+m.s+"\n"+plain);keep(peer.id);
+  const env=await sealEnv(peer,{f:me.id,t:Number(type),b:body});
+  if(!quiet&&setting("jitter"))await sleep(300+Math.random()*2700);
+  await api("inbox_put",{p_box:peer.sid,p_env:env});
+  if(!quiet)pushCall({box:peer.sid}).catch(()=>{});
+}
+// Steuer-Nachrichten (Quittungen, Löschen) gehen leise, ohne Benachrichtigung.
+function sendCtl(id,plain){pair(id).then(p=>send(p,plain,true)).catch(()=>{})}
 function setReact(chat,id,who_,e){
   const all={...me.reacts},c={...all[chat]},one={...c[id]};
   if(e)one[who_]=e;else delete one[who_];
@@ -1573,12 +1627,16 @@ async function shareProfile(peer){
 async function post(c,content){
   if(!c.gid&&(me.blocked||{})[c.id])throw new Error("Du hast diesen Kontakt blockiert.");
   if(!c.gid&&setting("requireVerify")&&!(me.verified||{})[c.id])throw new Error("Prüfe zuerst die Sicherheitsnummer: Oben auf den Namen tippen.");
-  // Löschzeit und Gruppenangaben reisen verschlüsselt mit der Nachricht.
-  const ttl=Number($("ttl").value);
+  // Löschzeit, Gruppe und Antwort reisen verschlüsselt mit der Nachricht.
+  const ttl=Number($("ttl").value),u=randomId(),s=Date.now();
   const rp=c.reply;c.reply=null;$("replybar").hidden=true;
-  const plain=(ttl?"\u0000ttl:"+ttl+"\n":"")+(c.gid?groupHead(c.gid,randomId()):"")+(rp?REPLY+JSON.stringify(rp)+"\n":"")+content;
-  for(const peer of c.peers){await shareProfile(peer).catch(()=>{});await send(peer,plain)}
-  poll();
+  const plain=(ttl?"\u0000ttl:"+ttl+"\n":"")+(c.gid?groupHead(c.gid,u):"")+(rp?REPLY+JSON.stringify(rp)+"\n":"")+content;
+  const r=parse("\u0000from:"+me.id+"\n"+plain);
+  const rec={mid:"me:"+u,u,chat:c.id,peer:c.gid?null:c.id,mine:true,text:r.text,ttl:r.ttl,at:s,olm:true,reply:r.reply,st:{}};
+  await putMsg(rec);if(open===c)render(c).catch(()=>{});
+  let err=null;
+  for(const peer of c.peers){try{await shareProfile(peer).catch(()=>{});await send(peer,plain,false,{u,s})}catch(e){err=e}}
+  if(err){rec.fail=true;await putMsg(rec);if(open===c)render(c).catch(()=>{});throw err}
 }
 // Das Foto wird neu gezeichnet: Es bleiben nur die Bildpunkte, keine Metadaten.
 async function cleanPhoto(file){
@@ -1615,11 +1673,11 @@ function disguise(input,factor=.76){
 }
 // Neue WAV-Datei nur aus Tonwerten: 8 kHz, keine Zusatzdaten.
 function wav(samples){
-  const v=new DataView(new ArrayBuffer(44+samples.length*2));
+  const v=new DataView(new ArrayBuffer(44+samples.length));
   const word=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
-  word(0,"RIFF");v.setUint32(4,36+samples.length*2,true);word(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
-  v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);word(36,"data");v.setUint32(40,samples.length*2,true);
-  samples.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));
+  word(0,"RIFF");v.setUint32(4,36+samples.length,true);word(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);word(36,"data");v.setUint32(40,samples.length,true);
+  samples.forEach((x,i)=>v.setUint8(44+i,Math.round(128+Math.max(-1,Math.min(1,x))*127)));
   let bin="";const bytes=new Uint8Array(v.buffer);for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode(...bytes.subarray(i,i+32768));
   return "data:audio/wav;base64,"+btoa(bin);
 }
@@ -1656,15 +1714,12 @@ $("send").onsubmit=async e=>{
     await post(c,text);c.gid||markChat(c.id);$("text").value="";
   }catch(err){fail(err)}
 };
-// Alte Nachrichten (bis Version 19): ein fester Schlüssel pro Kontakt. Nur noch zum Lesen.
-async function legacyOpen(peer,m){
-  try{return dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(m.iv),additionalData:enc.encode(peer.room+"|"+m.sender)},peer.key,un64(m.data)))}
-  catch{return null} // gefälschte oder kaputte Einträge nicht anzeigen
-}
 function parse(text){
-  let ttl=0,group=null,from=null;
+  let ttl=0,group=null,from=null,u=null,s=null;
   const sender=/^\u0000from:([A-Z0-9]{8})\n/.exec(text);
   if(sender){from=sender[1];text=text.slice(sender[0].length)}
+  const idh=/^\u0000id:([A-Za-z0-9+\/]{16})\|(\d{1,15})\n/.exec(text);
+  if(idh){u=idh[1];s=Number(idh[2]);text=text.slice(idh[0].length)}
   const head=/^\u0000ttl:(\d+)\n/.exec(text);
   if(head){ttl=Number(head[1]);text=text.slice(head[0].length)}
   if(text.startsWith(GROUP)){
@@ -1672,7 +1727,8 @@ function parse(text){
     try{group=JSON.parse(text.slice(GROUP.length,end))}catch{return null}
     text=text.slice(end+1);
   }
-  let reply=null,react=null;
+  let reply=null,react=null,rcpt=null,del=null;
+  const ids=x=>Array.isArray(x)?x.filter(v=>typeof v==="string"&&v.length<40).slice(0,200):null;
   if(text.startsWith(REPLY)){
     const end=text.indexOf("\n");
     try{const x=JSON.parse(text.slice(REPLY.length,end));if(typeof x.id==="string"&&x.id.length<40)reply={id:x.id,t:String(x.t||"").slice(0,100),w:/^[A-Z0-9]{8}$/.test(x.w)?x.w:""}}catch{}
@@ -1680,41 +1736,26 @@ function parse(text){
   }else if(text.startsWith(REACT)){
     try{const x=JSON.parse(text.slice(REACT.length));if(typeof x.id==="string"&&x.id.length<40&&(x.e===""||EMOJI.includes(x.e)))react={id:x.id,e:x.e}}catch{}
     if(!react)return null;
+  }else if(text.startsWith(RCPT)){
+    try{const x=JSON.parse(text.slice(RCPT.length));if(["d","r","x"].includes(x.k)&&ids(x.u))rcpt={k:x.k,u:ids(x.u)}}catch{}
+    if(!rcpt)return null;
+  }else if(text.startsWith(DEL)){
+    try{del=ids(JSON.parse(text.slice(DEL.length)))}catch{}
+    if(!del)return null;
   }
   let profile=null;
   if(!group&&text.startsWith(PROFILE)){
     try{const x=JSON.parse(text.slice(PROFILE.length));profile={n:typeof x.n==="string"?x.n.replace(/[\u0000-\u001f]/g,"").slice(0,30):"",
       p:typeof x.p==="string"&&x.p.length<80000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.p)?x.p:""}}catch{return null}
   }
-  return {text,ttl,group,from,profile,reply,react};
+  return {text,ttl,group,from,u,s,profile,reply,react,rcpt,del};
 }
-const REPLY="\u0000reply:",REACT="\u0000react:",EMOJI=["👍","❤️","😂","😮","😢","🙏"];
+const REPLY="\u0000reply:",REACT="\u0000react:",RCPT="\u0000rcpt:",DEL="\u0000del:",EMOJI=["👍","❤️","😂","😮","😢","🙏"];
 const PROFILE="\u0000profile:";
 function learnProfile(id,x){
   const old=(me.profiles||{})[id]||{};if(old.n===x.n&&old.p===x.p)return false;
   me.profiles={...me.profiles,[id]:x};save();return true;
 }
-const isOlm=m=>/^olm[01]/.test(m.iv);
-const olmBody=m=>m.data.replace(/=+$/,"");
-// Öffnet eine Nachricht vom Server (genau einmal) und macht daraus einen Eintrag für den Verlauf.
-async function ingest(peer,m){
-  let text=null,out=null;
-  if(m.sender===mySid){
-    if(isOlm(m)){
-      const row=await tx("out","readonly",o=>o.get(m.iv));
-      if(!row)return null; // eigene Kopie ohne Klartext (z. B. anderes Gerät)
-      text="\u0000from:"+me.id+"\n"+(await unseal(row)).plain;out=m.iv;
-    }else text=await legacyOpen(peer,m);
-  }else if(m.sender===peer.sid){
-    text=isOlm(m)?await olmOpen(peer.id,peer.sid,Number(m.iv[3]),olmBody(m)).catch(()=>null):await legacyOpen(peer,m);
-  }
-  const r=text===null?null:parse(text);
-  if(!r||(m.sender!==mySid&&r.from&&r.from!==peer.id))return null;
-  const rec={mid:m.id,chat:r.group?r.group.g:peer.id,peer:peer.id,mine:m.sender===mySid,text:r.text,ttl:r.ttl,gmid:r.group?r.group.mid:null,at:m.created_at,olm:isOlm(m),reply:r.reply};
-  return {rec,r,out};
-}
-// Neue Gruppe nur annehmen, wenn Absender und ich Mitglied sind.
-// Änderungen gelten nur vom Ersteller, oder wenn jemand sich selbst austrägt.
 function learnGroup(g,sender){
   const ok=g&&typeof g.g==="string"&&/^[A-Za-z0-9+\/]{16}$/.test(g.g)&&typeof g.n==="string"&&Array.isArray(g.m)&&g.m.length>0&&g.m.length<=15
     &&g.m.every(x=>/^[A-Z0-9]{8}$/.test(x));
@@ -1732,72 +1773,76 @@ function learnGroup(g,sender){
   return true;
 }
 // Unbekannter Absender: Seine ID steht verschlüsselt in der Nachricht und wird geprüft.
-async function discover(sid){
-  const pub=await api("get_key",{p_id:sid});if(!pub)return null;
-  const other=await crypto.subtle.importKey("raw",un64(pub),EC,false,[]);
-  const key=await crypto.subtle.deriveKey({name:"ECDH",public:other},priv,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const peer={sid,key,room:[mySid,sid].sort().join("-")};
-  for(const m of await api("get_messages",{...auth(),p_peer:sid,p_after:0})){
-    if(m.sender!==sid)continue;
-    let text=null;
-    if(isOlm(m)){
-      if(m.iv[3]!=="0")continue;
-      // Nur zur Probe mit einer Kopie des Kontos: Der echte Einmal-Schlüssel wird erst beim richtigen Öffnen verbraucht.
-      const copy=wasm_bindgen.Account.from_pickle(acct.pickle(PK),PK);
-      text=await olmOpen(null,sid,0,olmBody(m),copy,true).catch(()=>null);copy.free();
-    }else text=await legacyOpen(peer,m);
-    const r=text&&parse(text);
-    if(r&&r.from&&r.from!==me.id&&await serverId(r.from)===sid){me.contacts[r.from]=pub;save();return r.from}
-  }
-  return null;
-}
-// Holt alles Neue von einem Kontakt, öffnet es und legt es im Verlauf ab.
-async function pull(peer){
-  let changed=false;const arrived=[];
-  for(const m of await api("get_messages",{...auth(),p_peer:peer.sid,p_after:(me.rx||{})[peer.id]||0})){
+async function getMsg(mid){const row=await tx("msgs","readonly",o=>o.get(mid));return row?unseal(row).catch(()=>null):null}
+function expireAt(rec){me.exp={...me.exp,[rec.mid]:rec.end};save()}
+function dropBubble(mid){if(!open)return;const el=open.bubbles.get(mid);if(el){el.remove();open.bubbles.delete(mid)}}
+// Holt alles aus dem eigenen Briefkasten, öffnet es und löscht es danach auf dem Server.
+async function pull(){
+  const rows=await api("inbox_take",auth())||[];
+  let changed=false;const acks=[],rc={};
+  const addRc=(f,k,u)=>{((rc[f]||={})[k]||=[]).push(u)};
+  for(const row of rows){
     if(!priv)break;
-    const got=(me.hidden||[]).includes(m.id)?null:await ingest(peer,m);
-    // Profil-Nachrichten und Blockierte kommen nicht in den Verlauf.
-    if(got&&!got.rec.mine)arrived.push(m.id);
-    if(got&&(got.r.profile||got.r.react||(!got.rec.mine&&(me.blocked||{})[peer.id]))){
-      if(got.r.profile&&!got.rec.mine&&learnProfile(peer.id,got.r.profile))changed=true;
-      const g=got.r.group&&(me.groups||{})[got.r.group.g];
-      if(got.r.react&&!got.rec.mine&&!(me.blocked||{})[peer.id]&&(!got.r.group||g&&g.members.includes(peer.id))){setReact(got.rec.chat,got.r.react.id,peer.id,got.r.react.e);changed=true}
-      if(got.out)await tx("out","readwrite",o=>o.delete(got.out));
-    }else if(got){
-      const {rec,r}=got;
-      if(r.group&&!rec.mine)changed=learnGroup(r.group,peer.id)||changed;
-      await putMsg(rec);if(got.out)await tx("out","readwrite",o=>o.delete(got.out));
-      const g=r.group&&(me.groups||{})[r.group.g];
-      // Bis Version 19 schon gezählte Nachrichten nicht nochmal als neu melden.
-      const fresh=!rec.mine&&m.id>((me.scan||{})[peer.id]||0)&&(!r.group||g&&g.members.includes(peer.id));
-      if(fresh&&!r.group&&!(me.chats||{})[peer.id]){markChat(peer.id);changed=true}
-      if(fresh&&!(open&&open.id===rec.chat)&&notice(rec.chat,m,r)){changed=true;buzz()}
-    }
-    me.rx={...me.rx,[peer.id]:m.id};save();
+    try{
+      const o=await openEnv(row.env).catch(()=>null);
+      if(o&&typeof o.f==="string"&&/^[A-Z0-9]{8}$/.test(o.f)&&o.f!==me.id&&(o.t===0||o.t===1)&&typeof o.b==="string"
+        &&(me.contacts[o.f]||!setting("blockUnknown"))){
+        const f=o.f,text=await olmOpen(f,await serverId(f),o.t,o.b).catch(()=>null),r=text&&parse(text);
+        // Der Absender ist echt, wenn sich die Nachricht mit seinem Schlüssel öffnen lässt.
+        if(r&&r.from===f){
+          if(!me.contacts[f]){await addContact(f);changed=true}
+          if(!(me.blocked||{})[f])changed=await handle(f,r,addRc)||changed;
+        }
+      }
+    }catch{}
+    acks.push(row.id);
   }
-  if(arrived.length)api("mark_seen",{...auth(),p_msgs:arrived,p_read:false}).catch(()=>{});
+  if(acks.length)await api("inbox_ack",{...auth(),p_ids:acks});
+  for(const [f,ks] of Object.entries(rc))for(const [k,u] of Object.entries(ks))sendCtl(f,RCPT+JSON.stringify({k,u}));
+  if(rows.length>=20&&priv)changed=await pull()||changed;
   return changed;
 }
-async function scan(){
-  let changed=false;
-  const senders=await api("get_senders",auth()),known=new Map();
-  for(const id of Object.keys(me.contacts))known.set(await serverId(id),id);
-  for(const sid of senders){
-    if(!priv||open)return;
-    try{
-      let id=known.get(sid);
-      if(!id){
-        if(setting("blockUnknown"))continue;
-        id=await discover(sid);if(!id)continue;changed=true;
-      }
-      changed=await pull(await pair(id))||changed;
-    }catch{}
+async function handle(f,r,addRc){
+  if(r.profile)return learnProfile(f,r.profile);
+  if(r.rcpt){
+    let ch=false;
+    for(const u of r.rcpt.u){
+      const rec=await getMsg("me:"+u);if(!rec)continue;
+      if(rec.peer!==f&&!(((me.groups||{})[rec.chat]||{}).members||[]).includes(f))continue;
+      const x={...(rec.st||{})[f]},now=Date.now();
+      x.dv=x.dv||now;if(r.rcpt.k==="r")x.rd=x.rd||now;
+      if(r.rcpt.k!=="d"&&rec.ttl&&!rec.end){rec.end=now+rec.ttl*1000;expireAt(rec)}
+      rec.st={...rec.st,[f]:x};await putMsg(rec);ch=true;
+    }
+    return ch;
   }
-  if(changed&&!open)list();
+  if(r.del){
+    for(const u of r.del){const id=f+":"+u,rec=await getMsg(id);if(rec&&rec.peer===f&&!rec.mine){await delMsgs([id]);dropBubble(id)}}
+    return true;
+  }
+  const g=r.group&&(me.groups||{})[r.group.g];
+  if(r.react){
+    if(r.group&&!(g&&g.members.includes(f)))return false;
+    setReact(r.group?r.group.g:f,r.react.id,f,r.react.e);return true;
+  }
+  let changed=false;
+  if(r.group){
+    changed=learnGroup(r.group,f)||changed;
+    const g2=(me.groups||{})[r.group.g];if(!g2||!g2.members.includes(f))return changed;
+  }
+  if(!r.u)return changed;
+  const chat=r.group?r.group.g:f,mid=f+":"+r.u;
+  if(await getMsg(mid))return changed;
+  await putMsg({mid,u:r.u,chat,peer:f,mine:false,text:r.text,ttl:r.ttl,at:Math.min(r.s||Date.now(),Date.now()),olm:true,reply:r.reply});
+  addRc(f,"d",r.u);
+  if(!r.group&&!(me.chats||{})[f])markChat(f);
+  if(!(open&&open.id===chat&&!document.hidden)){me.unread={...me.unread,[chat]:((me.unread||{})[chat]||0)+1};previews[chat]=preview(r);save()}
+  buzz();
+  return true;
 }
 let selected=null;
 const closeSheet=()=>{selected=null;$("sheet").hidden=true};
+const chatPeers=c=>c.gid?((me.groups[c.gid]||{}).members||[]).filter(x=>x!==me.id):[c.id];
 $("msgs").onclick=e=>{
   if(e.target.tagName==="AUDIO")return;
   const el=e.target.closest(".msg");if(!el)return closeSheet();
@@ -1805,14 +1850,15 @@ $("msgs").onclick=e=>{
   const mineR=(((me.reacts||{})[open.id]||{})[el.key]||{})[me.id];
   for(const b of document.querySelectorAll("[data-react]"))b.classList.toggle("on",b.dataset.react===mineR);
   const fmt=d=>new Date(d).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-  let t="";
-  if(el.rec&&el.rec.mine){
-    const cs=[...el.copies.values()],n=cs.length,dv=cs.filter(x=>x.dv),rd=cs.filter(x=>x.rd);
-    t="Gesendet "+fmt(el.rec.at);
-    if(n>1)t+=" · Angekommen bei "+dv.length+" von "+n+" · Gelesen von "+rd.length+" von "+n;
-    else t+=dv.length?" · Angekommen "+fmt(dv[0].dv):" · Noch nicht angekommen";
-    if(n===1&&rd.length)t+=" · Gelesen "+fmt(rd[0].rd);
-  }else if(el.rec)t="Empfangen "+fmt(el.rec.at)+(el.rec.olm?" · Eigener Schlüssel 🔑":"");
+  let t="";const rec=el.rec;
+  if(rec&&rec.mine){
+    const ps=chatPeers(open),st=rec.st||{},n=ps.length,dv=ps.filter(p=>(st[p]||{}).dv),rd=ps.filter(p=>(st[p]||{}).rd);
+    t="Gesendet "+fmt(rec.at);
+    if(rec.fail)t+=" · Senden fehlgeschlagen";
+    else if(!rec.u)t+="";
+    else if(n>1)t+=" · Angekommen bei "+dv.length+" von "+n+" · Gelesen von "+rd.length+" von "+n;
+    else{t+=dv.length?" · Angekommen "+fmt(st[ps[0]].dv):" · Noch nicht angekommen";if(rd.length)t+=" · Gelesen "+fmt(st[ps[0]].rd)}
+  }else if(rec)t="Gesendet "+fmt(rec.at)+(rec.olm?" · Eigener Schlüssel 🔑":"");
   $("msginfo").textContent=t;
 };
 $("delcancel").onclick=closeSheet;
@@ -1835,18 +1881,26 @@ for(const b of document.querySelectorAll("[data-react]"))b.onclick=async()=>{
 };
 // "Nur bei mir löschen" entfernt den Eintrag aus dem Verlauf auf diesem Gerät.
 $("delme").onclick=async()=>{
-  const el=selected;if(!el)return;closeSheet();
-  try{await delMsgs([...el.copies.keys()]);el.remove()}catch(err){fail(err)}
+  const el=selected,c=open;if(!el||!c)return;closeSheet();
+  try{await delMsgs([el.rec.mid]);dropBubble(el.rec.mid)}catch(err){fail(err)}
 };
+// "Für alle löschen" schickt eine verschlüsselte Bitte an alle im Chat.
 $("delall").onclick=async()=>{
-  const el=selected;if(!el)return;closeSheet();
-  try{await api("delete_messages",{...auth(),p_msgs:[...el.copies.keys()]});await delMsgs([...el.copies.keys()]);el.remove()}catch(err){fail(err)}
+  const el=selected,c=open;if(!el||!c)return;closeSheet();const rec=el.rec;
+  try{
+    if(rec.u)for(const id of chatPeers(c))sendCtl(id,DEL+JSON.stringify([rec.u]));
+    else await api("delete_messages",{...auth(),p_msgs:[rec.mid]}).catch(()=>{});
+    await delMsgs([rec.mid]);dropBubble(rec.mid);
+  }catch(err){fail(err)}
 };
 // Haken und Reaktionen an einer Blase auffrischen.
 function decorate(c,el){
-  const t=el.querySelector(".tick");
-  if(t){const cs=[...el.copies.values()],rd=cs.length&&cs.every(x=>x.rd),dv=cs.length&&cs.every(x=>x.dv);
-    t.textContent=dv||rd?"✓✓":"✓";t.classList.toggle("read",!!rd);t.title=rd?"Gelesen":dv?"Angekommen":"Gesendet"}
+  const t=el.querySelector(".tick"),rec=el.rec;
+  if(t){
+    const ps=chatPeers(c),st=rec.st||{},rd=rec.u&&ps.length&&ps.every(p=>(st[p]||{}).rd),dv=rec.u&&ps.length&&ps.every(p=>(st[p]||{}).dv);
+    t.textContent=rec.fail?"!":!rec.u?"":dv||rd?"✓✓":"✓";t.classList.toggle("read",!!rd);t.classList.toggle("bad",!!rec.fail);
+    t.title=rec.fail?"Nicht gesendet":rd?"Gelesen":dv?"Angekommen":"Gesendet";
+  }
   const rs=((me.reacts||{})[c.id]||{})[el.key]||{},counts={};
   for(const e of Object.values(rs))counts[e]=(counts[e]||0)+1;
   let box=el.querySelector(".rx");const txt=Object.entries(counts).map(([e,n])=>n>1?e+n:e).join(" ");
@@ -1854,13 +1908,13 @@ function decorate(c,el){
   if(!box){box=document.createElement("span");box.className="rx";el.append(box)}
   if(box.textContent!==txt)box.textContent=txt;
 }
-function dropCopy(el,id){el.copies.delete(id);delMsgs([id]).catch(()=>{});if(!el.copies.size){el.remove()}}
+const refOf=rec=>rec.u||rec.gmid||"m"+rec.mid;
+const atOf=rec=>new Date(rec.at).getTime();
 function show_message(c,rec){
-  const key=rec.gmid||"m"+rec.mid;
-  let el=c.bubbles.get(key);
+  let el=c.bubbles.get(rec.mid);
   if(!el){
     el=document.createElement("div");const time=document.createElement("small");
-    el.className="msg"+(rec.mine?" me":"");el.copies=new Map();el.dataset.id=rec.mid;
+    el.className="msg"+(rec.mine?" me":"");el.dataset.at=atOf(rec);
     if(rec.text.startsWith(PHOTO+"data:image/jpeg;base64,")){
       const pic=document.createElement("img");pic.alt="Foto";pic.src=rec.text.slice(PHOTO.length);
       pic.onload=()=>{$("msgs").scrollTop=$("msgs").scrollHeight};el.append(pic);
@@ -1868,60 +1922,55 @@ function show_message(c,rec){
       const a=document.createElement("audio");a.controls=true;a.src=rec.text.slice(VOICE.length);el.append(a);
     }else{const t=document.createElement("span");t.textContent=rec.text;el.append(t)}
     if(rec.reply){const q=document.createElement("div");q.className="quote";const b=document.createElement("b");b.textContent=rec.reply.w===me.id?"Du":who(rec.reply.w);q.append(b,rec.reply.t);
-      q.onclick=e=>{e.stopPropagation();const t=c.bubbles.get(rec.reply.id);if(t)t.scrollIntoView({block:"center"})};el.prepend(q)}
+      q.onclick=e=>{e.stopPropagation();const t=[...c.bubbles.values()].find(x=>x.key===rec.reply.id);if(t)t.scrollIntoView({block:"center"})};el.prepend(q)}
     time.textContent=(c.gid&&!rec.mine?who(rec.peer)+" · ":"")+new Date(rec.at).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(rec.ttl?" · ⏱":"")+(rec.olm?" · 🔑":"");
     time.title=rec.olm?"Mit eigenem Schlüssel verschlüsselt":"";
-    el.append(time);el.key=key;el.rec=rec;c.bubbles.set(key,el);
+    el.append(time);el.key=refOf(rec);c.bubbles.set(rec.mid,el);
     if(rec.mine){const t=document.createElement("span");t.className="tick";time.append(t)}
-    const later=[...$("msgs").children].find(x=>Number(x.dataset.id)>rec.mid);
-    $("msgs").insertBefore(el,later||null);$("msgs").scrollTop=$("msgs").scrollHeight;
+    const later=[...$("msgs").children].find(x=>Number(x.dataset.at)>atOf(rec));
+    $("msgs").insertBefore(el,later||null);if(!later)$("msgs").scrollTop=$("msgs").scrollHeight;
   }
-  return el;
+  el.rec=rec;return el;
 }
-async function fetchNew(){
-  const c=open;
-  if(!c)return scan();
-  let fresh=false;
-  for(const peer of c.peers){fresh=await pull(peer)||fresh;if(open!==c)return}
-  if(fresh&&!c.gid&&$("info").hidden){paint($("peeravatar"),c.id);$("peer").textContent=who(c.id)+((me.verified||{})[c.id]?" ✅":"")}
-  const recs=await chatMsgs(c.id),gone=new Set(),ends=new Map(),marks=new Map();
-  if(open!==c)return;
-  // Was der Server nicht mehr hat (selbstgelöscht oder "für alle gelöscht"), verschwindet auch hier.
-  for(const peer of c.peers){
-    const rows=await msgState(peer),state=new Map(rows.map(x=>[x.msg_id,x.seconds_left]));
-    for(const x of rows)marks.set(x.msg_id,{dv:x.delivered_at||null,rd:x.read_at||null});
-    if(open!==c)return;
-    for(const rec of recs){
-      if(rec.peer!==peer.id)continue;
-      if(!state.has(rec.mid))gone.add(rec.mid);
-      else if(state.get(rec.mid)!==null)ends.set(rec.mid,Date.now()+state.get(rec.mid)*1000);
+// Zeigt den offenen Chat aus dem Verlauf auf dem Gerät und meldet "gelesen".
+async function render(c){
+  const recs=await chatMsgs(c.id);if(open!==c)return;
+  const ids=new Set(recs.map(r=>r.mid));
+  for(const [k,el] of [...c.bubbles])if(!ids.has(k)){el.remove();c.bubbles.delete(k)}
+  const reads={},dirty=[],look_=!document.hidden&&$("info").hidden;
+  for(const rec of recs){
+    decorate(c,show_message(c,rec));
+    if(!rec.mine&&!rec.readSent&&look_){
+      rec.readSent=true;dirty.push(rec);
+      if(rec.ttl&&!rec.end){rec.end=Date.now()+rec.ttl*1000;expireAt(rec)}
+      const k=setting("readReceipts")?"r":rec.ttl?"x":null;
+      if(k&&rec.u)((reads[rec.peer]||={})[k]||=[]).push(rec.u);
     }
   }
-  if(gone.size)await delMsgs([...gone]);
-  for(const el of [...$("msgs").children])for(const id of [...el.copies.keys()])if(gone.has(id))dropCopy(el,id);
-  for(const rec of recs){
-    if(gone.has(rec.mid))continue;
-    const el=show_message(c,rec),copy=el.copies.get(rec.mid)||{peer:rec.peer,end:0};
-    if(ends.has(rec.mid))copy.end=ends.get(rec.mid);
-    if(marks.has(rec.mid))Object.assign(copy,marks.get(rec.mid));
-    el.copies.set(rec.mid,copy);
-    if(rec.mid>((me.seenMax||{})[c.id]||0)){if(!rec.mine)buzz();me.seenMax={...me.seenMax,[c.id]:rec.mid};save()}
-    if(rec.ttl&&!rec.mine&&!document.hidden&&!c.marked.has(rec.mid)){c.marked.add(rec.mid);await api("mark_read",{...auth(),p_msg:rec.mid,p_seconds:rec.ttl})}
-  }
-  for(const el of c.bubbles.values())decorate(c,el);
-  c.readSent=c.readSent||new Set();
-  const unread=recs.filter(r=>!r.mine&&!gone.has(r.mid)&&!c.readSent.has(r.mid)).map(r=>r.mid);
-  if(unread.length&&!document.hidden&&$("info").hidden){
-    unread.forEach(x=>c.readSent.add(x));
-    api("mark_seen",{...auth(),p_msgs:unread.slice(-200),p_read:!!setting("readReceipts")}).catch(()=>{});
-  }
+  for(const rec of dirty)await putMsg(rec);
+  for(const [f,ks] of Object.entries(reads))for(const [k,u] of Object.entries(ks))sendCtl(f,RCPT+JSON.stringify({k,u}));
 }
-async function msgState(peer){
-  if(!noState)try{return await api("msg_state",{...auth(),p_peer:peer.sid})}catch(err){if(/ 404 /.test(err.message))noState=true;else throw err}
-  return api("sync_chat",{...auth(),p_peer:peer.sid});
+async function fetchNew(){
+  const changed=await pull(),c=open;
+  if(c){
+    if(changed&&!c.gid&&$("info").hidden){paint($("peeravatar"),c.id);$("peer").textContent=who(c.id)+((me.verified||{})[c.id]?" ✅":"")}
+    await render(c);
+  }else if(changed&&priv)list();
 }
-let noState=false;
-setInterval(()=>{for(const el of [...$("msgs").children])for(const [id,copy] of [...el.copies])if(copy.end&&Date.now()>=copy.end)dropCopy(el,id)},500);
+// Abgelaufene Nachrichten (Selbstlöschen) verschwinden auf dem Gerät.
+setInterval(async()=>{
+  if(!priv||!me||!me.exp)return;
+  const now=Date.now(),due=Object.entries(me.exp).filter(([,t])=>t<=now).map(([k])=>k);if(!due.length)return;
+  const exp={...me.exp};due.forEach(k=>delete exp[k]);me.exp=exp;save();
+  await delMsgs(due).catch(()=>{});due.forEach(dropBubble);
+},1000);
+// Alte Nachrichten nach der eingestellten Zeit vom Gerät löschen.
+async function cleanOld(){
+  const d=Number(setting("keepDays"));if(!d)return;
+  const rows=await tx("msgs","readonly",o=>o.getAll()),lim=Date.now()-d*864e5,old=[];
+  for(const r of rows){const x=await unseal(r).catch(()=>null);if(x&&atOf(x)<lim)old.push(x.mid)}
+  if(old.length)await delMsgs(old);
+}
 let busy=false;
 async function poll(){
   clearTimeout(timer);
