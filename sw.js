@@ -3,7 +3,7 @@ const ICON="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAA
 // ---------- Update-Schutz (Version 49) ----------
 // Öffentliche Schlüssel des Entwicklers. Werden mit signieren.html eingesetzt.
 // Ist die Liste leer, ist der Schutz aus und die App lädt wie bisher.
-const KEYS=[{"kid":"3dac23100aaf","x":"M1xbm99yqy3dCGbu7mruCJJktJ85T_5-rr_-9vDyYjA","y":"vRqHpfq9ZVJLCkb8nubj57Kituxp6ypsXymEbqoz4FI"}];
+const KEYS=[{"kid":"60fe7539bdb9","x":"DAGU_mPeklMp0Nl39aSWumpmyvU82N5PMnCKUtRCkks","y":"C24bhDCkusnMGAB5noQSfAxX9FD3fh62oFD1WbFOciI"}];
 // Wie es funktioniert: Die App kommt immer aus dem Zwischenspeicher des Handys (die zuletzt geprüfte
 // Version). Im Hintergrund wird nachgesehen, ob es eine neue index.html gibt. Sie wird nur übernommen,
 // wenn index.sig dazu passt: richtige Prüfsumme, gültige Unterschrift, Versionsnummer nicht kleiner.
