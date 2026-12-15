@@ -825,6 +825,7 @@ html[data-theme=light] .stat.warn{color:#b26a00}html[data-theme=light] .stat.bad
 #updbar[hidden]{display:none}#updbar span{flex:1}#updbar.bad{background:color-mix(in srgb,#ef4444 22%,var(--card2))}
 #updgo{padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:.85rem}
 #updx{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--muted)}#updx .ic{width:18px;height:18px}
+html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -919,7 +920,7 @@ html[data-theme=light] .stat.warn{color:#b26a00}html[data-theme=light] .stat.bad
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 49<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.0<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
 <button id="picdel" type="button" hidden>Bild entfernen</button></div>
@@ -997,6 +998,8 @@ html[data-theme=light] .stat.warn{color:#b26a00}html[data-theme=light] .stat.bad
 <label class="row"><span>Fotoqualität</span><select data-sel="photoSize"><option value="1280">Normal</option><option value="800">Klein</option></select></label>
 <label class="row"><span>Stimme verstellen<small>Für deine Sprachnachrichten.</small></span><input type="checkbox" role="switch" data-set="disguise"></label>
 <label class="row"><span>Senden-Knopf bei Enter</span><input type="checkbox" role="switch" data-set="enterSend"></label>
+<label class="row"><span>Chatliste sortieren</span><select data-sel="sortChats" aria-label="Chatliste sortieren"><option value="recent">Neueste zuerst</option><option value="unread">Ungelesene zuerst</option><option value="name">Nach Name</option></select></label>
+<label class="row"><span>Tastatur-Vorschläge aus<small>Keine Autokorrektur und keine Wortvorschläge beim Schreiben.</small></span><input type="checkbox" role="switch" data-set="noSuggest"></label>
 <label class="row"><span>Verlauf automatisch löschen<small>Ältere Nachrichten auf diesem Gerät.</small></span><select data-sel="keepDays"><option value="0">Nie</option><option value="1">Nach 1 Tag</option><option value="7">Nach 7 Tagen</option><option value="30">Nach 30 Tagen</option><option value="90">Nach 90 Tagen</option></select></label>
 </div>
 </div>
@@ -1010,6 +1013,7 @@ html[data-theme=light] .stat.warn{color:#b26a00}html[data-theme=light] .stat.bad
 <label class="row"><span>Bunte Profilbilder<small>Aus: alle in Grüntönen.</small></span><input type="checkbox" role="switch" data-set="colorAvatars"></label>
 <label class="row"><span>Blasenform</span><select data-sel="bubble"><option value="round">Rund</option><option value="square">Eckig</option></select></label>
 <label class="row"><span>Kompakte Liste</span><input type="checkbox" role="switch" data-set="compact"></label>
+<label class="row"><span>Animationen reduzieren<small>Ruhiger, ohne Bewegungen und Übergänge.</small></span><input type="checkbox" role="switch" data-set="calm"></label>
 </div>
 </div>
 <div data-page="data" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Daten und Speicher</h1>
@@ -1053,54 +1057,10 @@ html[data-theme=light] .stat.warn{color:#b26a00}html[data-theme=light] .stat.bad
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 49 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.0 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Quantensicher</b><p>Jede Nachricht hat zusätzlich eine Hülle mit ML-KEM-768 (wie Signal und Apple). Auch ein künftiger Quantencomputer öffnet heute mitgeschnittene Nachrichten nicht.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
-<h2>Probier es aus</h2>
-<div class="demo2">
-<div class="dstep"><span class="dwho me">Du</span><div class="dbody"><p class="dlabel">Du schreibst</p><input id="demo" placeholder="Schreib etwas" maxlength="80" autocomplete="off" value="Treffen wir uns um 8? 🍕"></div></div>
-<div class="dlink"><span class="pill" id="dlock"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Wird verschlüsselt</span><span id="demokey"></span></div>
-<div class="dstep"><span class="dwho srv"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg></span><div class="dbody"><p class="dlabel">Das sieht der Server</p><code id="demoout">…</code></div></div>
-<div class="dlink"><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Nur Max hat den Schlüssel</span></div>
-<div class="dstep"><span class="dwho you">MA</span><div class="dbody"><p class="dlabel">Max liest</p><span class="dbub you" id="demoin"></span></div></div>
-<div class="dfoot"><button type="button" class="pillbtn soft" id="demoagain"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Neuer Schlüssel</button><button type="button" class="pillbtn soft" id="demohack"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg>Wenn jemand mitliest?</button></div>
-<p class="dnote" id="demonote">Jede Nachricht bekommt einen eigenen Schlüssel. Tippe auf „Neuer Schlüssel“: gleicher Text, völlig anderer Zeichensalat.</p>
-</div>
-<h2>Neu in Version 49</h2>
-<ul class="group whatsnew"><li><b>Quantenschutz sichtbar:</b> im Chat-Kopf, im Profil und in der Nachrichten-Info. Fehlt er, siehst du einen gelben Hinweis.</li><li><b>Schlüssel geändert:</b> Schreiben ist gesperrt, bis ihr neu geprüft habt.</li><li><b>Sicherheitsstatus</b> unter Einstellungen: Was geschützt ist und was noch fehlt.</li><li><b>Update-Schutz:</b> Die App installiert nur Versionen mit der Unterschrift des Entwicklers, nie ältere.</li></ul>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 48</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li><b>QR-Code:</b> Dein QR-Code zum Hinzufügen und Prüfen (Profil und Konto, Neuer Kontakt).</li><li>Beim Treffen: Einer zeigt seinen Prüf-Code, der andere scannt, und ihr seid beide geprüft.</li><li>Standard jetzt Schwarz und Grün, ruhig und schlicht. Alles andere unter Darstellung einstellbar, auch „Bunte Profilbilder“.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 47</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Passwörter haben jetzt 8 bis 36 Zeichen.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 46</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Ruhigeres, erwachsenes Aussehen: schlichte Symbole, flache Knöpfe in einer Farbe.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 45</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Design „Echtes Schwarz“ für OLED-Handys.</li><li>Neue Chat-Hintergründe: Sonnenuntergang, Ozean, Wald, Lavendel, Sternennacht, mit Vorschau.</li><li>Eigenes Foto als Chat-Hintergrund, verschlüsselt nur auf deinem Gerät.</li><li>Gruppenbilder: Wer die Gruppe erstellt hat, tippt im Gruppen-Profil aufs Bild.</li><li>„Neuer Kontakt“ klappt auf wie „Neue Gruppe“.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 44</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li><b>Quantensicher:</b> zusätzliche Hülle mit ML-KEM-768 um jede Nachricht.</li><li><b>Tresor:</b> Kontakte, Namen und Einstellungen liegen auf dem Gerät jetzt komplett verschlüsselt.</li><li>Passwort-Schutz mit Argon2id, dem aktuellen Standard.</li><li>Spam-Schutz für Briefkästen.</li><li>Aufgeräumt: eigenes Profil als Karte, kürzere Einstellungen.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 43</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Schlüssel prüfen: „GhostNote öffnen“ kopiert deinen Code und öffnet ghostnote.pro in einem Schritt.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 42</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Einstellungen auswählen in einem Fenster, das von unten hochfährt, statt grauer Klapp-Menüs.</li><li>Jede Einstellung hat jetzt ein farbiges Symbol, wie im Hauptmenü.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 41</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Erster Start: Sicherheits-Check, der zeigt, was gerade geschützt wurde, und Anzeige der Passwort-Stärke.</li><li>Startseite wieder in Grün statt bunt.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 40</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Neues Verschlüsselungs-Beispiel: Du siehst, wie deine Nachricht verschlüsselt durch den Server geht und bei Max wieder lesbar ankommt.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 39</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Kontakt antippen öffnet zuerst sein Profil: ID mit Kopieren, Prüfen, und „Nachricht“ zum Schreiben.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 38</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Chats durchsuchen und filtern: Alle, Ungelesen, Personen, Gruppen.</li><li>Kontakte von A bis Z, mit Suche und Karte „Kontakt hinzufügen“.</li><li>Dein Profilbild oben rechts, weiche Übergänge zwischen den Seiten.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 37</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<ul class="group whatsnew"><li>Schlüssel prüfen in drei klaren Schritten, mit Einfügen-Knopf.</li><li>Alle Bildschirme überarbeitet: Symbole, Karten, weniger Text.</li></ul></details>
-<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Frühere Versionen</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
-<h2>Version 36</h2>
-<ul class="group whatsnew"><li>Schlüssel prüfen wieder per Prüfcode (kopieren und einfügen). Der Prüf-Link bleibt als anderer Weg.</li><li>Prüfen ist nur beim ersten Mal Pflicht. Ob die App später noch mal fragt, stellst du unter Privatsphäre ein: nie oder nach 1 Tag bis 6 Monaten.</li></ul>
-<h2>Version 35</h2>
-<ul class="group whatsnew"><li>Neues Design: freundliche Farben, Profilbilder mit Farbverlauf, Pastell-Hintergrund im Chat.</li><li>Hell oder dunkel passt sich jetzt automatisch an dein Handy an.</li><li>Geprüfte Kontakte bekommen ein Abzeichen statt ✅.</li><li>Neuer Knopf „+“ für einen neuen Chat.</li></ul>
-<h2>Version 34</h2>
-<ul class="group whatsnew"><li>Neues Chat-Aussehen: Uhrzeit und Haken in der Blase, Zipfel an der letzten Nachricht, Namen in Gruppen farbig.</li><li>Sprachnachrichten mit Wellenform, Dauer und Spulen.</li><li>Fotos randlos, Emojis allein werden groß.</li><li>Hintergründe zum Auswählen und ein Runter-Knopf mit Zähler.</li></ul>
-<h2>Version 33</h2>
-<ul class="group whatsnew"><li><b>Prüf-Link:</b> Ein Link, den dein Kontakt einmal öffnet, dann seid ihr beide geprüft.</li><li>Einstellungen neu sortiert, mit kurzen Infos hinter dem „i“.</li><li>Heller Modus unter Darstellung.</li><li>ID löschen, wenn sie lange unbenutzt ist (Sicherheit).</li></ul>
-</details>
+<h2>Version 1.0</h2>
+<ul class="group whatsnew"><li><b>Ende-zu-Ende verschlüsselt</b> mit eigenem Schlüssel für jede Nachricht, zusätzlich quantensicher.</li><li><b>Gegenseitige Schlüsselprüfung</b> per Prüfcode, Prüf-Link oder QR-Code. Erst wenn ihr euch beide geprüft habt, könnt ihr schreiben.</li><li>Profil mit Bild, eigene Namen für Kontakte, Gruppen, Fotos, Sprachnachrichten, Selbstlöschen.</li><li>Daten auf dem Gerät verschlüsselt, Sperre mit Passwort, PIN oder Rechner-Tarnung, ID löscht sich bei Nichtnutzung.</li><li>Sicherheitsstatus und Update-Schutz: Nur vom Entwickler unterschriebene Versionen werden installiert.</li></ul>
 <div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von Fachleuten geprüft. Mehr unter Privatsphäre → Was der Server sieht.</span></div>
 </div>
 </div>
@@ -1170,7 +1130,7 @@ html[data-theme=light] .stat.warn{color:#b26a00}html[data-theme=light] .stat.bad
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 49</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="50">Version 1.0</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
@@ -1937,7 +1897,9 @@ if(window.top!==window.self){document.documentElement.style.display="none";throw
 const URL_BASE="https://tkhagpvximcmghrwuqdi.supabase.co/rest/v1/";
 const PUSH_URL="https://tkhagpvximcmghrwuqdi.supabase.co/functions/v1/notify";
 const KEY="sb_publishable_SXNazjf8mK1lHJEYtAHLDw_gEaJZCEd";
-const STORE="onemessage3";
+const STORE="onemessage-1";
+// Version 1.0 ist ein Neustart: Alle alten Konten sind auf dem Server gelöscht, darum auch hier weg.
+try{if(localStorage.getItem("onemessage3")!==null){localStorage.removeItem("onemessage3");indexedDB.deleteDatabase("onemessage")}}catch{}
 // Impressum: vor der Veröffentlichung ausfüllen (Pflicht in Deutschland).
 const OWNER={name:"",street:"",city:"",mail:""};
 const $=id=>document.getElementById(id);
@@ -2340,13 +2302,13 @@ function notice(key,m,r){
   if(m.id<=((me.seenMax||{})[key]||0))return false;
   me.unread={...me.unread,[key]:((me.unread||{})[key]||0)+1};previews[key]=preview(r);return true;
 }
-const DEFAULTS={colorAvatars:false,reverify:"0",theme:"oled",vlinkHours:"24",idleDays:"180",decoy:false,jitter:false,tone:"ping",keepDays:"0",bubble:"round",compact:false,readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
+const DEFAULTS={calm:false,sortChats:"recent",noSuggest:false,colorAvatars:false,reverify:"0",theme:"oled",vlinkHours:"24",idleDays:"180",decoy:false,jitter:false,tone:"ping",keepDays:"0",bubble:"round",compact:false,readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
 const setting=key=>key==="wall"?((w=>w==="pattern"?"plain":w)(me.wall??"plain")):key==="lockAfter"?me.lockAfter??(me.autolock===false?"-1":"0"):me[key]??DEFAULTS[key];
 const darkMQ=matchMedia("(prefers-color-scheme: light)");darkMQ.addEventListener?.("change",()=>{if(me)look()});
-function look(){const r=document.documentElement,t=setting("theme"),th=t==="auto"?(darkMQ.matches?"light":"dark"):t==="oled"?"dark":t;r.dataset.theme=th;r.dataset.oled=String(t==="oled");const tc=document.querySelector("meta[name=theme-color]");if(tc)tc.content=th==="light"?"#f2f4f5":"#000000";r.dataset.accent=setting("accent");r.dataset.coloravatars=String(!!setting("colorAvatars"));wallApply();r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
+function look(){const r=document.documentElement,t=setting("theme"),th=t==="auto"?(darkMQ.matches?"light":"dark"):t==="oled"?"dark":t;r.dataset.theme=th;r.dataset.oled=String(t==="oled");const tc=document.querySelector("meta[name=theme-color]");if(tc)tc.content=th==="light"?"#f2f4f5":"#000000";r.dataset.accent=setting("accent");r.dataset.coloravatars=String(!!setting("colorAvatars"));r.dataset.calm=String(!!setting("calm"));{const ns=!!setting("noSuggest"),t=$("text");if(t){t.spellcheck=!ns;t.setAttribute("autocorrect",ns?"off":"on");t.setAttribute("autocapitalize",ns?"off":"sentences");t.setAttribute("autocomplete","off")}}wallApply();r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
 function optText(sel,val){const o=document.querySelector('[data-sel="'+sel+'"] option[value="'+val+'"]');return o?o.textContent:""}
 function mainSummary(){
-  const ids=Object.keys(me.contacts||{}).filter(id=>!(me.blocked||{})[id]),ok=ids.filter(id=>(me.verified||{})[id]).length;
+  const ids=Object.keys(me.contacts||{}).filter(id=>!(me.blocked||{})[id]),ok=ids.filter(id=>(me.verified||{})[id]&&(me.vby||{})[id]===me.verified[id]).length;
   const sv=$("sumverify");sv.hidden=!ids.length;sv.className="pill2 "+(ok===ids.length?"good":"warn");sv.textContent=ok+" von "+ids.length+" Kontakten geprüft";
   const la=String(setting("lockAfter"));$("sumlock").textContent=la==="-1"?"Sperre aus":la==="0"?"Sperrt sofort":"Sperrt "+optText("lockAfter",la).replace("Nach","nach");
   $("sumlock").className="pill2 "+(la==="-1"?"warn":"");
@@ -2363,7 +2325,6 @@ function page(name){
   if(name==="privacy")fillBlocked();
   if(name==="data")fillData();
   if(name==="legal")fillLegal();
-  if(name==="about")demoRun();
   if(name==="secstat"){swMsg({om:"status"});fillSecStat()}
   if(name==="notify"){$("pushdiagbox").hidden=true;$("pushdiag").replaceChildren()}
   if(name==="security"){qView();$("qdone").textContent=""}for(const el of document.querySelectorAll("[data-page]"))el.hidden=el.dataset.page!==name;syncPicks();$("error").textContent="";$("pwdone").textContent="";$("pwform").reset();scrollTo(0,0)}
@@ -2481,7 +2442,9 @@ function list(){
   // Chats: Filter (Alle, Ungelesen, Personen, Gruppen) und Suche.
   const q=($("q").value||"").trim().toLowerCase(),un=k=>((me.unread||{})[k]||0)>0;
   const keys=[...groups,...active].filter(k=>hit(k,q)&&(homeF==="all"||homeF==="unread"&&un(k)||homeF==="groups"&&(me.groups||{})[k]||homeF==="one"&&!(me.groups||{})[k]));
-  $("chats").replaceChildren(...keys.sort((x,y)=>at(y)-at(x)).map(chatRow));
+  const so=setting("sortChats"),nm=k=>(me.groups||{})[k]?me.groups[k].name:who(k);
+  const cmp=so==="name"?(x,y)=>nm(x).localeCompare(nm(y),"de",{sensitivity:"base"}):so==="unread"?(x,y)=>(un(y)-un(x))||at(y)-at(x):(x,y)=>at(y)-at(x);
+  $("chats").replaceChildren(...keys.sort(cmp).map(chatRow));
   $("nohits").hidden=!(groups.length+active.length)||keys.length>0;$("nohits").textContent=q?"Nichts gefunden.":homeF==="unread"?"Alles gelesen.":"Hier ist noch nichts.";
   $("segu").textContent=[...groups,...active].filter(un).length||"";
   paint($("homeav"),me.id);paint($("homeav2"),me.id);
@@ -2523,24 +2486,6 @@ $("pwform").onsubmit=async e=>{
   }catch(err){fail(err)}
   button.disabled=false;
 };
-// Vorführung: echte AES-256-Verschlüsselung mit einem frischen Schlüssel pro Durchlauf.
-let demoT=0,demoN=0;
-async function demoRun(){
-  const t=$("demo").value,n=++demoN,raw=crypto.getRandomValues(new Uint8Array(32));
-  const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt"]);
-  const box=t?b64(await crypto.subtle.encrypt({name:"AES-GCM",iv:crypto.getRandomValues(new Uint8Array(12))},key,enc.encode(t))):"";
-  raw.fill(0);if(n!==demoN)return;
-  $("demokey").textContent=t?"Schlüssel #"+[...crypto.getRandomValues(new Uint8Array(2))].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase():"";
-  const p=$("dlock");p.classList.remove("lock");void p.offsetWidth;p.classList.add("lock");
-  // Kurz durchwürfeln, dann den echten Zeichensalat zeigen.
-  const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let i=0;clearInterval(demoT);
-  if(!box){$("demoout").textContent="…";$("demoin").textContent="…";return}
-  demoT=setInterval(()=>{i++;$("demoout").textContent=[...box].map((c,k)=>k<i*box.length/8?c:abc[Math.random()*64|0]).join("");if(i>=8){clearInterval(demoT);$("demoout").textContent=box}},45);
-  $("demoin").textContent=t;
-}
-$("demo").oninput=()=>demoRun();
-$("demoagain").onclick=()=>{demoRun();$("demonote").textContent="Gleicher Text, neuer Schlüssel, völlig anderer Zeichensalat. Wer einen Schlüssel stiehlt, kann damit keine anderen Nachrichten öffnen."};
-$("demohack").onclick=()=>{$("demonote").textContent="Selbst wer den Server hackt, sieht nur diesen Zeichensalat. Ohne Max’ Schlüssel, der nur auf seinem Handy liegt, ist er wertlos. Auch für uns."};
 $("push").onchange=async()=>{
   const box=$("push");box.disabled=true;$("error").textContent="";
   try{await(box.checked?pushOn():pushOff())}catch(err){box.checked=false;fail(err)}
@@ -2653,7 +2598,7 @@ $("group").onsubmit=async e=>{
     const members=[...document.querySelectorAll("#gpick input:checked")].map(x=>x.value),name=$("gname").value.trim();
     if(!name||!members.length)throw new Error("Name eingeben und mindestens einen Kontakt anhaken.");
     if(members.length>14)throw new Error("Höchstens 15 Personen pro Gruppe.");
-    const raw=members.filter(id=>!(me.verified||{})[id]);
+    const raw=members.filter(id=>!(me.verified||{})[id]||(me.vby||{})[id]!==me.verified[id]);
     if(raw.length)throw new Error("Prüfe zuerst den Schlüssel von: "+raw.map(who).join(", "));
     const gid=randomId();me.groups={...me.groups,[gid]:{name,members:[me.id,...members]}};save();
     $("gname").value="";$("newgroup").open=false;for(const x of document.querySelectorAll("#gpick input"))x.checked=false;
@@ -2688,14 +2633,14 @@ const keyMoved=(c,id)=>checked(c,id)&&(me.verified||{})[id]!==c.keys[id].fp;
 const titleText=id=>who(id);
 // Ohne Prüfung kein Schreiben: Statt dem Eingabefeld erscheint ein Hinweis.
 function gate(){
-  const c=open;if(!c||!c.keys)return;$("peer").classList.toggle("vf",!c.gid&&checked(c,c.id)&&!keyMoved(c,c.id)&&!vDue(c.id));
+  const c=open;if(!c||!c.keys)return;$("peer").classList.toggle("vf",!c.gid&&both(c,c.id)&&!vDue(c.id));
   if(!c.gid&&c.keys[c.id]&&vDue(c.id)&&!c.dueShown){c.dueShown=true;toast("Zeit, den Schlüssel von "+who(c.id)+" neu zu prüfen. Oben auf den Namen tippen. Schreiben geht trotzdem.")}
-  c.missing=c.peers.filter(p=>!checked(c,p.id)||keyMoved(c,p.id)).map(p=>p.id);
-  const moved=c.missing.filter(id=>checked(c,id));
+  c.missing=c.peers.filter(p=>!both(c,p.id)).map(p=>p.id);
+  const moved=c.missing.filter(id=>checked(c,id)&&keyMoved(c,id)),wait=c.missing.filter(id=>checked(c,id)&&!keyMoved(c,id));
   const inInfo=!$("info").hidden,stop=c.missing.length>0;
   $("vbar").hidden=inInfo||!stop;$("send").hidden=inInfo||stop;
-  if(stop)$("vtext").textContent=c.gid?"Prüfe zuerst den Schlüssel von: "+c.missing.map(who).join(", ")
-    :moved.length?"Der Schlüssel von "+who(c.id)+" hat sich geändert. Prüft neu, dann kannst du wieder schreiben.":"Prüfe zuerst den Schlüssel von "+who(c.id)+". Dann kannst du schreiben.";
+  if(stop)$("vtext").textContent=c.gid?"Noch nicht gegenseitig geprüft: "+c.missing.map(who).join(", ")
+    :wait.length?"Du hast "+who(c.id)+" geprüft. Jetzt muss "+who(c.id)+" noch deinen Code prüfen. Schick deinen Code.":moved.length?"Der Schlüssel von "+who(c.id)+" hat sich geändert. Prüft neu, dann kannst du wieder schreiben.":"Prüfe zuerst den Schlüssel von "+who(c.id)+". Dann kannst du schreiben.";
   pqUi();
 }
 $("vgo").onclick=async()=>{
@@ -2703,10 +2648,11 @@ $("vgo").onclick=async()=>{
   try{if(c.gid){await chat(c.missing[0])}info(true);$("safetyh").scrollIntoView({block:"start"})}catch(err){fail(err)}
 };
 function fillVerify(){
-  const c=open;if(!c||c.gid)return;const k=c.keys[c.id],ok=checked(c,c.id),moved=k&&keyMoved(c,c.id),due=ok&&vDue(c.id),name=who(c.id),need=!ok||moved||due;
+  const c=open;if(!c||c.gid)return;const k=c.keys[c.id],ok=checked(c,c.id),moved=k&&keyMoved(c,c.id),due=ok&&vDue(c.id),name=who(c.id),mutual=ok&&!moved&&both(c,c.id),need=!ok||moved||due||!mutual;
   const every=optText("reverify",setting("reverify")).replace("Nach","nach");
   const [t,txt,cls]=!k?["Schlüssel nicht verfügbar",c.keyErr||"Versuch es gleich noch mal.","na"]
     :moved?["Schlüssel geändert","Zum Beispiel durch ein neues Handy, oder jemand hängt sich dazwischen. Bis ihr neu geprüft habt, ist Schreiben gesperrt.","warn"]
+    :!mutual?["Warte auf "+name,"Du hast den Code von "+name+" geprüft. Jetzt muss "+name+" deinen Code prüfen. Schick deinen Code (Schritt 1 und 2).","warn"]
     :due?["Zeit für eine neue Prüfung","Deine Einstellung: "+every+". Schreiben geht trotzdem.","warn"]
     :ok?["Geprüft",Number(setting("reverify"))?"Die App erinnert dich "+every+" an eine neue Prüfung.":"Ihr seid sicher verbunden. Das müsst ihr nie wieder machen.","ok"]
     :["Noch nicht geprüft","Nur beim ersten Mal nötig. Bis dahin ist Schreiben gesperrt.","warn"];
@@ -2845,7 +2791,7 @@ for(const sel of pickSels()){
   const row=sel.closest(".row");if(row)row.addEventListener("click",e=>{if(e.target.closest("button.i,button.pick"))return;e.preventDefault();openPick(sel)});
 }
 // Symbole für jede Zeile in den Einstellungs-Unterseiten (wie im Hauptmenü).
-const ROWICON={colorAvatars:["palette","t-gray"],blockUnknown:["ban","t-red"],readReceipts:["check","t-blue"],reverify:["shield","t-green"],vlinkHours:["link","t-blue"],preview:["eye","t-gray"],cover:["eyeoff","t-violet"],
+const ROWICON={calm:["sparkle","t-gray"],sortChats:["updown","t-gray"],noSuggest:["text","t-gray"],colorAvatars:["palette","t-gray"],blockUnknown:["ban","t-red"],readReceipts:["check","t-blue"],reverify:["shield","t-green"],vlinkHours:["link","t-blue"],preview:["eye","t-gray"],cover:["eyeoff","t-violet"],
   decoy:["sparkle","t-teal"],jitter:["timer","t-orange"],lockAfter:["lock","t-green"],qmode:["key","t-violet"],pinShuffle:["grid","t-gray"],idleDays:["trash","t-red"],
   push:["bell","t-red"],sound:["wave","t-orange"],vibrate:["phone","t-violet"],quiet:["moon","t-blue"],tone:["mic","t-teal"],
   defTtl:["timer","t-violet"],photoSize:["photo","t-blue"],disguise:["mic","t-orange"],enterSend:["send","t-teal"],keepDays:["trash","t-gray"],
@@ -2890,7 +2836,7 @@ $("gpicfile").onchange=async()=>{
 // wird nie an den Server geschickt. Wer den Link öffnet, vergleicht den Code darin mit dem
 // Code, den seine App erwartet. Passt er, stimmen die Schlüssel in BEIDE Richtungen. Dann
 // geht eine Bestätigung zurück, die nur mit dem Link-Schlüssel erstellt werden kann.
-const VOK="\u0000vok:";
+const VOK="\u0000vok:",VCK="\u0000vck:";
 const VLINK=/(?:^|[#&?\s])v=([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/;
 const b64u=b=>b64(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64u=x=>un64(x.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-x.length%4)%4));
@@ -2975,7 +2921,7 @@ async function vokIn(f,x){
   const k=await keyInfo(f,await serverId(f));
   delete me.vlinks[x.t];
   if(k.fp!==rec.fp){save();return false}
-  me.verified={...me.verified,[f]:k.fp};me.vtime={...me.vtime,[f]:Date.now()};afterVerify(f);save();
+  me.verified={...me.verified,[f]:k.fp};me.vby={...me.vby,[f]:k.fp};me.vtime={...me.vtime,[f]:Date.now()};afterVerify(f);save();
   if(open&&open.id===f&&open.keys){open.keys[f]=k;gate();$("peer").textContent=titleText(f);if(!$("info").hidden)fillInfo()}
   if(rec.qr)$("qrshow").hidden=true;
   toast(who(f)+(rec.qr?" hat deinen Prüf-Code gescannt.":" hat deinen Prüf-Link geöffnet.")+" Ihr seid gegenseitig geprüft.");
@@ -3176,7 +3122,7 @@ function fillInfo(){
   $("infoid").classList.toggle("plain",!!group||who(c.id)===c.id);
   const chips=[["Ende-zu-Ende verschlüsselt","good"]];
   if(!group){const q=pqState(c.id);if(q==="yes")chips.push(["Quantensicher","good"]);else if(q==="no")chips.push(["Ohne Quantenschutz","warn"]);else if(q==="srv")chips.push(["Quantenschutz wird bestätigt",""])}
-  if(!group)chips.push(!(c.keys&&checked(c,c.id))?["Noch nicht geprüft","warn"]:keyMoved(c,c.id)?["Schlüssel geändert","warn"]:vDue(c.id)?["Neu prüfen","warn"]:["Schlüssel geprüft","good"]);
+  if(!group)chips.push(!(c.keys&&checked(c,c.id))?["Noch nicht geprüft","warn"]:keyMoved(c,c.id)?["Schlüssel geändert","warn"]:!both(c,c.id)?["Wartet auf Gegenseite","warn"]:vDue(c.id)?["Neu prüfen","warn"]:["Schlüssel geprüft","good"]);
   if(!group&&(me.pending||{})[c.id])chips.push(["Anfrage","warn"]);
   $("chips").replaceChildren(...chips.map(([t,k])=>{const s=document.createElement("span");s.className=k;s.textContent=t;return s}));
   const muted=!!(me.muted||{})[c.id];$("imute").classList.toggle("on",muted);$("imute").querySelector("span").textContent=muted?"Laut":"Stumm";
@@ -3343,8 +3289,8 @@ function pqUi(){
     $("peersub").textContent=(g?g.members.length:0)+" Mitglieder · "+(no?no+" ohne Quantenschutz":"Tippen für Infos");
     $("peersub").classList.toggle("warn",!!no);$("pqbar").hidden=true;return;
   }
-  const q=pqState(c.id),ok=checked(c,c.id)&&!keyMoved(c,c.id);
-  $("peersub").textContent=(q==="yes"?"Quantensicher":q==="no"?"Ohne Quantenschutz":"Verschlüsselt")+" · "+(ok?"Geprüft":"Nicht geprüft");
+  const q=pqState(c.id),ok=both(c,c.id),half=!ok&&checked(c,c.id)&&!keyMoved(c,c.id);
+  $("peersub").textContent=(q==="yes"?"Quantensicher":q==="no"?"Ohne Quantenschutz":"Verschlüsselt")+" · "+(ok?"Geprüft":half?"Wartet auf Gegenseite":"Nicht geprüft");
   $("peersub").classList.toggle("warn",q==="no");
   $("pqtext").textContent=who(c.id)+" nutzt eine ältere Version. Eure Nachrichten bleiben Ende-zu-Ende verschlüsselt, aber ohne Schutz vor künftigen Quantencomputern. Bitte "+who(c.id)+", die App neu zu laden.";
   $("pqbar").hidden=q!=="no"||!$("info").hidden;
@@ -3459,7 +3405,7 @@ let sendQ=Promise.resolve(),curPq=false;
 function send(peer,plain,quiet,meta){const p=sendQ.then(()=>sendNow(peer,plain,quiet,meta));sendQ=p.catch(()=>{});return p}
 async function sendNow(peer,plain,quiet,meta){
   // Ohne gültige Prüfung geht nichts raus außer Prüf-Bestätigung, Quittung und Löschen (auch kein Profil, keine Reaktion).
-  if(!/^\u0000(vok|rcpt|del):/.test(plain.replace(/^\u0000ttl:\d+\n/,""))){
+  if(!/^\u0000(vok|vck|rcpt|del):/.test(plain.replace(/^\u0000ttl:\d+\n/,""))){
     const k=await keyInfo(peer.id,peer.sid);if((me.verified||{})[peer.id]!==k.fp)throw new Error("Prüfe zuerst den Schlüssel von "+who(peer.id)+".");
   }
   const m=meta||{u:randomId(),s:Date.now()};
@@ -3492,11 +3438,25 @@ async function shareProfile(peer){
   me.profileSent={...me.profileSent,[peer.id]:tag};save();
 }
 // Nach einer Prüfung gleich den eigenen Quanten-Schlüssel über den geprüften Kanal schicken.
-function afterVerify(id){setTimeout(()=>{pair(id).then(shareProfile).catch(()=>{})},300)}
+function afterVerify(id){setTimeout(async()=>{try{
+  const p=await pair(id),k=await keyInfo(id,p.sid);if((me.verified||{})[id]!==k.fp)return;
+  if((me.vckSent||{})[id]!==k.fp){await send(p,VCK+JSON.stringify({f:k.fp}),true);me.vckSent={...me.vckSent,[id]:k.fp};save()}
+  await shareProfile(p);
+}catch{}},300)}
+// Bestätigung: Der Kontakt hat meinen Schlüssel geprüft.
+const both=(c,id)=>checked(c,id)&&!keyMoved(c,id)&&(me.vby||{})[id]===c.keys[id].fp;
+async function vckIn(f,fp){
+  const k=await keyInfo(f,await serverId(f));if(k.fp!==fp)return false;
+  if((me.vby||{})[f]===fp)return false;
+  me.vby={...me.vby,[f]:fp};save();
+  if(open&&open.id===f&&open.keys){open.keys[f]=k;gate();if(!$("info").hidden)fillInfo()}
+  toast(who(f)+" hat deinen Schlüssel geprüft."+((me.verified||{})[f]===fp?" Ihr könnt jetzt schreiben.":" Prüf jetzt auch den Code von "+who(f)+"."));
+  return true;
+}
 async function post(c,content){
   if(!c.gid&&(me.blocked||{})[c.id])throw new Error("Du hast diesen Kontakt blockiert.");
   if(!c.gid&&(me.pending||{})[c.id])accept(c.id);
-  if(open===c)gate();if(c.peers.some(p=>!c.keys||!checked(c,p.id)||keyMoved(c,p.id)))throw new Error("Prüfe zuerst den Schlüssel: Oben auf den Namen tippen.");
+  if(open===c)gate();if(c.peers.some(p=>!c.keys||!c.keys[p.id]||!both(c,p.id)))throw new Error("Prüfe zuerst den Schlüssel: Oben auf den Namen tippen.");
   // Löschzeit, Gruppe und Antwort reisen verschlüsselt mit der Nachricht.
   const ttl=Number($("ttl").value),u=randomId(),s=Date.now();
   const rp=c.reply;c.reply=null;$("replybar").hidden=true;
@@ -3598,7 +3558,7 @@ function parse(text){
     try{group=JSON.parse(text.slice(GROUP.length,end))}catch{return null}
     text=text.slice(end+1);
   }
-  let reply=null,react=null,rcpt=null,del=null,vok=null;
+  let reply=null,react=null,rcpt=null,del=null,vok=null,vck=null;
   const ids=x=>Array.isArray(x)?x.filter(v=>typeof v==="string"&&v.length<40).slice(0,200):null;
   if(text.startsWith(REPLY)){
     const end=text.indexOf("\n");
@@ -3616,6 +3576,9 @@ function parse(text){
   }else if(text.startsWith(VOK)){
     try{const x=JSON.parse(text.slice(VOK.length));if(/^[A-Za-z0-9_-]{22}$/.test(x.t)&&/^[A-Za-z0-9_-]{43}$/.test(x.p))vok={t:x.t,p:x.p}}catch{}
     if(!vok||group)return null;
+  }else if(text.startsWith(VCK)){
+    try{const x=JSON.parse(text.slice(VCK.length));if(typeof x.f==="string"&&/^[0-9a-f]{4}( [0-9a-f]{4}){7}$/.test(x.f))vck=x.f}catch{}
+    if(!vck||group)return null;
   }
   let profile=null;
   if(!group&&text.startsWith(PROFILE)){
@@ -3623,7 +3586,7 @@ function parse(text){
       p:typeof x.p==="string"&&x.p.length<80000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+\/=]+$/.test(x.p)?x.p:""};
       const q=x.q;if(q&&typeof q.k==="string"&&q.k.length<1700&&/^[A-Za-z0-9+\/=]+$/.test(q.k)&&Number.isFinite(q.a))profile.q={k:q.k,a:q.a}}catch{return null}
   }
-  return {text,ttl,group,from,u,s,profile,reply,react,rcpt,del,vok};
+  return {text,ttl,group,from,u,s,profile,reply,react,rcpt,del,vok,vck};
 }
 const REPLY="\u0000reply:",REACT="\u0000react:",RCPT="\u0000rcpt:",DEL="\u0000del:",EMOJI=["👍","❤️","😂","😮","😢","🙏"];
 const PROFILE="\u0000profile:";
@@ -3705,6 +3668,7 @@ function seenBefore(f,r){
 }
 async function handle(f,r,addRc){
   if(r.vok)return vokIn(f,r.vok);
+  if(r.vck)return vckIn(f,r.vck);
   if(r.profile)return learnProfile(f,r.profile);
   if(r.rcpt){
     let ch=false;
@@ -3771,12 +3735,12 @@ const AUDIT={internal:"15.12.2026",external:null};
 function fillSecStat(){
   const ids=Object.keys(me.contacts||{}).filter(id=>!(me.blocked||{})[id]),n=ids.length;
   const pqY=ids.filter(id=>pqState(id)==="yes"),pqN=ids.filter(id=>pqState(id)==="no"),pqS=ids.filter(id=>pqState(id)==="srv");
-  const vf=ids.filter(id=>(me.verified||{})[id]);
+  const vf=ids.filter(id=>(me.verified||{})[id]&&(me.vby||{})[id]===me.verified[id]);
   const set=(sid,bid,txt,stat,cls)=>{$(sid).textContent=txt;$(bid).textContent=stat;$(bid).className="stat "+cls};
   set("ss_e2e","sb_e2e","Signal-Prinzip (Double Ratchet, vodozemac). Jede Nachricht mit eigenem Schlüssel.","Aktiv","good");
   set("ss_pq","sb_pq",!n?"Noch keine Kontakte.":pqN.length?"Ohne Schutz: "+pqN.map(who).join(", ")+". Sie brauchen die neue Version.":"ML-KEM-768 zusätzlich zur Kurven-Verschlüsselung."+(pqS.length?" Noch nicht bestätigt: "+pqS.map(who).join(", ")+" (kommt nach der Prüfung).":"")+(n-pqY.length-pqS.length?" "+(n-pqY.length-pqS.length)+" noch nicht nachgesehen.":""),
     n?pqY.length+" von "+n:"–",pqN.length?"warn":"good");
-  set("ss_vf","sb_vf",!n?"Noch keine Kontakte.":n-vf.length?"Ungeprüft: "+ids.filter(id=>!vf.includes(id)).map(who).join(", ")+". Schreiben ist dort gesperrt.":"Alle Kontakte geprüft. Bei einem Schlüsselwechsel wird wieder gesperrt.",
+  set("ss_vf","sb_vf",!n?"Noch keine Kontakte.":n-vf.length?"Noch nicht gegenseitig geprüft: "+ids.filter(id=>!vf.includes(id)).map(who).join(", ")+". Schreiben ist dort gesperrt.":"Alle Kontakte geprüft. Bei einem Schlüsselwechsel wird wieder gesperrt.",
     n?vf.length+" von "+n:"–",n-vf.length?"warn":"good");
   set("ss_vault","sb_vault",(me.kdf==="a2"?"Passwort mit Argon2id, ":"")+"Kontakte und Einstellungen verschlüsselt (XChaCha20-Poly1305). Kein Backup in der Cloud.","Verschlüsselt","good");
   const sw=swStatus;
@@ -3785,7 +3749,7 @@ function fillSecStat(){
   else if(!sw.keys)set("ss_upd","sb_upd","Der Entwickler hat das Unterschreiben noch nicht eingerichtet.","Nicht aktiv","warn");
   else if(sw.bad)set("ss_upd","sb_upd","Ein Update wurde blockiert: "+sw.bad+". Du bleibst auf der geprüften Version.","Blockiert","bad");
   else if(!sw.meta)set("ss_upd","sb_upd","Diese Version ist nicht unterschrieben.","Nicht aktiv","warn");
-  else set("ss_upd","sb_upd","Nur unterschriebene Versionen werden installiert, keine älteren. Aktuell: Version "+sw.meta.v+(sw.pending?", Update bereit.":"."),"Aktiv","good");
+  else set("ss_upd","sb_upd","Nur unterschriebene Versionen werden installiert, keine älteren. Aktuell: Build "+sw.meta.v+(sw.pending?", Update bereit.":"."),"Aktiv","good");
   $("ss_fp").textContent=sw&&sw.meta?sw.meta.h.slice(0,32).match(/.{4}/g).join(" "):"–";
   set("ss_audit","sb_audit",AUDIT.external?"Extern geprüft am "+AUDIT.external+".":"Interne Prüfung am "+AUDIT.internal+". Gefundene Punkte zu Schlüsselprüfung, Quantenschutz und Updates sind behoben, Server-Punkte folgen. Eine Prüfung durch eine unabhängige Fachfirma ist geplant, aber noch nicht erfolgt.",AUDIT.external?"Geprüft":"Ausstehend",AUDIT.external?"good":"warn");
   const warn=pqN.length+(n-vf.length)+(sw&&sw.keys&&sw.meta&&!sw.bad?0:1)+(AUDIT.external?0:1);
@@ -3805,9 +3769,9 @@ $("updx").onclick=()=>{$("updbar").hidden=true};
 if("serviceWorker" in navigator){
   navigator.serviceWorker.addEventListener("message",e=>{
     const d=e.data||{};
-    if(d.om==="update")updBar("Version "+d.v+" ist bereit. Die Unterschrift ist geprüft.",true);
+    if(d.om==="update")updBar("Ein Update ist bereit. Die Unterschrift ist geprüft.",true);
     if(d.om==="bad"){updBar("Update blockiert: "+d.why+". Du bleibst sicher auf dem geprüften Stand.",false);swStatus={...(swStatus||{}),bad:d.why}}
-    if(d.om==="status"){swStatus=d;if(!document.querySelector('[data-page="secstat"]').hidden)fillSecStat();if(d.pending)updBar("Version "+d.pending+" ist bereit. Die Unterschrift ist geprüft.",true)}
+    if(d.om==="status"){swStatus=d;if(!document.querySelector('[data-page="secstat"]').hidden)fillSecStat();if(d.pending)updBar("Ein Update ist bereit. Die Unterschrift ist geprüft.",true)}
     if(d.om==="applied")location.reload();
   });
   navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{swMsg({om:"status"});swMsg({om:"check"})}).catch(()=>{});
