@@ -1,1 +1,109 @@
-# OneMessage
+# Nachweise für One Message
+
+Dieser Ordner belegt, was One Message über seine Sicherheit sagt. Jede Aussage hat einen Test,
+den du selbst laufen lassen kannst. Die Tests stammen vom Entwickler; eine unabhängige Prüfung
+durch eine Fachfirma ist vor dem Start in den App-Stores geplant.
+
+## Inhalt
+
+| Datei | Was sie belegt |
+|---|---|
+| `pruefsummen.md` | Prüfsumme (SHA-256) jeder veröffentlichten Version zum Vergleichen |
+| `signatur_pruefen.py` | Ob `index.html` wirklich vom Entwickler unterschrieben ist |
+| `schema.sql` | Der komplette Server: alle Tabellen, Funktionen und Rechte, ohne Daten |
+| `pruefungen.sql`, `pruefen.sh` | 47 Prüfungen am Server-Code (S1 bis S9) |
+| `kontrolle_echter_server.sql` | Abgleich: läuft auf dem echten Server genau dieser Code? |
+| `notify.ts` | Die Funktion für Benachrichtigungen (ohne Inhalt, ohne Absender) |
+| `app_nachweis.py` | Prüfungen an der echten App gegen den echten Server-Code (N1 bis N10) |
+| `update_nachweis.py` | 10 Prüfungen am Update-Schutz (U1 bis U10) und seine bekannte Lücke (Austausch von `sw.js`) |
+| `bericht_*.md`, `bericht_server.txt` | Ergebnisse des letzten Laufs |
+
+## Was der Server speichert (alle 16 Tabellen)
+
+| Tabelle | Inhalt |
+|---|---|
+| `users` | 64-stelliger Code statt ID, öffentlicher Schlüssel, Prüfsumme des Anmelde-Tokens, letzter Nutzungstag, gewählte Löschfrist, oberes Ende der Einmal-Code-Kette |
+| `sessions` | Prüfsumme der Sitzung, Code, Ablaufzeit (höchstens 12 Stunden) |
+| `inbox` | Empfänger-Code, verschlüsselter Umschlag, Zeitpunkt; gelöscht nach dem Abholen oder nach 30 Tagen |
+| `olm_ids`, `olm_otks`, `pq_keys` | Öffentliche Schlüssel zum Verschlüsseln an diesen Nutzer |
+| `pin_vault` | Nur bei PIN-Entsperren: Prüfsummen von PIN und Gerät, verschlüsseltes Geheimnis |
+| `push_subs` | Benachrichtigungs-Adresse des Geräts, Code, Zeit der letzten Benachrichtigung |
+| `push_config` | Schlüssel des Servers für Benachrichtigungen, nur für den Server lesbar |
+| `verify_links` | Verschlüsselte Prüf-Links mit Ablaufzeit, nach einmal Abholen gelöscht |
+| `rate_log` | IP-Adresse, Art und Zeit einer Anfrage, nach 1 Stunde gelöscht (Schutz gegen Missbrauch) |
+| `claim_count` | Ziel-Code und volle Stunde eines Schlüssel-Abrufs (für die Grenze 10 pro Stunde / 30 pro Tag), nach 24 Stunden gelöscht |
+| `claim_log` | Alt, wird nicht mehr beschrieben (S6.3) |
+| `deleted_ids` | Codes gelöschter IDs, damit niemand sie übernimmt |
+| `abuse_reports`, `bug_reports` | Freiwillige Meldungen und Fehlerberichte, unverschlüsselt |
+
+## 1. Ohne Technik: Fingerabdruck vergleichen
+
+In der App: **Einstellungen > Sicherheitsstatus > Fingerabdruck dieser App-Version**.
+Steht derselbe Wert in `pruefsummen.md`, hast du genau die veröffentlichte Datei.
+
+## 2. Unterschrift prüfen
+
+```
+pip install cryptography
+python3 signatur_pruefen.py ../index.html ../index.sig ../sw.js
+```
+
+Prüft dasselbe wie der Update-Schutz auf jedem Handy: Prüfsumme, Unterschrift mit einem der
+Schlüssel aus `sw.js`, Build-Nummer.
+
+## 3. Server-Code prüfen
+
+Braucht PostgreSQL 15 oder neuer. Legt eine leere Datenbank an, lädt `schema.sql`, führt die
+Prüfungen aus und löscht die Datenbank wieder.
+
+```
+sh pruefen.sh
+```
+
+Was geprüft wird, unter anderem: Der Server speichert keine Telefonnummer, E-Mail, Namen oder
+sichtbare ID (S1). Keine Tabelle ist von außen direkt lesbar (S2). Umschläge enthalten keinen
+Absender und sind nach dem Abholen gelöscht (S3). Anmeldung mit Einmal-Codes, abgehörte Codes
+sind wertlos (S4). PIN-Tresor ans Gerät gebunden (S5). Schlüssel-Abruf ohne eigene ID, Einmal-Schlüssel können nicht leergeräumt werden (S6).
+Prüf-Links nur einmal (S7). Grenzen gegen Missbrauch (S8). Löschen entfernt alles (S9).
+
+## 4. App prüfen
+
+Startet die echte App in mehreren Browsern gegen den echten Server-Code (aus `schema.sql`) und
+schneidet alles mit, was an den Server geht.
+
+```
+pip install playwright "psycopg[binary]" cryptography
+playwright install chromium
+python3 app_nachweis.py
+python3 update_nachweis.py
+```
+
+Was geprüft wird, unter anderem: Die sichtbare ID geht nie an den Server (N1). Fremde können nur
+eine Nachricht schicken (N2). Tauscht der Server Schlüssel aus, fällt das bei der Prüfung auf (N3).
+Kein Nachrichtentext im Netz oder auf dem Server, Umschläge mit festen Größen (N4). Ein bekannter
+Schlüssel wird nie ersetzt (N5). Selbstlöschen und Einmal-Fotos (N6). Nichts Lesbares auf dem
+Handy außer dem Nötigsten (N7). Einmal-Code-Anmeldung (N8). Keine Verbindung zu fremden
+Adressen (N9). Notfall-Code löscht alles (N10). Update-Schutz gegen veränderte, fremd
+unterschriebene, unsignierte und ältere Versionen (U1 bis U6), auch auf einem neuen Gerät oder nach gelöschtem Speicher: dann Sperrseite statt App (U7 bis U9). Große Warnung, wenn `sw.js` ausgetauscht wird (U10).
+
+## 5. Für den Betreiber: echten Server abgleichen
+
+`kontrolle_echter_server.sql` im Supabase SQL Editor ausführen. Die Abfrage ändert nichts.
+Erwartet: „alles gleich“ und bei beiden Schutz-Zeilen „ja“.
+
+## Für den Entwickler: sw.js ändern
+
+Die App kennt die erlaubten Prüfsummen von `sw.js` (Konstante `SW_OK` in `index.html`) und warnt bei jeder anderen.
+Reihenfolge deshalb immer: erst eine unterschriebene `index.html` mit der neuen Prüfsumme in `SW_OK` veröffentlichen,
+erst danach die neue `sw.js` hochladen.
+
+## Grenzen: was diese Tests nicht belegen
+
+- Keine unabhängige Prüfung von One Message: alle Tests stammen vom Entwickler.
+- Die Server-Tests laufen auf einer Kopie aus `schema.sql`. Ob der echte Server genau diesen Code ausführt, zeigt nur `kontrolle_echter_server.sql`.
+- Metadaten: Der Server sieht, an welchen Empfänger-Code wann ein Umschlag welcher Größenstufe geht. IP-Adressen speichert One Message höchstens 1 Stunde; was der Anbieter Supabase selbst protokolliert, lässt sich hier nicht belegen. Benachrichtigungen laufen über Apple und Google, ohne Inhalt und Absender.
+- Ein entsperrtes Handy, Schadsoftware oder Browser-Erweiterungen können mitlesen. Bildschirmfotos lassen sich nicht verhindern, auch nicht bei Einmal-Fotos.
+- Auf dem Handy stehen die IDs der Kontakte lesbar in der Nachrichten-Datenbank; die Nachrichten selbst sind verschlüsselt.
+- Der Update-Schutz prüft nur `index.html`, nicht `sw.js` selbst. Wer das GitHub-Konto übernimmt und `sw.js` ohne Schlüssel hochlädt, bringt eine veränderte App beim zweiten Neuladen zum Laufen (nachgestellt, Hinweis in `bericht_update.md`). Ab Version 1.14.2 warnt die geprüfte App vorher groß davor (U10), verhindern kann sie es nicht. Beim allerersten Öffnen vertraut man außerdem einmal der Datei auf GitHub. Ganz schließen lässt sich das erst mit der Store-App.
+- Was man beim Melden eines Nutzers freiwillig anhängt und Fehlerberichte gehen unverschlüsselt an den Server.
+- Die geprüften Bibliotheken (vodozemac, noble) wurden von Fachfirmen in früheren Versionen geprüft, nicht in der Version in dieser App. Für ML-KEM (noble-post-quantum) und Argon2id (hash-wasm) ist keine fremde Prüfung bekannt.
