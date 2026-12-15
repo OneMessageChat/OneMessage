@@ -1262,10 +1262,85 @@ html[data-theme=light] body :is(#_y,#toast,.cfbox,#pksheet,#qrbox>*){box-shadow:
 #msginfo .mbig span{text-align:center;font:700 1.5rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
 #msginfo .mcopy{margin:14px auto 0;display:flex}
 #sheet #delcancel{margin-top:2px!important}
+
+/* ---------- Version 1.8: Aussehen ---------- */
+/* 1 Kontextmenü */
+#ctxback{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fadein .16s ease}
+html[data-theme=light] #ctxback{background:rgba(0,0,0,.18)}
+#ctxback[hidden]{display:none}
+#msgs .msg.lift{position:relative;z-index:59;transform:scale(1.02);transition:transform .16s ease}
+body.ctx #sheet{position:fixed!important;right:auto!important;bottom:auto!important;margin:0!important;z-index:60!important;border-radius:16px!important;
+  padding:8px!important;background:transparent!important;border:0!important;max-width:none!important;overflow:auto;animation:ctxin .18s cubic-bezier(.2,.9,.3,1.1)!important}
+@keyframes ctxin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.ctx #sheet,#ctxback,#msgs .msg.lift{animation:none!important;transition:none!important}}
+body.ctx #sheet #delcancel{display:none!important}
+body.ctx #sheet #reacts{background:var(--card)!important;margin:0 0 8px!important;padding:4px 6px!important}
+body.ctx #sheet #reacts button{font-size:1.45rem;padding:5px 6px}
+body.ctx #sheet .mgrp{background:var(--card)!important;margin:0 0 8px!important;border-radius:14px!important}
+body.ctx #sheet .mgrp:last-child{margin-bottom:0!important}
+body.ctx #sheet .mgrp button{min-height:46px;font-size:.98rem}
+body.ctx #sheet .mgrp button+button{border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)!important}
+body.ctx #msub{background:var(--card);border-radius:14px;padding:12px}
+body.ctx #msub .mpage-status,body.ctx #msginfo .mkvs,body.ctx #msginfo .mbig{background:var(--card2)!important}
+html[data-theme=light] body.ctx #sheet #reacts,html[data-theme=light] body.ctx #sheet .mgrp,html[data-theme=light] body.ctx #msub{background:#fff!important}
+
+/* 2 Eingabeleiste */
+#send{gap:8px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}
+#send #attach{width:36px!important;height:36px!important;border-radius:50%!important;background:var(--card2)!important;color:var(--text)!important}
+#send #attach .ic{width:20px;height:20px}
+#send #text,#send #text:focus{height:40px;min-height:40px;border-radius:20px!important;border:1px solid var(--line)!important;background:var(--card)!important;padding:0 16px!important;font-size:1rem}
+#send #mic{width:36px!important;height:36px!important;color:var(--muted)!important;background:none!important}
+#send #mic.rec{background:#ff453a!important;color:#fff!important}
+#send .main{width:36px!important;height:36px!important}
+#send .main .ic{width:18px;height:18px}
+
+/* 3 Chatliste */
+#chats .contact .title{font-weight:600!important}
+#chats .contact.unread .title{font-weight:700!important}
+#chats .contact.unread .when{color:var(--accent)!important;font-weight:600}
+#chats .contact.unread .last{color:color-mix(in srgb,var(--text) 82%,transparent)!important}
+#chats .contact .badge{min-width:20px;height:20px;border-radius:10px;font-size:.74rem!important;display:inline-grid;place-items:center;padding:0 6px}
+#chats .contact .meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;align-self:stretch;justify-content:center}
+#chats .pinic{color:var(--muted);line-height:0}#chats .pinic .ic{width:14px;height:14px}
+#chats .swipe .sw .pin{background:#636366!important;color:#fff}
+#chats .swipe .sw button{width:78px}
+#chats .swipe+.swipe{border-top:0}
+
+/* 4 Fotos und Sprachnachrichten */
+#msgs .msg.pic{padding:0!important;background:none!important;overflow:hidden;border-radius:18px!important}
+#msgs .msg.pic img{display:block;border-radius:18px!important;max-height:340px;width:100%;object-fit:cover}
+#msgs .msg.pic>small{right:8px!important;bottom:8px!important;background:rgba(0,0,0,.45)!important}
+#msgs .msg.pic .from{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:2px 8px!important;z-index:1}
+.vp{gap:10px!important;min-width:210px;padding:2px 0!important}
+.vplay{width:36px!important;height:36px!important;background:color-mix(in srgb,var(--text) 12%,transparent)!important;color:var(--text)!important}
+html[data-theme=dark] .msg.me .vplay,.msg.me .vplay{background:rgba(255,255,255,.22)!important;color:#fff!important}
+.vplay .ic{width:16px!important;height:16px!important}
+.vt{font:500 .76rem system-ui,-apple-system,sans-serif!important;font-variant-numeric:tabular-nums}
+
+/* 5 Einstellungen */
+[data-tab=settings] .sumrow{display:flex;flex-wrap:wrap;gap:2px 14px;margin:-4px 6px 18px!important;justify-content:flex-start}
+[data-tab=settings] .sumrow .pill2{background:none!important;border:0!important;padding:0!important;color:var(--muted)!important;font-size:.8rem!important;font-weight:500!important}
+[data-tab=settings] .sumrow .pill2 .ic{display:none}
+[data-tab=settings] .sumrow .pill2:empty{display:none}
+.tile,.row .tile{width:30px!important;height:30px!important;border-radius:8px!important;background:var(--card2)!important;color:color-mix(in srgb,var(--text) 82%,transparent)!important;box-shadow:none!important}
+.tile .ic{width:18px!important;height:18px!important}
+html body :is(#_y,.tile),html body :is(#_y,.tile) .ic{color:color-mix(in srgb,var(--text) 82%,transparent)!important}
+html[data-theme=light] body :is(#_y,.tile){background:#e9e9ee!important}
+html[data-theme=light] body :is(#_y,.tile),html[data-theme=light] body :is(#_y,.tile) .ic{color:#3a3a3c!important}
+.group .row.nav>span{min-width:0}
+.group .row.nav small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem!important}
+#locknow{background:var(--card)!important;color:var(--accent)!important;border-radius:14px!important;font-weight:600!important}
+
+/* 8 Feinschliff */
+.group,.group.ios{border-radius:14px!important}
+.row{min-height:52px}
+[data-tab]>div>h2,[data-page]>h2,[data-tab]>h2{font-size:.82rem!important;font-weight:600!important;color:var(--muted)!important;letter-spacing:0!important;text-transform:none!important;margin:22px 16px 8px!important}
+.main.wide,button.main.wide,#start,#create .main,#unlock .main{border-radius:14px!important}
+.pillbtn{font-weight:600}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M4 12h3M17 12h3M5 18l2.5-1.5M19 18l-2.5-1.5M5 6l2.5 2M19 6l-2.5 2"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 7 4 12l6 5M4 12h10a6 6 0 0 1 6 6"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l1.5 2H8M10 21h4M3 3l18 18"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V3.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3v.7M9.5 11h5M9.5 15h3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V5h5v2M6.5 7l.8 12.2a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v6M14 11v6"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5M5 4.5h11l-2 4 2 4H5"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.4 2-2.8 3.3M6.6 7.6C4.6 8.9 3.2 10.8 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.9-.4 4.1-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12C3.5 10.5 7 6 12 6s8.5 4.5 9.5 6c-1 1.5-4.5 6-9.5 6s-8.5-4.5-9.5-6Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-send2" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-7-8-1Z"/><path d="m12 13 8-9"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="M3 3l18 18M8 7.3A5.5 5.5 0 0 1 17.3 10H18a3.5 3.5 0 0 1 2.4 6M17 19H7a4 4 0 0 1-1.6-7.7"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"/><path d="M19 15c.3 1.6 1.1 2.4 2.5 2.6-1.4.3-2.2 1-2.5 2.6-.3-1.6-1.1-2.3-2.5-2.6 1.4-.2 2.2-1 2.5-2.6Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol><symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 12.5-4.3M18 14v6M15 17h6"/></symbol><symbol id="i-updown" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M4 12h3M17 12h3M5 18l2.5-1.5M19 18l-2.5-1.5M5 6l2.5 2M19 6l-2.5 2"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 7 4 12l6 5M4 12h10a6 6 0 0 1 6 6"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l1.5 2H8M10 21h4M3 3l18 18"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-3 4h10l-3-4V3M12 13v8"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V3.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3v.7M9.5 11h5M9.5 15h3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V5h5v2M6.5 7l.8 12.2a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v6M14 11v6"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5M5 4.5h11l-2 4 2 4H5"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.4 2-2.8 3.3M6.6 7.6C4.6 8.9 3.2 10.8 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.9-.4 4.1-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12C3.5 10.5 7 6 12 6s8.5 4.5 9.5 6c-1 1.5-4.5 6-9.5 6s-8.5-4.5-9.5-6Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-send2" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-7-8-1Z"/><path d="m12 13 8-9"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="M3 3l18 18M8 7.3A5.5 5.5 0 0 1 17.3 10H18a3.5 3.5 0 0 1 2.4 6M17 19H7a4 4 0 0 1-1.6-7.7"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"/><path d="M19 15c.3 1.6 1.1 2.4 2.5 2.6-1.4.3-2.2 1-2.5 2.6-.3-1.6-1.1-2.3-2.5-2.6 1.4-.2 2.2-1 2.5-2.6Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol><symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 12.5-4.3M18 14v6M15 17h6"/></symbol><symbol id="i-updown" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
 <main>
 <div id="error" role="alert"></div>
 <div id="vlhint" hidden><b>Prüf-Link erkannt</b>Nutzt du One Message schon als App auf dem Home-Bildschirm? Dann kopiere den Link und füge ihn dort unter Kontakte ins Feld „ID oder Prüf-Link“ ein. Sonst leg hier eine ID an, danach wird automatisch geprüft.<br><button id="vlhintcopy" type="button">Link kopieren</button></div>
@@ -1326,7 +1401,7 @@ html[data-theme=light] body :is(#_y,#toast,.cfbox,#pksheet,#qrbox>*){box-shadow:
 
 <section id="home" hidden>
 <div data-tab="chats"><div class="hhead"><h1>Chats</h1><button class="meav" type="button" data-me aria-label="Mein Profil"><span class="avatar" id="homeav"></span></button></div>
-<label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chats und Nachrichten durchsuchen" autocomplete="off" enterkeyhint="search"></label>
+<label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Suchen" autocomplete="off" enterkeyhint="search"></label>
 <div class="segs" id="segs" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true">Alle</button><button type="button" data-f="unread" aria-pressed="false">Ungelesen <i id="segu"></i></button><button type="button" data-f="one" aria-pressed="false">Personen</button><button type="button" data-f="groups" aria-pressed="false">Gruppen</button></div>
 <div id="chats"></div><p class="nohits" id="nohits" hidden>Nichts gefunden.</p><div id="msghits" hidden><h2>Nachrichten</h2><div class="group" id="msghitlist"></div></div><button id="fab" type="button" aria-label="Neuer Chat"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><div id="nochats" class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Noch keine Chats</b>Füge einen Freund mit seiner ID oder seinem QR-Code hinzu.</p><div class="emptyacts"><button type="button" class="pillbtn" id="ecadd"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>Kontakt hinzufügen</button><button type="button" class="pillbtn soft" id="ecscan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>QR scannen</button></div></div></div>
 <div data-tab="contacts" hidden><div class="hhead"><h1>Kontakte</h1><button class="meav" type="button" data-me aria-label="Mein Profil"><span class="avatar" id="homeav2"></span></button></div>
@@ -1361,7 +1436,7 @@ html[data-theme=light] body :is(#_y,#toast,.cfbox,#pksheet,#qrbox>*){box-shadow:
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 1.7<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.8<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero2"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden><h1 id="mename"></h1><button id="copy" type="button" class="pid" aria-label="ID kopieren"><span id="myid"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><div class="mechips"><span class="good">Ende-zu-Ende</span><span id="mecount"></span></div></div></div>
 <div class="quick mequick"><button type="button" id="myqr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span>QR-Code</span></button><button type="button" id="myshare"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg><span>ID teilen</span></button></div>
@@ -1506,7 +1581,7 @@ html[data-theme=light] body :is(#_y,#toast,.cfbox,#pksheet,#qrbox>*){box-shadow:
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.7 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.8 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Gegenseitig geprüft</b><p>Erst wenn ihr eure Schlüssel geprüft habt, könnt ihr schreiben. So kann sich niemand unbemerkt dazwischenhängen.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
 <div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von einer Fachfirma geprüft.</span></div>
 <div class="group"><button class="row nav" type="button" data-open="secstat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Sicherheitsstatus<small>Was geschützt ist und was noch fehlt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="meta"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
@@ -1584,13 +1659,14 @@ html[data-theme=light] body :is(#_y,#toast,.cfbox,#pksheet,#qrbox>*){box-shadow:
 <div id="replybar" hidden><div><b id="replywho"></b><span id="replytext"></span></div><button id="replyx" type="button" aria-label="Antwort abbrechen">✕</button></div>
 <div id="vbar" hidden><span class="vico"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span id="vtext"></span><button id="vtofu" type="button" hidden>Bestätigen</button><button id="vgo" type="button">Prüfen</button></div>
 <form id="send">
-<button id="attach" type="button" aria-label="Foto senden"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></button><input id="file" type="file" accept="image/*" hidden>
+<button id="attach" type="button" aria-label="Foto senden"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><input id="file" type="file" accept="image/*" hidden>
 <input id="text" placeholder="Nachricht" maxlength="500" autocomplete="off">
 <button id="mic" type="button" aria-label="Sprachnachricht aufnehmen"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version" data-build="63">Version 1.7</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="64">Version 1.8</p>
+<div id="ctxback" hidden></div>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="mmain">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
@@ -2842,16 +2918,16 @@ function tickOf(rec,key){
 }
 let openSwipe=null;
 function swipeable(wrap,btn){
-  let x0=null,y0=0,dx=0,pos=0,moved=false;
+  let x0=null,y0=0,dx=0,pos=0,moved=false;const swW=()=>(wrap.querySelector(".sw")||{}).offsetWidth||160;
   const set=x=>{btn.style.transform=x?"translateX("+x+"px)":""};
   btn.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;dx=0;moved=false;btn.style.transition="none"});
   btn.addEventListener("pointermove",e=>{
     if(x0===null)return;dx=e.clientX-x0;
     if(!moved&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(e.clientY-y0)){moved=true;btn.setPointerCapture(e.pointerId);if(openSwipe&&openSwipe!==close)openSwipe()}
-    if(moved)set(Math.max(-160,Math.min(0,pos+dx)));
+    if(moved)set(Math.max(-swW(),Math.min(0,pos+dx)));
   });
   const close=()=>{pos=0;btn.style.transition="";set(0);if(openSwipe===close)openSwipe=null};
-  const end=()=>{if(x0===null)return;x0=null;btn.style.transition="";if(!moved)return;pos=pos+dx<-60?-160:0;set(pos);if(pos)openSwipe=close;else if(openSwipe===close)openSwipe=null};
+  const end=()=>{if(x0===null)return;x0=null;btn.style.transition="";if(!moved)return;pos=pos+dx<-60?-swW():0;set(pos);if(pos)openSwipe=close;else if(openSwipe===close)openSwipe=null};
   btn.addEventListener("pointerup",end);btn.addEventListener("pointercancel",end);
   btn.addEventListener("click",e=>{if(moved||pos){e.stopImmediatePropagation();e.preventDefault();if(!moved)close();moved=false}},true);
   return close;
@@ -2874,6 +2950,7 @@ function entry(key,label){
   }
   const n=(me.unread||{})[key],meta=document.createElement("span");meta.className="meta";
   if(li){const w=document.createElement("span");w.className="when";w.textContent=shortTime(new Date(li.at));meta.append(w)}
+  if(!label&&(me.pinned||{})[key]){const p=document.createElement("span");p.className="pinic";p.innerHTML=icon("pin");p.setAttribute("aria-label","Angepinnt");meta.append(p)}
   if(n){const x=document.createElement("span");x.className="badge"+((me.muted||{})[key]?" mutedb":"");x.textContent=n;meta.append(x);b.classList.add("unread")}
   if(meta.childNodes.length)b.append(meta);
   b.onclick=()=>chat(key).catch(fail);return b;
@@ -2883,14 +2960,16 @@ function chatRow(key){
   const wrap=document.createElement("div");wrap.className="swipe";const b=entry(key),sw=document.createElement("div");sw.className="sw";
   const m=document.createElement("button"),d=document.createElement("button"),group=(me.groups||{})[key];
   m.type=d.type="button";m.className="mute";d.className="del";m.textContent=(me.muted||{})[key]?"Laut":"Stumm";d.textContent=group?"Leeren":"Löschen";
+  const pn=document.createElement("button");pn.type="button";pn.className="pin";pn.textContent=(me.pinned||{})[key]?"Lösen":"Anpinnen";
   const close=swipeable(wrap,b);
+  pn.onclick=()=>{const p={...me.pinned};if(p[key])delete p[key];else{if(Object.keys(p).length>=5){toast("Höchstens 5 Chats anpinnen.");return close()}p[key]=Date.now()}me.pinned=p;save();close();list()};
   m.onclick=()=>{me.muted={...me.muted};if(me.muted[key])delete me.muted[key];else me.muted[key]=true;save();close();list()};
   d.onclick=async()=>{
     if(!d.dataset.sure){d.dataset.sure="1";d.textContent="Sicher?";return}
     try{await delMsgs((await chatMsgs(key)).map(r=>r.mid))}catch(err){fail(err)}
     delete lastInfo[key];me.unread={...me.unread,[key]:0};if(!group)me.chats={...me.chats,[key]:false};save();close();list();
   };
-  sw.append(m,d);wrap.append(sw,b);return wrap;
+  sw.append(pn,m,d);wrap.append(sw,b);if((me.pinned||{})[key])wrap.classList.add("pinned");return wrap;
 }
 let homeF="all";
 const hit=(key,q)=>!q||[((me.groups||{})[key]||{}).name||"",who(key),key,(((me.profiles||{})[key])||{}).n||""].some(x=>String(x).toLowerCase().includes(q));
@@ -2910,7 +2989,8 @@ function list(){
   const keys=[...groups,...active].filter(k=>hit(k,q)&&(homeF==="all"||homeF==="unread"&&un(k)||homeF==="groups"&&(me.groups||{})[k]||homeF==="one"&&!(me.groups||{})[k]));
   const so=setting("sortChats"),nm=k=>(me.groups||{})[k]?me.groups[k].name:who(k);
   const cmp=so==="name"?(x,y)=>nm(x).localeCompare(nm(y),"de",{sensitivity:"base"}):so==="unread"?(x,y)=>(un(y)-un(x))||at(y)-at(x):(x,y)=>at(y)-at(x);
-  $("chats").replaceChildren(...keys.sort(cmp).map(chatRow));
+  const pin=k=>(me.pinned||{})[k]||0;
+  $("chats").replaceChildren(...keys.sort((x,y)=>(pin(x)&&pin(y)?pin(x)-pin(y):(pin(y)?1:0)-(pin(x)?1:0))||cmp(x,y)).map(chatRow));
   $("nohits").hidden=!(groups.length+active.length)||keys.length>0;$("nohits").textContent=q?"Nichts gefunden.":homeF==="unread"?"Alles gelesen.":"Hier ist noch nichts.";
   $("segu").textContent=[...groups,...active].filter(un).length||"";
   paint($("homeav"),me.id);paint($("homeav2"),me.id);
@@ -4283,18 +4363,50 @@ async function handle(f,r,addRc){
   return true;
 }
 let selected=null;
-const closeSheet=()=>{selected=null;$("sheet").hidden=true;$("mmain").hidden=false;$("msub").hidden=true;$("msginfo").replaceChildren()};
+const closeSheet=()=>{if(selected)selected.classList.remove("lift");selected=null;$("sheet").hidden=true;$("mmain").hidden=false;$("msub").hidden=true;$("msginfo").replaceChildren();ctxOff()};
+// Kontextmenü wie beim iPhone: Die Nachricht bleibt stehen, alles andere wird unscharf, das Menü steht direkt daneben.
+let ctxBusy=false;
+function ctxOff(){$("ctxback").hidden=true;document.body.classList.remove("ctx");const sh=$("sheet");for(const k of ["top","left","width","maxHeight"])sh.style[k]=""}
+function ctxPlace(){
+  const el=selected,sh=$("sheet");if(!el||sh.hidden)return;
+  const W=innerWidth,H=innerHeight,w=Math.min(340,W-24),pad=12;
+  sh.style.width=w+"px";sh.style.maxHeight="";
+  let r=el.getBoundingClientRect(),h=sh.offsetHeight;
+  const head=(document.querySelector("#chat>header")||{getBoundingClientRect:()=>({bottom:60})}).getBoundingClientRect().bottom+8;
+  // Passt das Menü weder unter noch über die Nachricht, die Nachricht nach oben schieben.
+  if(r.bottom+8+h>H-pad&&r.top-8-h<head){
+    const m=$("msgs"),want=Math.max(head,Math.min(r.top,H-pad-h-8-Math.min(r.height,H*.3)));
+    if(Math.abs(r.top-want)>2){ctxBusy=true;m.scrollTop+=r.top-want;r=el.getBoundingClientRect();setTimeout(()=>{ctxBusy=false},120)}
+  }
+  let top;
+  if(r.bottom+8+h<=H-pad)top=r.bottom+8;
+  else if(r.top-8-h>=head)top=r.top-8-h;
+  else{top=Math.max(pad,Math.min(r.bottom+8,H-pad-h));if(top+h>H-pad){top=pad;sh.style.maxHeight=(H-2*pad)+"px"}}
+  const mine=el.classList.contains("me");
+  let left=mine?Math.min(r.right,W-pad)-w:Math.max(pad,r.left);
+  left=Math.max(pad,Math.min(left,W-pad-w));
+  sh.style.top=Math.round(top)+"px";sh.style.left=Math.round(left)+"px";
+}
+function ctxOn(el){
+  el.classList.add("lift");$("ctxback").hidden=false;document.body.classList.add("ctx");
+  requestAnimationFrame(ctxPlace);
+}
+$("ctxback").onclick=()=>closeSheet();
+addEventListener("resize",()=>{if(selected)ctxPlace()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&selected)closeSheet()});
+$("msgs").addEventListener("scroll",()=>{if(selected&&!ctxBusy)closeSheet()},{passive:true});
 const chatPeers=c=>c.gid?((me.groups[c.gid]||{}).members||[]).filter(x=>x!==me.id):[c.id];
 $("msgs").onclick=e=>{
   if(e.target.tagName==="AUDIO"||e.target.closest(".vp"))return;
   if(e.target.tagName==="IMG"&&e.target.closest(".msg")){closeSheet();$("viewer").querySelector("img").src=e.target.src;$("viewer").hidden=false;return}
   const el=e.target.closest(".msg");if(!el)return closeSheet();
+  if(selected)selected.classList.remove("lift");
   selected=el;$("delall").hidden=!el.classList.contains("me");$("copymsg").hidden=!el.rec||typeof el.rec.text!=="string"||el.rec.text.startsWith("\u0000");$("sheet").hidden=false;
   const mineR=(((me.reacts||{})[open.id]||{})[el.key]||{})[me.id];
   for(const b of document.querySelectorAll("[data-react]"))b.classList.toggle("on",b.dataset.react===mineR);
   const fmt=d=>new Date(d).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   let t="";const rec=el.rec;
-  mmFill(rec).catch(()=>{});
+  ctxOn(el);mmFill(rec).then(ctxPlace).catch(()=>{});
   if(false){
     const ps=chatPeers(open),st=rec.st||{},n=ps.length,dv=ps.filter(p=>(st[p]||{}).dv),rd=ps.filter(p=>(st[p]||{}).rd);
     t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
@@ -4328,11 +4440,11 @@ async function mmFill(rec){
 function mmPage(title,fill){
   $("mmain").hidden=true;$("msub").hidden=false;$("msubtitle").textContent=title;
   const box=$("msginfo");box.replaceChildren();box.className="mpage-"+title.toLowerCase().replace(/[^a-zäöü]/g,"");
-  return Promise.resolve(fill(box)).catch(()=>{});
+  return Promise.resolve(fill(box)).catch(()=>{}).then(()=>{$("sheet").scrollTop=0;ctxPlace()});
 }
 const el_=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
 function kvRow(label,value,good){const r=el_("div","mkv");r.append(el_("span","",label),el_("b",good===true?"good":good===false?"bad":"",value));return r}
-$("msubback").onclick=()=>{$("mmain").hidden=false;$("msub").hidden=true;$("msginfo").replaceChildren()};
+$("msubback").onclick=()=>{$("mmain").hidden=false;$("msub").hidden=true;$("msginfo").replaceChildren();ctxPlace()};
 $("mstat").onclick=()=>{const rec=selected&&selected.rec;mmPage("Status",()=>timeline(rec))};
 $("menc").onclick=()=>{
   const rec=selected&&selected.rec;if(!rec||!open)return;
