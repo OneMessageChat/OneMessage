@@ -919,6 +919,108 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 #msginfo .tl em{grid-column:2;grid-row:2;font-style:normal;font-size:.74rem;color:var(--accent)}
 #msginfo .mcode{display:flex;flex-direction:column;gap:2px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2)}
 #msginfo .mcode small{font-size:.72rem;color:var(--muted)}#msginfo .mcode code{font:700 .95rem ui-monospace,monospace;letter-spacing:.08em;color:var(--text)}
+
+/* ---------- Profile aus einem Guss (Version 1.2) ---------- */
+.mehero2,#info .profile{position:relative;text-align:center;padding:26px 16px 20px!important;margin:4px 0 14px!important;border-radius:24px!important;
+  background:radial-gradient(120% 90% at 50% -10%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),var(--card)!important;border:1px solid var(--line)}
+.mehero2 .profile{margin:0!important;padding:0!important;background:none!important;border:0!important}
+.mehero2 .avatar.big,#info .profile .avatar.big{width:112px!important;height:112px!important;font-size:2.2rem!important;box-shadow:0 0 0 4px var(--card),0 0 0 6px var(--line),0 16px 40px rgba(0,0,0,.35)!important}
+#info .profile .avatar.big.okring{box-shadow:0 0 0 4px var(--card),0 0 0 6px var(--accent),0 16px 44px color-mix(in srgb,var(--accent) 30%,transparent)!important}
+#pbadge{box-shadow:0 0 0 4px var(--card)!important}
+#mypic{position:relative;background:none!important;padding:0!important;border-radius:50%;display:inline-block}
+#mypic .edit{position:absolute;right:2px;bottom:4px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#04140c;display:grid;place-items:center;box-shadow:0 0 0 4px var(--card)}
+#mypic .edit .ic{width:16px;height:16px}
+#mename,#info .profile h1{font-size:1.7rem!important;font-weight:800!important;letter-spacing:-.02em;margin:16px 0 8px!important;color:var(--text)}
+#mename.noname{color:var(--muted)}
+.mehero2 .pid{margin:0 auto}
+.mehero2 #copy{display:inline-flex!important;align-items:center;gap:8px;padding:6px 12px!important;height:auto!important;width:auto!important;border-radius:999px!important;background:var(--card2)!important;border:1px solid var(--line)!important;color:var(--muted)!important;box-shadow:none!important;user-select:none;-webkit-user-select:none}
+.mehero2 #myid{user-select:none;-webkit-user-select:none;font:600 .82rem ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:.14em!important;color:var(--muted)!important;margin:0!important;background:none!important;padding:0!important}
+.mehero2 #copy .ic{width:14px;height:14px;color:var(--accent)}
+.mechips,#info #chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 0!important}
+.mechips span,#info #chips span{display:inline-flex!important;align-items:center;gap:6px;padding:5px 11px 5px 9px!important;border-radius:999px!important;font-size:.76rem!important;font-weight:600;background:color-mix(in srgb,var(--bg) 55%,transparent)!important;border:1px solid var(--line);color:var(--muted)!important}
+.mechips span::before,#info #chips span::before{content:""!important;width:7px;height:7px;border-radius:50%;background:var(--muted);margin:0!important}
+.mechips span.good,#info #chips span.good{color:var(--text)!important}.mechips span.good::before,#info #chips span.good::before{background:var(--accent)}
+.mequick,#info .quick{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin:0 0 22px!important}
+.mequick button,#info .quick button{display:flex;flex-direction:column;align-items:center;gap:8px!important;background:var(--card)!important;box-shadow:none!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:14px 4px 12px!important;font-size:.78rem!important;font-weight:600!important;color:var(--text)!important}
+.mequick button .ic,#info .quick button .ic{width:22px!important;height:22px!important;color:var(--accent)!important}
+#info #qmsg{background:var(--accent)!important;border-color:var(--accent)!important;color:#04140c!important}#info #qmsg .ic{color:#04140c!important}
+[data-page=account] h2,#info h2{font-size:.72rem!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;margin:22px 4px 8px!important}
+[data-page=account] .group,[data-page=account] .fold{border:1px solid var(--line)}
+.namerow{display:flex!important;align-items:center;gap:12px;padding:8px 10px 8px 16px!important;margin:0!important}
+.namerow #myname{flex:1;min-width:0;background:none!important;border:0!important;padding:10px 0!important;font-size:1rem;font-weight:600;color:var(--text);box-shadow:none!important;text-align:left}
+.namerow .main{padding:9px 16px!important;height:auto!important;border-radius:999px!important;font-size:.85rem}
+#namesave[hidden]{display:none!important}
+#picdel{color:var(--bad)}#picdel span{color:var(--bad)}
+#profiledone{margin:8px 4px 0;font-size:.84rem;color:var(--accent);min-height:0}
+[data-page=account] .menote{justify-content:flex-start;margin:10px 4px 0}
+html[data-theme=light] .mehero2,html[data-theme=light] #info .profile{background:radial-gradient(120% 90% at 50% -10%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 62%),var(--card)!important}
+
+/* ---------- Premium dunkel (Version 1.3) ---------- */
+:root{--ios:#1c1c1e;--ios2:#2c2c2e;--sep:rgba(255,255,255,.09)}
+html[data-theme=light]{--ios:#fff;--ios2:#f2f2f7;--sep:rgba(0,0,0,.1)}
+/* Buchstaben-Bilder: dunkler Kreis, grüne Buchstaben (statt Flächen in Grün) */
+html:not([data-coloravatars=true]) .avatar.c0,html:not([data-coloravatars=true]) .avatar.c1,html:not([data-coloravatars=true]) .avatar.c2,
+html:not([data-coloravatars=true]) .avatar.c3,html:not([data-coloravatars=true]) .avatar.c4,html:not([data-coloravatars=true]) .avatar.c5{
+  background:radial-gradient(120% 120% at 30% 20%,#1f2b26,#0f1513)!important;color:var(--accent)!important;font-weight:600!important;letter-spacing:.02em}
+html[data-theme=light]:not([data-coloravatars=true]) .avatar.c0,html[data-theme=light]:not([data-coloravatars=true]) .avatar.c1,html[data-theme=light]:not([data-coloravatars=true]) .avatar.c2,
+html[data-theme=light]:not([data-coloravatars=true]) .avatar.c3,html[data-theme=light]:not([data-coloravatars=true]) .avatar.c4,html[data-theme=light]:not([data-coloravatars=true]) .avatar.c5{background:#e3f3ec!important;color:#14805a!important}
+/* Kopf: runde Glas-Knöpfe, kein Titel */
+#chat.infomode>header{background:transparent!important;border:0!important;box-shadow:none!important}
+#chat.infomode #back{width:46px;height:46px;border-radius:50%;background:var(--ios)!important;border:1px solid var(--sep);display:grid;place-items:center;color:var(--text)!important;margin-left:4px}
+#chat.infomode #infotitle{display:none}
+/* Profil-Kopf: ohne Kasten, Bild mit feinem Ring, Glanz dahinter */
+.mehero2,#info .profile{background:none!important;border:0!important;box-shadow:none!important;padding:8px 0 4px!important;margin:0 0 18px!important;isolation:isolate}
+.mehero2::before,#info .profile::before{content:"";position:absolute;left:50%;top:-30px;width:300px;height:240px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 20%,transparent),transparent);z-index:-1;pointer-events:none}
+.mehero2 .avatar.big,#info .profile .avatar.big{width:104px!important;height:104px!important;font-size:2.1rem!important;box-shadow:0 0 0 1px var(--sep),0 20px 50px rgba(0,0,0,.55)!important}
+#info .profile .avatar.big.okring{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent),0 0 46px color-mix(in srgb,var(--accent) 35%,transparent)!important}
+#pbadge{box-shadow:0 0 0 4px var(--bg)!important}#mypic .edit{box-shadow:0 0 0 4px var(--bg)!important}
+#mename,#info .profile h1{font-size:1.75rem!important;font-weight:700!important;letter-spacing:-.025em;margin:16px 0 6px!important}
+#info .pid,#info #chips,.mehero2 #copy,.mechips{display:none!important}
+#info #infoid{margin:0 0 4px!important}
+.trust{display:flex;gap:8px;justify-content:center;margin:8px 0 0}.trust[hidden]{display:none}
+.trust i{width:11px;height:11px;border-radius:50%;background:#48484a}
+.trust.lv1 i:first-child{background:#ff453a}
+.trust.lv2 i:nth-child(-n+2){background:#ff9f0a}
+.trust.lv3 i{background:var(--accent)}
+.trust.sm{display:inline-flex;gap:6px;margin:0 6px 0 auto}.trust.sm i{width:10px;height:10px}
+/* Große Glas-Knöpfe: zwei nebeneinander, einer über die ganze Breite */
+.mequick,#info .quick{grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0 0 26px!important}
+.mequick button,#info .quick button{background:var(--ios)!important;border:0!important;border-radius:24px!important;padding:16px 8px 14px!important;gap:6px!important;
+  font-size:.95rem!important;font-weight:600!important;color:var(--accent)!important}
+.mequick button:last-child,#info .quick button:last-child:nth-child(odd),#info #qverify{grid-column:1/-1}
+.mequick button .ic,#info .quick button .ic{width:26px!important;height:26px!important;color:var(--accent)!important}
+#info #qmsg{background:var(--ios)!important;color:var(--accent)!important}#info #qmsg .ic{color:var(--accent)!important}
+#info .quick button.on,#info .quick button.on .ic{color:#ff9f0a!important}
+/* Listen wie iOS: dunkle Gruppen, keine Rahmen, feine Trennlinien, keine Symbole */
+#info .group,[data-page=account] .group,[data-page=account] .fold,#info #snbox{background:var(--ios)!important;border:0!important;border-radius:22px!important;box-shadow:none!important;overflow:hidden}
+#info .group>.row,#info .group>label.row,#info .group>button.row,#info .group>div.row,[data-page=account] .group>.row,#info #nickbox{min-height:54px;padding:12px 18px!important;border:0!important;position:relative;background:none!important}
+#info .group>*+*::before,[data-page=account] .group>*+*::before{content:"";position:absolute;left:18px;right:0;top:0;height:1px;background:var(--sep)}
+#info .group .ai,[data-page=account] .group .ai,[data-page=account] .fold>summary .ai{display:none!important}
+#info .row>span,[data-page=account] .row>span{font-size:1.02rem;color:var(--text)}
+#info .row small{font-size:.8rem;color:var(--muted)}
+#info h2,[data-page=account] h2{font-size:1.2rem!important;font-weight:700!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--text)!important;margin:26px 6px 10px!important}
+.kv{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;color:var(--text)!important}
+.kv>span{flex:1;font-size:1.02rem}.kv>b{font-weight:500;color:var(--muted);font-size:1rem;letter-spacing:.04em}
+.kv>.ic{width:18px;height:18px;color:var(--muted);flex:none}
+#kvid>b,#mykvv{font:500 1rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+#kvtrust .trust{margin:0}
+.kv[hidden],#kvbox[hidden]{display:none!important}
+#secundo span{color:#ff453a!important;font-size:1rem}
+/* Aktionen: Text in der Mitte, rot */
+#info .acts button{justify-content:center!important}
+#info .acts button span{flex:none!important;text-align:center}
+#info .acts button.dz span{color:#ff453a!important}
+#info .acts #clearchat span{color:#ff453a!important}
+#info .acts .ok span{color:var(--accent)!important}
+/* Sicherheits-Übersicht ruhiger */
+#secsum .stat{background:none!important;padding:0!important;font-weight:500;color:var(--muted)!important}
+#secsum .stat.good{color:var(--accent)!important}
+.secundo{color:#ff453a!important;font-weight:500!important}
+/* Eigenes Profil */
+.namerow{background:none!important}.namerow #myname{font-size:1.02rem;font-weight:500}
+#mykv>.ic{color:var(--accent)}
+html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick button,html[data-theme=light] #info .quick button{box-shadow:0 1px 3px rgba(0,0,0,.06)!important}
 </style>
 </head>
 <body>
@@ -1016,14 +1118,15 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 1.1<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.3<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
-<div class="mehero"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
-<button id="picdel" type="button" hidden>Bild entfernen</button></div>
-<form id="profileform"><input id="myname" placeholder="Dein Name" maxlength="30" autocomplete="off" aria-label="Dein Name"><button class="main">Speichern</button></form>
+<div class="mehero2"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden><h1 id="mename"></h1><button id="copy" type="button" class="pid" aria-label="ID kopieren"><span id="myid"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><div class="mechips"><span class="good">Ende-zu-Ende</span><span id="mecount"></span></div></div></div>
+<div class="quick mequick"><button type="button" id="myqr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span>QR-Code</span></button><button type="button" id="myshare"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg><span>ID teilen</span></button><button type="button" id="picchange"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span>Profilbild ändern</span></button></div>
+<div class="group ios"><button type="button" class="row kv" id="mykv"><span>Deine ID</span><b id="mykvv"></b><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+<h2>Profil</h2>
+<div class="group"><form id="profileform" class="row namerow"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></i><input id="myname" placeholder="Dein Name" maxlength="30" autocomplete="off" aria-label="Dein Name"><button class="main" id="namesave" hidden>Speichern</button></form><button id="picdel" type="button" class="row" hidden><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Profilbild entfernen</span></button></div>
 <p id="profiledone" role="status"></p>
-<div class="idchip"><small>DEINE ID</small><div id="myid"></div><button id="copy" type="button" class="pillbtn">Kopieren</button><button id="myqr" type="button" class="pillbtn soft"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>QR-Code</button></div>
-<p class="menote"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Name und Bild sehen nur deine Kontakte.</p></div>
+<p class="menote"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Name und Bild sehen nur deine Kontakte, verschlüsselt.</p>
 <div class="group" id="supfpbox" hidden><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Kundendienst-Fingerabdruck<small id="supfp"></small></span><button type="button" id="supfpcopy" class="pillbtn soft"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button></div></div>
 <h2>Konto</h2>
 <details class="fold"><summary><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Passwort ändern<small>Gilt auch mit PIN oder Rechner weiter.</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
@@ -1154,8 +1257,8 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.1 · Nur ihr zwei lest mit</span></div>
-<div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Quantensicher</b><p>Jede Nachricht hat zusätzlich eine Hülle mit ML-KEM-768 (wie Signal und Apple). Auch ein künftiger Quantencomputer öffnet heute mitgeschnittene Nachrichten nicht.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.3 · Nur ihr zwei lest mit</span></div>
+<div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Gegenseitig geprüft</b><p>Erst wenn ihr eure Schlüssel geprüft habt, könnt ihr schreiben. So kann sich niemand unbemerkt dazwischenhängen.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
 <div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von einer Fachfirma geprüft.</span></div>
 <div class="group"><button class="row nav" type="button" data-open="secstat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Sicherheitsstatus<small>Was geschützt ist und was noch fehlt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="meta"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
 </div>
@@ -1171,8 +1274,9 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 <header><button id="back" aria-label="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b id="infotitle"></b><button id="safetytitle" type="button" aria-label="Profil ansehen"><span class="avatar" id="peeravatar" aria-hidden="true"></span><span class="who"><span id="peer"></span><small id="peersub">Profil ansehen</small></span></button><button id="ttlbadge" type="button" hidden aria-label="Selbstlöschen eingestellt"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span></span></button></header>
 <div id="pqbar" hidden role="note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Ohne Quantenschutz.</b> <span id="pqtext"></span></span></div>
 <div id="info" hidden>
-<div class="profile"><span class="avwrap"><span class="avatar big" id="infoavatar"></span><span id="pbadge" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></span><h1 id="infoname"></h1><button type="button" id="pid" class="pid" aria-label="ID kopieren"><span id="pidv"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><p id="infoid"></p><div id="chips"></div></div>
-<div class="quick"><button id="qmsg" type="button"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Nachricht</button><button id="imute" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mute"/></svg><span>Stumm</span></button><button id="qcopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg><span>ID kopieren</span></button><button id="qverify" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Prüfen</button></div>
+<div class="profile"><span class="avwrap"><span class="avatar big" id="infoavatar"></span><span id="pbadge" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></span><h1 id="infoname"></h1><button type="button" id="pid" class="pid" aria-label="ID kopieren"><span id="pidv"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><p id="infoid"></p><div class="trust" id="trust" role="img"><i></i><i></i><i></i></div><div id="chips"></div></div>
+<div class="quick"><button id="qmsg" type="button"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Nachricht</button><button id="imute" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mute"/></svg><span>Stumm</span></button><button id="qcopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg><span>ID kopieren</span></button><button id="qverify" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Prüfen</span></button></div>
+<div class="group ios" id="kvbox"><button type="button" class="row kv" id="kvid"><span>One-Message-ID</span><b id="kvidv"></b></button><button type="button" class="row kv" id="kvtrust"><span>Vertrauensstufe</span><b class="trust sm" id="trust2"><i></i><i></i><i></i></b><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button type="button" class="row kv" id="kvsn"><span>Sicherheitsnummer</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><div class="row kv" id="kvpn" hidden><span>Profilname</span><b id="kvpnv"></b></div></div>
 <div class="group" id="idrow"><div class="row"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg></i><span>ID<small id="idval"></small></span><button id="idcopy" type="button" class="pillbtn soft"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button></div></div>
 <h2>Dieser Chat</h2>
 <div class="group"><label class="row" id="ttlrow"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><span>Selbstlöschen<small>Nach dem Anschauen, für neue Nachrichten.</small></span><select id="ttl" class="sel" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></label><div id="nickbox"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></i><input id="nick" placeholder="Eigener Name" maxlength="30" autocomplete="off" aria-label="Eigener Name"><button id="nicksave" type="button">Speichern</button></div></div>
@@ -1235,7 +1339,7 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version" data-build="54">Version 1.1</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="57">Version 1.3</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <div id="msginfo"></div>
@@ -2426,7 +2530,7 @@ function mainSummary(){
 }
 function page(name){
   if(name==="main"){paint($("setavatar"),me.id);$("setname").textContent=(me.profile||{}).n||"Kein Name";$("setid").textContent=me.id;mainSummary()}
-  if(name==="account"){showProfile();$("profiledone").textContent="";newPic=null;$("copy").textContent="Kopieren";if(me.id===SUPPORT_ID)keyFp(me.pub+"|"+acct.identity_key()).then(f=>{$("supfp").textContent=f;$("supfpbox").hidden=false}).catch(()=>{})}
+  if(name==="account"){showProfile();$("profiledone").textContent="";newPic=null;if(me.id===SUPPORT_ID)keyFp(me.pub+"|"+acct.identity_key()).then(f=>{$("supfp").textContent=f;$("supfpbox").hidden=false}).catch(()=>{})}
   if(name==="privacy")fillBlocked();
   if(name==="data")fillData();
   if(name==="legal")fillLegal();
@@ -3187,8 +3291,11 @@ function touch(force){
 $("idcopy").onclick=()=>{if(!open||open.gid)return;navigator.clipboard.writeText(open.id).then(()=>{$("idcopy").lastChild.textContent="Kopiert ✓"},()=>{$("infonote").textContent="Kopieren ging nicht."})};
 $("back").onclick=()=>{if(!$("info").hidden){if(open&&open.fromContacts){closeSheet();home();tab("contacts");return}return info(false)}$("replybar").hidden=true;closeSheet();home();if(recorder)recorder.stop()};
 $("ttl").onchange=()=>{if(open){me.ttl={...me.ttl,[open.id]:$("ttl").value};save();ttlBadge()}};
-function showProfile(){paint($("myavatar"),me.id);$("myname").value=(me.profile||{}).n||"";$("picdel").hidden=!(me.profile||{}).p}
-let newPic=null;
+function showProfile(){paint($("myavatar"),me.id);$("myname").value=(me.profile||{}).n||"";$("picdel").hidden=!(me.profile||{}).p;
+  $("mykvv").textContent=me.id;$("mename").textContent=(me.profile||{}).n||"Ohne Namen";$("mename").classList.toggle("noname",!(me.profile||{}).n);$("myid").textContent=me.id;
+  const n=Object.keys(me.contacts||{}).filter(id=>!(me.blocked||{})[id]).length;$("mecount").textContent=n===1?"1 Kontakt":n+" Kontakte";meDirty()}
+function meDirty(){const pr=me.profile||{};$("namesave").hidden=!(newPic!==null||cleanName($("myname").value)!==(pr.n||""))}
+var newPic=null;
 async function avatarPhoto(file){
   const img=await createImageBitmap(file,{imageOrientation:"from-image"}),s=Math.min(img.width,img.height),cv=document.createElement("canvas");
   cv.width=cv.height=256;cv.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
@@ -3197,9 +3304,9 @@ async function avatarPhoto(file){
 $("mypic").onclick=()=>{picking=Date.now();$("picfile").click()};
 $("picfile").onchange=async()=>{
   picking=0;const f=$("picfile").files[0];$("picfile").value="";if(!f)return;
-  try{newPic=await avatarPhoto(f);const img=document.createElement("img");img.alt="";img.src=newPic;$("myavatar").replaceChildren(img);$("picdel").hidden=false;$("profiledone").textContent="Zum Übernehmen auf „Profil speichern“ tippen."}catch(err){fail(err)}
+  try{newPic=await avatarPhoto(f);const img=document.createElement("img");img.alt="";img.src=newPic;$("myavatar").replaceChildren(img);$("picdel").hidden=false;$("profiledone").textContent="Zum Übernehmen auf „Speichern“ tippen.";meDirty()}catch(err){fail(err)}
 };
-$("picdel").onclick=()=>{newPic="";$("myavatar").textContent=[...($("myname").value||me.id)].slice(0,2).join("").toUpperCase();$("picdel").hidden=true;$("profiledone").textContent="Zum Übernehmen auf „Profil speichern“ tippen."};
+$("picdel").onclick=()=>{newPic="";$("myavatar").textContent=[...($("myname").value||me.id)].slice(0,2).join("").toUpperCase();$("picdel").hidden=true;$("profiledone").textContent="Zum Übernehmen auf „Speichern“ tippen.";meDirty()};
 $("profileform").onsubmit=async e=>{
   e.preventDefault();const button=e.submitter;button.disabled=true;$("error").textContent="";
   const old=me.profile||{};
@@ -3249,8 +3356,14 @@ function fillInfo(){
   $("pid").hidden=!!group;$("pidv").textContent=named?c.id:"ID kopieren";$("pid").classList.toggle("plainid",!named);
   const okb=!group&&c.keys&&c.keys[c.id]&&both(c,c.id)&&!vDue(c.id);
   $("pbadge").hidden=!okb;$("infoavatar").classList.toggle("okring",!!okb);
+  // Vertrauensstufe: rot = nicht geprüft, orange = halb (nur eine Seite) oder Schlüssel geändert, grün = gegenseitig geprüft
+  const lv=group?0:!c.keys||!c.keys[c.id]||!checked(c,c.id)?1:keyMoved(c,c.id)||!both(c,c.id)||vDue(c.id)?2:3;
+  for(const t of [$("trust"),$("trust2")]){t.className="trust"+(t.id==="trust2"?" sm":"")+" lv"+lv;t.setAttribute("aria-label",["","Nicht geprüft","Teilweise geprüft","Gegenseitig geprüft"][lv])}
+  $("trust").hidden=!!group;$("kvbox").hidden=!!group;$("kvidv").textContent=group?"":c.id;
+  $("kvpn").hidden=!(!group&&pn&&pn!==who(c.id));$("kvpnv").textContent=pn||"";
+  $("qverify").lastChild.textContent=okb?"Sicherheit":"Prüfen";
   const chips=group?[["Ende-zu-Ende verschlüsselt","good"]]:[];
-  if(!group){const q=pqState(c.id);if(q==="yes")chips.push(["Quantensicher","good"]);else if(q==="no")chips.push(["Ohne Quantenschutz","warn"]);else if(q==="srv")chips.push(["Quantenschutz wird bestätigt",""])}
+  if(!group)chips.push(["Ende-zu-Ende","good"]);
   if(!group)chips.push(!(c.keys&&checked(c,c.id))?["Noch nicht geprüft","warn"]:keyMoved(c,c.id)?["Schlüssel geändert","warn"]:!both(c,c.id)?["Wartet auf Gegenseite","warn"]:vDue(c.id)?["Neu prüfen","warn"]:["Schlüssel geprüft","good"]);
   if(!group&&(me.pending||{})[c.id])chips.push(["Anfrage","warn"]);
   $("chips").replaceChildren(...chips.map(([t,k])=>{const s=document.createElement("span");s.className=k;s.textContent=t;return s}));
@@ -3407,7 +3520,7 @@ $("delform").onsubmit=async e=>{
     indexedDB.deleteDatabase("onemessage");VK=null;clearTimeout(saveT);localStorage.removeItem(STORE);location.reload();
   }catch(err){fail(err);button.disabled=false;button.textContent="ID endgültig löschen"}
 };
-$("copy").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>{$("copy").textContent="Kopiert ✓"},()=>{});
+$("copy").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>toast("ID kopiert."),()=>{});
 // ---------- Briefkasten ----------
 // Der Server sieht nur den Code des Empfängers. Absender, Inhalt, Art und Uhrzeit stecken verschlüsselt im Umschlag,
 // und jeder Umschlag wird auf eine feste Größe aufgefüllt.
@@ -3427,14 +3540,14 @@ function pqUi(){
   const c=open;if(!c||!c.keys)return;
   if(c.gid){
     const g=(me.groups||{})[c.gid],no=c.peers.filter(p=>pqState(p.id)==="no").length;
-    $("peersub").textContent=(g?g.members.length:0)+" Mitglieder · "+(no?no+" ohne Quantenschutz":"Tippen für Infos");
-    $("peersub").classList.toggle("warn",!!no);$("pqbar").hidden=true;return;
+    $("peersub").textContent=(g?g.members.length:0)+" Mitglieder · Ende-zu-Ende";
+    $("peersub").classList.remove("warn");$("pqbar").hidden=true;return;
   }
   const q=pqState(c.id),ok=both(c,c.id),half=!ok&&checked(c,c.id)&&!keyMoved(c,c.id);
-  $("peersub").textContent=(c.id===SUPPORT_ID&&ok?"Offizieller Kundendienst · ":"")+(q==="yes"?"Quantensicher":q==="no"?"Ohne Quantenschutz":"Verschlüsselt")+" · "+(ok?"Geprüft":half?"Wartet auf Gegenseite":"Nicht geprüft");
-  $("peersub").classList.toggle("warn",q==="no");
+  $("peersub").textContent=(c.id===SUPPORT_ID&&ok?"Offizieller Kundendienst · ":"")+"Ende-zu-Ende · "+(ok?"Geprüft":half?"Wartet auf Gegenseite":"Nicht geprüft");
+  $("peersub").classList.remove("warn");
   $("pqtext").textContent=who(c.id)+" nutzt eine ältere Version. Eure Nachrichten bleiben Ende-zu-Ende verschlüsselt, aber ohne Schutz vor künftigen Quantencomputern. Bitte "+who(c.id)+", die App neu zu laden.";
-  $("pqbar").hidden=q!=="no"||!$("info").hidden;
+  $("pqbar").hidden=true;
 }
 // ---------- Quanten-sichere Hülle (Version 44) ----------
 // Jeder Umschlag wird zusätzlich mit ML-KEM-768 (FIPS 203) gesichert, hybrid zusammen mit dem
@@ -3875,6 +3988,16 @@ $("msgs").onclick=e=>{
   }else if(rec)t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
 };
 $("delcancel").onclick=closeSheet;
+$("kvid").onclick=()=>{if(!open||open.gid)return;navigator.clipboard.writeText(open.id).then(()=>toast("ID kopiert."),()=>{})};
+$("kvtrust").onclick=()=>$("safetyh").scrollIntoView({behavior:"smooth",block:"start"});
+$("kvsn").onclick=()=>{$("snbox").open=true;$("snbox").scrollIntoView({behavior:"smooth",block:"start"})};
+$("mykv").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>toast("ID kopiert."),()=>{});
+
+$("myname").addEventListener("input",meDirty);
+$("picchange").onclick=()=>$("mypic").click();
+$("myshare").onclick=()=>{const t="Schreib mir sicher in One Message. Meine ID: "+me.id+"\n"+location.origin+location.pathname;
+  (navigator.share?navigator.share({title:"One Message",text:t}):navigator.clipboard.writeText(t).then(()=>toast("Text mit deiner ID kopiert."))).catch(()=>{})};
+
 // Nachrichten-Info: Zeitleiste in 5 Stufen und Sicherheitscode.
 async function timeline(rec){
   const box=$("msginfo");box.replaceChildren();if(!rec)return;
@@ -3888,13 +4011,13 @@ async function timeline(rec){
     if(rec.fail){row("Senden fehlgeschlagen","Tippe die Nachricht neu",false);return}
     const old=!rec.v5,enc=one("enc"),srv=one("srv"),dv=one("dv"),rd=one("rd");
     row("Gesendet",tm(rec.at),true);
-    row("Verschlüsselt",enc?tm(enc):old?"":"",old||!!enc,rec.pq===true?"Quantensicher":rec.pq===false?"Ohne Quantenschutz":"");
+    row("Verschlüsselt",enc?tm(enc):old?"":"",old||!!enc,"Ende-zu-Ende");
     row("Beim Server angekommen",srv?tm(srv):old&&!dv?"":dv&&!srv?"":"",old||!!srv||!!dv,cnt("srv"));
     row("Beim Empfänger angekommen",dv?tm(dv):"",!!dv&&(n<2||pick("dv").length===n),cnt("dv"));
     row("Gelesen",rd?tm(rd):"",!!rd&&(n<2||pick("rd").length===n),cnt("rd"));
   }else{
     row("Gesendet",tm(rec.at),true);
-    row("Entschlüsselt",rec.rx?tm(rec.rx):"",true,rec.pq===true?"Quantensicher":rec.pq===false?"Ohne Quantenschutz":"");
+    row("Entschlüsselt",rec.rx?tm(rec.rx):"",true,"Ende-zu-Ende");
   }
   const code=await msgCode(rec);
   if(code){const c=document.createElement("span");c.className="mcode";const l=document.createElement("small");l.textContent="Sicherheitscode dieser Nachricht";
