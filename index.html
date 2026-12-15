@@ -988,7 +988,7 @@ html[data-theme=light]:not([data-coloravatars=true]) .avatar.c3,html[data-theme=
 .mequick,#info .quick{grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0 0 26px!important}
 .mequick button,#info .quick button{background:var(--ios)!important;border:0!important;border-radius:24px!important;padding:16px 8px 14px!important;gap:6px!important;
   font-size:.95rem!important;font-weight:600!important;color:var(--accent)!important}
-.mequick button:last-child,#info .quick button:last-child:nth-child(odd),#info #qverify{grid-column:1/-1}
+.mequick button:last-child:nth-child(odd),#info .quick button:last-child:nth-child(odd),#info #qverify{grid-column:1/-1}
 .mequick button .ic,#info .quick button .ic{width:26px!important;height:26px!important;color:var(--accent)!important}
 #info #qmsg{background:var(--ios)!important;color:var(--accent)!important}#info #qmsg .ic{color:var(--accent)!important}
 #info .quick button.on,#info .quick button.on .ic{color:#ff9f0a!important}
@@ -1021,6 +1021,176 @@ html[data-theme=light]:not([data-coloravatars=true]) .avatar.c3,html[data-theme=
 .namerow{background:none!important}.namerow #myname{font-size:1.02rem;font-weight:500}
 #mykv>.ic{color:var(--accent)}
 html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick button,html[data-theme=light] #info .quick button{box-shadow:0 1px 3px rgba(0,0,0,.06)!important}
+
+/* ---------- Feinschliff Profile (Version 1.3.1) ---------- */
+#info,[data-page=account]{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
+[data-page=account]>.up{width:44px;height:44px;padding:0!important;border-radius:50%;background:var(--ios)!important;font-size:0!important;display:grid!important;place-items:center;color:var(--text)!important;margin:2px 0 0}
+[data-page=account]>.up .ic{width:22px;height:22px;margin:0!important}
+[data-page=account]>h1{display:none}
+.mehero2::before,#info .profile::before{top:-10px;width:260px;height:200px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent)}
+.mehero2 .avatar.big,#info .profile .avatar.big{width:108px!important;height:108px!important;font-size:2.05rem!important;font-weight:600!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.6)!important}
+#info .profile .avatar.big.okring{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 3px var(--bg),0 0 0 4.5px var(--accent),0 0 38px color-mix(in srgb,var(--accent) 28%,transparent)!important}
+#mename,#info .profile h1{font-size:1.72rem!important;font-weight:650!important;letter-spacing:-.022em!important;margin:18px 0 4px!important}
+#info #infoid{font-size:.88rem!important;color:var(--muted)!important;letter-spacing:0!important}
+.trust{margin-top:10px}.trust i{width:10px;height:10px}
+.mequick,#info .quick{gap:10px!important;margin:6px 0 28px!important}
+.mequick button,#info .quick button{min-height:84px;padding:14px 8px 12px!important;border-radius:22px!important;font-size:.92rem!important;font-weight:600!important;letter-spacing:-.005em;transition:transform .12s,background .15s}
+.mequick button:active,#info .quick button:active{transform:scale(.97);background:var(--ios2)!important}
+.mequick button .ic,#info .quick button .ic{width:24px!important;height:24px!important}
+#info .group,[data-page=account] .group{border-radius:20px!important}
+#info .group>.row,#info .group>label.row,#info .group>button.row,#info .group>div.row,[data-page=account] .group>.row,#info #nickbox,.foldgrp>.fold>summary{min-height:52px;padding:0 18px!important;align-items:center}
+#info .group>button.row:active,[data-page=account] .group>button.row:active,.foldgrp>.fold>summary:active{background:var(--ios2)!important}
+#info .row>span,[data-page=account] .row>span,.kv>span,.kvl,.foldgrp>.fold>summary>span{font-size:1.0625rem!important;font-weight:400;color:var(--text)!important;letter-spacing:-.01em}
+.kv>b{font-size:1.0625rem!important;font-weight:400!important}
+#ttlrow small,#secsum small,#snbox>summary small,.foldgrp small{display:none!important}
+#ttlrow{display:flex!important}#ttlrow>span{flex:1}
+#nickbox,.namerow{display:flex!important;gap:12px;background:none!important}
+.kvl{flex:none}
+#nick,.namerow #myname{flex:1;min-width:0;text-align:right;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;font-size:1.0625rem!important;font-weight:400!important;color:var(--muted)!important}
+#nick:focus,.namerow #myname:focus{color:var(--text)!important;outline:none}
+#nicksave,#namesave{flex:none;padding:7px 14px!important;height:auto!important;border-radius:999px!important;font-size:.85rem!important;font-weight:600;background:var(--accent)!important;color:#04140c!important;border:0}
+#info h2,[data-page=account] h2{font-size:1.1rem!important;font-weight:650!important;margin:28px 8px 10px!important}
+#profiledone{display:none}
+[data-page=account] .menote{margin:10px 18px 0!important;font-size:.8rem!important;color:var(--muted)!important;justify-content:flex-start;gap:6px}
+.foldgrp>.fold{background:none!important;border:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important;position:relative}
+.foldgrp>.fold>summary{display:flex;gap:10px;list-style:none}.foldgrp>.fold>summary::-webkit-details-marker{display:none}
+.foldgrp>.fold>summary>.ic:last-child{width:18px;height:18px;color:var(--muted)}
+.foldgrp>.fold>*:not(summary){margin:0 18px 16px}
+.foldgrp>.fold.dz>summary>span{color:#ff453a!important}
+#secsum .stat{font-size:1.0625rem!important;font-weight:400!important;background:none!important;box-shadow:none!important;padding:0!important;border:0!important}
+#info #secsum #secundo span{color:#ff453a!important}
+#snbox>summary{min-height:52px;padding:0 18px!important}
+#snbox>summary>span{font-size:1.0625rem!important}
+#info .acts button{min-height:52px}
+#info .acts button span{font-size:1.0625rem!important;font-weight:400!important}
+html[data-theme=light] #info .profile::before,html[data-theme=light] .mehero2::before{opacity:.6}
+html[data-theme=light] .mehero2 .avatar.big,html[data-theme=light] #info .profile .avatar.big{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 14px 34px rgba(0,0,0,.12)!important}
+
+/* ==================== Design 1.4: Premium dunkel, mit Energie ==================== */
+/* Farben: kräftigeres Grün, iOS-Grautöne */
+html:not([data-accent=blue]):not([data-accent=violet]):not([data-accent=orange]){--accent:#30d158!important;--accent2:#22c55e!important;--on:#03150a!important;--tickread:#c9ffd6!important;--mine:linear-gradient(165deg,#25a947,#1a8337)!important;--minetext:#fff!important;--minemeta:rgba(255,255,255,.75)!important}
+html[data-theme=light]:not([data-accent=blue]):not([data-accent=violet]):not([data-accent=orange]){--accent:#1aa64a!important;--on:#fff!important;--mine:linear-gradient(165deg,#2bbd58,#1c9a44)!important}
+html:not([data-theme=light]){--card:#1c1c1e!important;--card2:#2c2c2e!important;--line:rgba(255,255,255,.08)!important;--muted:#8e8e93!important;--bubble:#1f1f22!important}
+html[data-oled=true]{--card:#1c1c1e!important;--card2:#2c2c2e!important;--line:rgba(255,255,255,.08)!important;--bubble:#1f1f22!important}
+body,input,button,textarea,select{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
+/* Große Titel */
+.hhead h1,[data-page=main]>h1,[data-page]>h1{font-size:2.15rem!important;font-weight:800!important;letter-spacing:-.035em!important}
+.meav .avatar{box-shadow:0 0 0 1px rgba(255,255,255,.08)!important}
+/* Suche und Filter */
+.search{background:var(--card)!important;border:0!important;border-radius:12px!important;min-height:40px;box-shadow:none!important}
+.search input{font-size:1.0625rem!important}
+.segs{gap:8px!important}
+.segs button{background:var(--card)!important;border:0!important;border-radius:999px!important;padding:7px 13px!important;font-weight:600!important;font-size:.88rem!important;color:var(--text)!important;box-shadow:none!important}
+.segs button[aria-pressed=true]{background:var(--accent)!important;color:var(--on)!important;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 32%,transparent)!important}
+/* Chat- und Kontaktliste */
+.contact{border-radius:16px!important;padding:10px 8px!important;transition:background .15s}
+.contact:active{background:var(--card)!important}
+.contact>.avatar{width:54px!important;height:54px!important;font-size:1.05rem!important}
+.contact .title{font-size:1.0625rem!important;font-weight:650!important;letter-spacing:-.01em}
+.contact .last,.contact .sub{font-size:.92rem!important;color:var(--muted)!important}
+.contact .when{font-size:.8rem!important;color:var(--muted)!important}
+.contact .meta i,.contact .meta b,.contact .meta .n,.contact .unread{background:var(--accent)!important;color:var(--on)!important;font-weight:700!important}
+#chats .swipe .sw .mute{background:#ff9f0a!important}#chats .swipe .sw .del{background:#ff453a!important}
+/* Runder Plus-Knopf mit Schein */
+#fab{border-radius:50%!important;width:58px!important;height:58px!important;background:var(--accent)!important;color:var(--on)!important;box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 45%,transparent),0 0 0 1px rgba(255,255,255,.12) inset!important}
+/* Glas-Leiste unten */
+html:not([data-theme=light]) nav{background:rgba(28,28,30,.72)!important;-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 18px 40px rgba(0,0,0,.55)!important}
+nav button{font-weight:600!important}
+nav button[aria-current=page]{color:var(--accent)!important}
+nav button[aria-current=page] .pill{background:color-mix(in srgb,var(--accent) 16%,transparent)!important}
+/* Gruppen und Zeilen überall wie im Profil */
+.group,.fold,#newcontact,#newgroup,.mecard,.callout,.addcard,.feat{background:var(--card)!important;border:0!important;box-shadow:none!important;border-radius:20px!important}
+.group>.row,.group>label.row,.group>button.row{min-height:54px;transition:background .15s}
+.group>button.row:active,.group>label.row:active,.mecard:active{background:var(--card2)!important}
+.row>span{font-size:1.0625rem;letter-spacing:-.01em}
+.row small{font-size:.8rem!important;color:var(--muted)!important}
+.tile{background:var(--card2)!important;color:var(--accent)!important;border-radius:10px!important;width:32px!important;height:32px!important;box-shadow:none!important}
+.tile .ic{color:var(--accent)!important;width:18px!important;height:18px!important}
+.tile.t-red,.tile.t-red .ic{color:#ff453a!important}
+[data-page] h2,.hhead+h2{font-size:1.1rem!important;font-weight:650!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--text)!important;margin:26px 8px 10px!important}
+/* Zurück auf Unterseiten: runder Knopf */
+[data-page]:not([data-page=main])>.up{width:44px;height:44px;padding:0!important;border-radius:50%;background:var(--card)!important;font-size:0!important;display:grid!important;place-items:center;color:var(--text)!important;margin:2px 0 6px}
+[data-page]:not([data-page=main])>.up .ic{width:22px;height:22px;margin:0!important}
+/* Einstellungen: Profil-Karte */
+.mecard{padding:14px 16px!important;gap:14px!important}
+.mecard .avatar{width:60px!important;height:60px!important;font-size:1.25rem!important}
+.mecard b{font-size:1.25rem!important;font-weight:700!important;letter-spacing:-.02em}
+.mecard em{color:var(--accent)!important;font-style:normal;font-weight:600}
+.sumrow .pill2{background:var(--card)!important;border:0!important;color:var(--muted)!important;font-weight:600}
+.sumrow .pill2.good{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 12%,var(--card))!important}
+/* Knöpfe mit Kraft */
+.main,button.main{background:var(--accent)!important;color:var(--on)!important;font-weight:700!important;border-radius:999px!important;box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 30%,transparent)!important;border:0!important}
+.main:active,.pillbtn:active{transform:scale(.97)}
+.pillbtn{border-radius:999px!important;font-weight:650!important}
+.pillbtn:not(.soft){background:var(--accent)!important;color:var(--on)!important}
+.pillbtn.soft{background:var(--card2)!important;color:var(--text)!important}
+.danger{border-radius:999px!important;font-weight:700!important}
+/* Chat-Fenster */
+html:not([data-theme=light]) #chat>header{background:rgba(0,0,0,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+#chat:not(.infomode) #back{width:40px;height:40px;border-radius:50%;background:var(--card)!important;display:grid;place-items:center;color:var(--text)!important}
+#peer{font-weight:700!important;font-size:1.0625rem!important}
+#peersub{font-size:.78rem!important}
+.msg{font-size:1.0625rem!important;line-height:1.35!important;border-radius:20px!important}
+.msg.me{background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 80%,#000),color-mix(in srgb,var(--accent) 60%,#000))!important;color:#fff!important;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 18%,transparent)!important}
+html[data-theme=light] .msg.me{background:linear-gradient(165deg,var(--accent),color-mix(in srgb,var(--accent) 82%,#000))!important;color:#fff!important}
+.msg.me .tick,.msg.me .time,.msg.me small{color:rgba(255,255,255,.78)!important}
+.msg:not(.me){background:var(--bubble)!important;box-shadow:none!important}
+.day,.datepill,#msgs .date{background:rgba(28,28,30,.8)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-weight:600!important}
+html:not([data-theme=light]) #send{background:rgba(0,0,0,.78)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-top:1px solid var(--line)!important}
+#text{background:var(--card)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:22px!important;font-size:1.0625rem!important}
+#send .main{width:42px!important;height:42px!important;border-radius:50%!important;padding:0!important}
+#attach .ic,#mic .ic{color:var(--accent)!important}
+/* Fenster von unten */
+#sheet,#picksheet,.sheet{background:var(--card)!important;border:0!important;border-radius:26px 26px 0 0!important}
+#sheet .acts,#sheet .group{background:var(--card2)!important}
+#reacts{background:var(--card2)!important;border-radius:999px!important}
+#delcancel{background:var(--card2)!important;border-radius:16px!important;font-weight:650!important}
+/* Hinweise oben */
+#toast{background:rgba(44,44,46,.92)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;font-weight:600}
+/* Start und Sperre */
+#start,.intro .main{box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 38%,transparent)!important}
+/* Zahl ungelesener Nachrichten */
+#total{background:#ff453a!important;color:#fff!important}
+
+/* ---------- Version 1.5 ---------- */
+#movein{display:block;margin:10px auto 0;background:none;border:0;color:var(--accent);font-weight:600;font-size:.95rem;padding:10px}
+#moveinbox{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:24px}
+#moveinbox[hidden]{display:none}
+#moveinbox .cfbox{display:flex;flex-direction:column;gap:12px}
+#moveinbox h2{margin:0!important;font-size:1.2rem!important;font-weight:800!important;color:var(--text)!important}
+#moveinbox p{margin:0;color:var(--muted);font-size:.9rem}
+.filepick{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--card2);color:var(--accent);font-weight:600;cursor:pointer;position:relative;padding:0 12px;text-align:center}
+.filepick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#mvcode{text-align:center;font:700 1.1rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.movelead{color:var(--muted);font-size:.86rem;margin:4px 0 12px!important}
+#movebox>.movelead{margin:0 16px 12px!important}#moveform{gap:10px}#moveready{margin:0 16px 16px}
+#error{z-index:99!important}
+#moveready small{display:block;color:var(--muted);font-size:.78rem}
+#movecode{display:block;font:800 1.5rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--accent);margin:4px 0 10px;user-select:all}
+.moveacts{display:flex;gap:8px;margin:0 0 14px}.moveacts .pillbtn{flex:1;justify-content:center}
+#movewipe{width:100%}
+.codeacts{display:flex;gap:8px;flex-wrap:wrap}
+.sharehint{display:block;color:var(--muted);font-size:.76rem;margin-top:6px}
+#csearch{width:40px;height:40px;border-radius:50%;background:var(--card)!important;display:grid;place-items:center;color:var(--text)!important;margin-left:auto;flex:none;padding:0}
+#csearch .ic{width:20px;height:20px}
+#chat.infomode #csearch{visibility:hidden}
+#findbar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#findbar[hidden]{display:none}
+#findbar .search{flex:1;margin:0!important;min-height:36px}
+#findn{font-size:.78rem;color:var(--muted);white-space:nowrap;min-width:52px;text-align:center}
+#findup,#finddn{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;padding:0;color:var(--text)}
+#findup .ic{transform:rotate(90deg);width:18px;height:18px}#finddn .ic{transform:rotate(-90deg);width:18px;height:18px}
+#findx{background:none;border:0;color:var(--accent);font-weight:650;padding:6px 4px}
+#msgs .msg.hit{outline:2px solid color-mix(in srgb,#ffd60a 55%,transparent);outline-offset:2px}
+#msgs .msg.hitcur{outline:2px solid #ffd60a;outline-offset:2px}
+#msghits{margin-top:8px}#msghits[hidden]{display:none}
+.hitrow{display:flex!important;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 16px!important;min-height:64px}
+.hitrow .avatar{width:42px!important;height:42px!important;font-size:.85rem!important;flex:none}
+.hitrow>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.hitrow b{font-weight:650;font-size:1rem;color:var(--text)}
+.hitrow small{color:var(--muted)!important;font-size:.86rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hitrow em{font-style:normal;color:var(--muted);font-size:.78rem;flex:none}
 </style>
 </head>
 <body>
@@ -1029,6 +1199,7 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 <div id="error" role="alert"></div>
 <div id="vlhint" hidden><b>Prüf-Link erkannt</b>Nutzt du One Message schon als App auf dem Home-Bildschirm? Dann kopiere den Link und füge ihn dort unter Kontakte ins Feld „ID oder Prüf-Link“ ein. Sonst leg hier eine ID an, danach wird automatisch geprüft.<br><button id="vlhintcopy" type="button">Link kopieren</button></div>
 <div id="toast" role="status" hidden></div>
+<div id="moveinbox" hidden role="dialog" aria-labelledby="mvt"><div class="cfbox"><h2 id="mvt">Umzug vom alten Handy</h2><p>Auf dem alten Handy: Einstellungen → Profil und Konto → „Auf neues Handy umziehen“. Danach hier die Datei und den Code eingeben.</p><label class="filepick"><input id="mvfile" type="file" accept=".onemessage,application/octet-stream,*/*"><span id="mvfilename">Datei auswählen</span></label><input id="mvcode" placeholder="Umzugs-Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="cfacts"><button type="button" id="mvno" class="pillbtn soft">Abbrechen</button><button type="button" id="mvgo" class="main">Übertragen</button></div></div></div>
 <div id="confirm" hidden role="alertdialog" aria-labelledby="cftitle" aria-describedby="cftext"><div class="cfbox"><h2 id="cftitle"></h2><p id="cftext"></p><input id="cfin" autocomplete="off" autocapitalize="characters" spellcheck="false" hidden><small id="cfhint" hidden></small><div class="cfacts"><button type="button" id="cfno" class="pillbtn soft">Abbrechen</button><button type="button" id="cfok"></button></div></div></div>
 <div id="gone" hidden role="alertdialog" aria-labelledby="gonet"><div class="gonebox"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><h2 id="gonet">Deine ID gibt es nicht mehr</h2><p>Sie wurde auf dem Server gelöscht, zum Beispiel beim Neustart von One Message oder weil die App lange nicht geöffnet wurde. Mit dieser ID kannst du nicht mehr schreiben.</p><button type="button" class="main" id="gonego">Neue ID anlegen</button><small>Dabei werden die alten Chats auf diesem Gerät gelöscht.</small></div></div>
 <div id="updbar" hidden role="alert"><span id="updtext"></span><button type="button" id="updgo">Neu starten</button><button type="button" id="updx" aria-label="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1079,13 +1250,14 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 <div class="trust"><span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Ende-zu-Ende</span><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Keine Nummer</span><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Keine Werbung</span></div>
 <p class="fine">Mit „Los geht's“ akzeptierst du die Nutzungsregeln: keine illegalen Inhalte, keine Belästigung, kein Spam. Jede ID kann gemeldet und blockiert werden.</p>
 <button id="start" class="main wide" type="button">Los geht's</button>
+<button id="movein" class="textbtn" type="button">Ich habe schon eine ID</button>
 </section>
 
 <section id="home" hidden>
 <div data-tab="chats"><div class="hhead"><h1>Chats</h1><button class="meav" type="button" data-me aria-label="Mein Profil"><span class="avatar" id="homeav"></span></button></div>
-<label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chats durchsuchen" autocomplete="off" enterkeyhint="search"></label>
+<label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chats und Nachrichten durchsuchen" autocomplete="off" enterkeyhint="search"></label>
 <div class="segs" id="segs" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true">Alle</button><button type="button" data-f="unread" aria-pressed="false">Ungelesen <i id="segu"></i></button><button type="button" data-f="one" aria-pressed="false">Personen</button><button type="button" data-f="groups" aria-pressed="false">Gruppen</button></div>
-<div id="chats"></div><p class="nohits" id="nohits" hidden>Nichts gefunden.</p><button id="fab" type="button" aria-label="Neuer Chat"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><div id="nochats" class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Noch keine Chats</b>Füge einen Freund mit seiner ID oder seinem QR-Code hinzu.</p><div class="emptyacts"><button type="button" class="pillbtn" id="ecadd"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>Kontakt hinzufügen</button><button type="button" class="pillbtn soft" id="ecscan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>QR scannen</button></div></div></div>
+<div id="chats"></div><p class="nohits" id="nohits" hidden>Nichts gefunden.</p><div id="msghits" hidden><h2>Nachrichten</h2><div class="group" id="msghitlist"></div></div><button id="fab" type="button" aria-label="Neuer Chat"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><div id="nochats" class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Noch keine Chats</b>Füge einen Freund mit seiner ID oder seinem QR-Code hinzu.</p><div class="emptyacts"><button type="button" class="pillbtn" id="ecadd"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>Kontakt hinzufügen</button><button type="button" class="pillbtn soft" id="ecscan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>QR scannen</button></div></div></div>
 <div data-tab="contacts" hidden><div class="hhead"><h1>Kontakte</h1><button class="meav" type="button" data-me aria-label="Mein Profil"><span class="avatar" id="homeav2"></span></button></div>
 <details id="newcontact"><summary><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>Neuer Kontakt</summary>
 <form id="add">
@@ -1118,23 +1290,29 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 1.3<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.5<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero2"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden><h1 id="mename"></h1><button id="copy" type="button" class="pid" aria-label="ID kopieren"><span id="myid"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><div class="mechips"><span class="good">Ende-zu-Ende</span><span id="mecount"></span></div></div></div>
-<div class="quick mequick"><button type="button" id="myqr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span>QR-Code</span></button><button type="button" id="myshare"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg><span>ID teilen</span></button><button type="button" id="picchange"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span>Profilbild ändern</span></button></div>
+<div class="quick mequick"><button type="button" id="myqr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span>QR-Code</span></button><button type="button" id="myshare"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg><span>ID teilen</span></button></div>
 <div class="group ios"><button type="button" class="row kv" id="mykv"><span>Deine ID</span><b id="mykvv"></b><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
 <h2>Profil</h2>
-<div class="group"><form id="profileform" class="row namerow"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></i><input id="myname" placeholder="Dein Name" maxlength="30" autocomplete="off" aria-label="Dein Name"><button class="main" id="namesave" hidden>Speichern</button></form><button id="picdel" type="button" class="row" hidden><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Profilbild entfernen</span></button></div>
+<div class="group"><form id="profileform" class="row namerow"><span class="kvl">Name</span><input id="myname" placeholder="Hinzufügen" maxlength="30" autocomplete="off" aria-label="Dein Name"><button class="main" id="namesave" hidden>Speichern</button></form><button id="picdel" type="button" class="row" hidden><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Profilbild entfernen</span></button></div>
 <p id="profiledone" role="status"></p>
 <p class="menote"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Name und Bild sehen nur deine Kontakte, verschlüsselt.</p>
 <div class="group" id="supfpbox" hidden><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Kundendienst-Fingerabdruck<small id="supfp"></small></span><button type="button" id="supfpcopy" class="pillbtn soft"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button></div></div>
 <h2>Konto</h2>
-<details class="fold"><summary><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Passwort ändern<small>Gilt auch mit PIN oder Rechner weiter.</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
+<div class="group ios foldgrp"><details class="fold"><summary><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Passwort ändern<small>Gilt auch mit PIN oder Rechner weiter.</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
 <form id="pwform" class="col"><input id="pwold" type="password" placeholder="Altes Passwort" required autocomplete="current-password"><input id="pw1" type="password" placeholder="Neues Passwort (8 bis 36 Zeichen)" minlength="8" maxlength="36" required autocomplete="new-password"><input id="pw2" type="password" placeholder="Neues Passwort wiederholen" minlength="8" maxlength="36" required autocomplete="new-password"><button class="main">Passwort ändern</button></form>
 <p id="pwdone" role="status"></p></details>
 <details class="fold dz"><summary><i class="ai red"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>ID löschen<small>Endgültig, auf dem Server und hier.</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
 <p>Löscht deine ID, alle Nachrichten auf dem Server und alles auf diesem Gerät. Das kann man nicht rückgängig machen.</p>
-<form id="delform" class="col"><input id="delpw" type="password" placeholder="Passwort zur Bestätigung" required autocomplete="current-password"><button class="danger">ID endgültig löschen</button></form></details>
+<form id="delform" class="col"><input id="delpw" type="password" placeholder="Passwort zur Bestätigung" required autocomplete="current-password"><button class="danger">ID endgültig löschen</button></form></details></div>
+<h2>Neues Handy</h2>
+<div class="group ios foldgrp"><details class="fold" id="movebox"><summary><span>Auf neues Handy umziehen</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
+<p class="movelead">Nimmt deine ID, Kontakte, Prüfungen und Chats mit. Alles bleibt verschlüsselt. Auf dem neuen Handy brauchst du die Datei, den Umzugs-Code und dein Passwort.</p>
+<form id="moveform" class="col"><input id="movepw" type="password" placeholder="Passwort zur Bestätigung" required autocomplete="current-password"><button class="main">Umzugs-Datei erstellen</button></form>
+<div id="moveready" hidden><small>Dein Umzugs-Code</small><code id="movecode"></code><p class="movelead">Öffne auf dem neuen Handy One Message und tippe „Ich habe schon eine ID“. Gib dort die Datei und diesen Code ein. Schick Datei und Code nicht zusammen über denselben Weg.</p><div class="moveacts"><button type="button" class="pillbtn" id="moveshare"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg>Datei teilen</button><button type="button" class="pillbtn soft" id="movesave"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Speichern</button></div><button type="button" class="danger" id="movewipe">Dieses Handy leeren</button></div>
+</details></div>
 </div>
 <div data-page="privacy" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Privatsphäre</h1>
 <h2>Wer dich erreicht</h2><div class="group">
@@ -1257,7 +1435,7 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.3 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.5 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Gegenseitig geprüft</b><p>Erst wenn ihr eure Schlüssel geprüft habt, könnt ihr schreiben. So kann sich niemand unbemerkt dazwischenhängen.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
 <div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von einer Fachfirma geprüft.</span></div>
 <div class="group"><button class="row nav" type="button" data-open="secstat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Sicherheitsstatus<small>Was geschützt ist und was noch fehlt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="meta"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
@@ -1271,7 +1449,7 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 </section>
 
 <section id="chat" hidden>
-<header><button id="back" aria-label="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b id="infotitle"></b><button id="safetytitle" type="button" aria-label="Profil ansehen"><span class="avatar" id="peeravatar" aria-hidden="true"></span><span class="who"><span id="peer"></span><small id="peersub">Profil ansehen</small></span></button><button id="ttlbadge" type="button" hidden aria-label="Selbstlöschen eingestellt"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span></span></button></header>
+<header><button id="back" aria-label="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b id="infotitle"></b><button id="safetytitle" type="button" aria-label="Profil ansehen"><span class="avatar" id="peeravatar" aria-hidden="true"></span><span class="who"><span id="peer"></span><small id="peersub">Profil ansehen</small></span></button><button id="csearch" type="button" aria-label="Im Chat suchen"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button><button id="ttlbadge" type="button" hidden aria-label="Selbstlöschen eingestellt"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span></span></button></header>
 <div id="pqbar" hidden role="note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Ohne Quantenschutz.</b> <span id="pqtext"></span></span></div>
 <div id="info" hidden>
 <div class="profile"><span class="avwrap"><span class="avatar big" id="infoavatar"></span><span id="pbadge" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></span><h1 id="infoname"></h1><button type="button" id="pid" class="pid" aria-label="ID kopieren"><span id="pidv"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><p id="infoid"></p><div class="trust" id="trust" role="img"><i></i><i></i><i></i></div><div id="chips"></div></div>
@@ -1279,17 +1457,17 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 <div class="group ios" id="kvbox"><button type="button" class="row kv" id="kvid"><span>One-Message-ID</span><b id="kvidv"></b></button><button type="button" class="row kv" id="kvtrust"><span>Vertrauensstufe</span><b class="trust sm" id="trust2"><i></i><i></i><i></i></b><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button type="button" class="row kv" id="kvsn"><span>Sicherheitsnummer</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><div class="row kv" id="kvpn" hidden><span>Profilname</span><b id="kvpnv"></b></div></div>
 <div class="group" id="idrow"><div class="row"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg></i><span>ID<small id="idval"></small></span><button id="idcopy" type="button" class="pillbtn soft"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button></div></div>
 <h2>Dieser Chat</h2>
-<div class="group"><label class="row" id="ttlrow"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><span>Selbstlöschen<small>Nach dem Anschauen, für neue Nachrichten.</small></span><select id="ttl" class="sel" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></label><div id="nickbox"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></i><input id="nick" placeholder="Eigener Name" maxlength="30" autocomplete="off" aria-label="Eigener Name"><button id="nicksave" type="button">Speichern</button></div></div>
+<div class="group"><label class="row" id="ttlrow"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><span>Selbstlöschen<small>Nach dem Anschauen, für neue Nachrichten.</small></span><select id="ttl" class="sel" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></label><div id="nickbox"><span class="kvl">Eigener Name</span><input id="nick" placeholder="Hinzufügen" maxlength="30" autocomplete="off" aria-label="Eigener Name"><button id="nicksave" type="button">Speichern</button></div></div>
 <div id="mediabox" hidden><h2>Fotos <small id="mediacount"></small></h2><div id="media"></div></div>
 <div id="oneinfo">
 <h2 id="safetyh">Schlüssel prüfen</h2>
-<div class="group" id="secsum" hidden><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><span>Ende-zu-Ende verschlüsselt<small>Jede Nachricht mit eigenem Schlüssel.</small></span></div><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Quantenschutz<small id="sspq"></small></span><b class="stat" id="sbpq"></b></div><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span>Gegenseitig geprüft<small id="ssvf"></small></span><b class="stat good">Geprüft</b></div><button type="button" class="row secundo" id="secundo"><span>Prüfung zurücknehmen</span></button></div>
+<div class="group" id="secsum" hidden><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><span>Ende-zu-Ende verschlüsselt</span><b class="stat good">Aktiv</b></div><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Quantenschutz<small id="sspq"></small></span><b class="stat" id="sbpq"></b></div><div class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span>Gegenseitig geprüft</span><b class="stat good" id="ssvf"></b></div><button type="button" class="row secundo" id="secundo"><span>Prüfung zurücknehmen</span></button></div>
 <div class="group pad" id="vbox">
 <div class="vhero" id="vhero"><span class="vico"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b id="vtitle">Noch nicht geprüft</b><p id="vstate"></p></div></div>
 <div class="vqr" id="vqr"><b>Ihr seid zusammen?</b><span>Einer zeigt seinen QR-Code, der andere scannt. Dann seid ihr beide geprüft.</span><div><button type="button" class="pillbtn" id="vqrshow"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>QR zeigen</button><button type="button" class="pillbtn soft" id="vqrscan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>QR scannen</button></div></div>
 <p class="vor" id="vor">oder aus der Ferne</p>
 <ol class="vsteps" id="vsteps">
-<li><i>1</i><div><b>Deinen Code kopieren</b><span>Er gilt nur für diesen Kontakt. „GhostNote öffnen“ kopiert ihn auch gleich mit.</span><button id="copycode" type="button" class="pillbtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Code kopieren</span></button></div></li>
+<li><i>1</i><div><b>Deinen Code kopieren</b><span>Er gilt nur für diesen Kontakt. „GhostNote öffnen“ kopiert ihn auch gleich mit.</span><div class="codeacts"><button id="copycode" type="button" class="pillbtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Code kopieren</span></button><button id="sharecode" type="button" class="pillbtn soft"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg><span>Teilen …</span></button></div><small class="sharehint">Am besten per SMS, Signal oder einem anderen Messenger. Nicht hier im Chat.</small></div></li>
 <li><i>2</i><div><b>In GhostNote einfügen</b><span>Daraus wird eine Notiz, die sich nach einmal Lesen selbst löscht. Den Notiz-Link schickst du per SMS, WhatsApp oder E-Mail. Nicht hier im Chat.</span><div class="vnotes" id="vnotes"><a class="pillbtn" id="ghost" href="https://ghostnote.pro/" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg>GhostNote öffnen</a><a class="pillbtn soft" href="https://onetimesecret.com/" target="_blank" rel="noopener noreferrer">OneTimeSecret</a></div></div></li>
 <li><i>3</i><div><b id="vstep3">Code vom Kontakt einfügen</b><span>Dein Kontakt macht dasselbe und schickt dir seinen Code.</span><form id="vform"><div class="vin"><input id="vcode" type="password" placeholder="Code einfügen" autocomplete="off" autocapitalize="characters"><button type="button" id="vpaste" aria-label="Aus der Zwischenablage einfügen"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg></button></div><button class="main">Prüfen</button></form></div></li>
 </ol>
@@ -1301,7 +1479,7 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 </details>
 <button id="unverify" type="button" hidden>Prüfung zurücknehmen</button>
 <span id="safety" hidden></span></div>
-<details class="group" id="snbox"><summary class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Sicherheitsnummer und Fingerabdruck<small>Zum Vergleichen beim Treffen</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
+<details class="group" id="snbox"><summary class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Nummer und Fingerabdruck vergleichen<small>Zum Vergleichen beim Treffen</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
 <div class="sninner"><p class="snlead">Vergleicht diese Zahlen. Sind sie auf beiden Handys gleich, ist eure Verbindung sicher.</p>
 <div class="sngrid" id="sngrid"></div>
 <div class="snqr" id="snqr"></div>
@@ -1327,6 +1505,7 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 <p id="infonote"></p>
 </div>
 <div id="chatempty" hidden><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Noch keine Nachrichten</b><span>Alles, was ihr hier schreibt, ist Ende-zu-Ende verschlüsselt.</span></div>
+<div id="findbar" hidden><label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="find" type="search" placeholder="Im Chat suchen" autocomplete="off" enterkeyhint="search"></label><span id="findn"></span><button type="button" id="findup" aria-label="Vorheriger Treffer"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" id="finddn" aria-label="Nächster Treffer"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" id="findx">Fertig</button></div>
 <div id="msgs" aria-live="polite"></div>
 <button id="down" type="button" hidden aria-label="Nach unten"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><i id="downn"></i></button>
 <div id="viewer" hidden role="dialog" aria-label="Foto"><img alt="Foto"><button id="viewx" type="button" aria-label="Schließen">✕</button></div>
@@ -1339,7 +1518,7 @@ html[data-theme=light] #chat.infomode #back,html[data-theme=light] .mequick butt
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version" data-build="57">Version 1.3</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="60">Version 1.5</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <div id="msginfo"></div>
@@ -2308,6 +2487,7 @@ async function enter(secret){
   for(const i of ["pin","pin1","pin2"])$(i).value="";pinBuf="";
   keysUp().then(()=>pqReady()).catch(err=>fail(new Error("Schlüssel konnten nicht hochgeladen werden: "+err.message)));
   home();cleanOld().catch(()=>{});touch();vlStart();addStart();
+  try{if(sessionStorage.getItem("om-moved")){sessionStorage.removeItem("om-moved");setTimeout(()=>toast("Umzug geschafft. Schalte unter Einstellungen → Mitteilungen die Benachrichtigungen neu ein und leere danach das alte Handy."),600)}}catch{}
 }
 function keepAcct(){me.olm=acct.pickle(PK);save()}
 function keep(id){me.sess={...me.sess,[id]:sess[id].slice(0,5).map(s=>s.pickle(PK))};keepAcct()}
@@ -2728,7 +2908,7 @@ $("pin1").addEventListener("input",()=>{
   if(p.length>=36)t="Höchstlänge erreicht (36 Zeichen). "+t;const bar=$("pwmeter").firstChild;bar.style.width=w+"%";bar.style.background=c;$("pwlabel").textContent=t;
 });
 for(const b of document.querySelectorAll("#segs button"))b.onclick=()=>{homeF=b.dataset.f;for(const x of document.querySelectorAll("#segs button"))x.setAttribute("aria-pressed",String(x===b));list()};
-$("q").oninput=()=>list();
+$("q").oninput=()=>{list();globalSearch()};
 $("newcontact").addEventListener("toggle",()=>{if($("newcontact").open)$("newgroup").open=false});$("newgroup").addEventListener("toggle",()=>{if($("newgroup").open)$("newcontact").open=false});$("q2").oninput=()=>list();
 for(const b of document.querySelectorAll("[data-me]"))b.onclick=()=>{tab("settings");page("account")};
 $("fab").onclick=()=>{tab("contacts");$("newcontact").open=true;$("newgroup").open=false;setTimeout(()=>$("friend").focus(),50)};
@@ -3316,7 +3496,7 @@ $("profileform").onsubmit=async e=>{
   for(const id of Object.keys(me.contacts).filter(x=>!(me.blocked||{})[x]&&!(me.pending||{})[x]&&((me.chats||{})[x]||Object.values(me.groups||{}).some(g=>g.members.includes(x))))){
     try{await shareProfile(await pair(id));n++}catch{}
   }
-  $("profiledone").textContent="Gespeichert"+(n?" und an "+n+(n===1?" Kontakt":" Kontakte")+" geschickt.":".");
+  $("profiledone").textContent="";toast("Gespeichert"+(n?" und an "+n+(n===1?" Kontakt":" Kontakte")+" geschickt.":"."));
   button.disabled=false;list();
 };
 $("nicksave").onclick=()=>{
@@ -3325,6 +3505,7 @@ $("nicksave").onclick=()=>{
   paint($("peeravatar"),open.id);$("peer").textContent=who(open.id);fillInfo();$("infonote").textContent="Name gespeichert.";
 };
 function info(on){
+  if(on&&!$("findbar").hidden)findClose();
   $("down").hidden=true;$("info").hidden=!on;$("msgs").hidden=on;$("send").hidden=on;$("infonote").textContent="";gate();
   $("chat").classList.toggle("infomode",!!on);$("infotitle").textContent=open&&open.gid?"Gruppen-Info":"Kontakt-Info";
   if(on){$("replybar").hidden=true;$("chatempty").hidden=true;$("abuse").hidden=true;fillInfo();$("info").scrollTop=0}
@@ -3372,7 +3553,7 @@ function fillInfo(){
     const q=pqState(c.id);$("secsum").hidden=!okb;$("vbox").hidden=!!okb;$("safetyh").textContent=okb?"Sicherheit":"Schlüssel prüfen";
     $("sspq").textContent=q==="yes"?"ML-KEM-768 zusätzlich zur normalen Verschlüsselung.":q==="no"?who(c.id)+" nutzt eine alte Version.":"Wird nach der Prüfung bestätigt.";
     $("sbpq").textContent=q==="yes"?"Aktiv":q==="no"?"Fehlt":"Kommt";$("sbpq").className="stat "+(q==="yes"?"good":q==="no"?"warn":"");
-    const t=(me.vtime||{})[c.id];$("ssvf").textContent=t?"Am "+new Date(t).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})+". Niemand hängt sich dazwischen.":"Niemand hängt sich dazwischen.";
+    const t=(me.vtime||{})[c.id];$("ssvf").textContent=t?new Date(t).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
   }else{$("secsum").hidden=true;$("vbox").hidden=false}
   fillSafety().catch(()=>{$("snbox").hidden=true});
   $("nicksave").hidden=true;
@@ -3988,13 +4169,138 @@ $("msgs").onclick=e=>{
   }else if(rec)t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
 };
 $("delcancel").onclick=closeSheet;
+// ---------- Suche (Version 1.5) ----------
+// Alles nur auf diesem Gerät. Die Nachrichten werden dafür kurz entschlüsselt, nichts geht an den Server.
+let findHits=[],findAt=-1;
+const norm=t=>String(t||"").toLowerCase();
+function findRun(){
+  const q=norm($("find").value.trim());for(const el of document.querySelectorAll("#msgs .msg.hit,#msgs .msg.hitcur"))el.classList.remove("hit","hitcur");
+  findHits=[];findAt=-1;
+  if(q.length>=2)for(const el of document.querySelectorAll("#msgs .msg")){const r=el.rec;if(r&&typeof r.text==="string"&&!r.text.startsWith("\u0000")&&norm(r.text).includes(q)){el.classList.add("hit");findHits.push(el)}}
+  if(findHits.length){findAt=findHits.length-1;findShow()}
+  $("findn").textContent=q.length<2?"":findHits.length?(findAt+1)+" von "+findHits.length:"Keine Treffer";
+}
+function findShow(){for(const el of findHits)el.classList.remove("hitcur");const el=findHits[findAt];if(!el)return;el.classList.add("hitcur");el.scrollIntoView({block:"center",behavior:"smooth"});$("findn").textContent=(findAt+1)+" von "+findHits.length}
+let findT=0;
+$("find").oninput=()=>{clearTimeout(findT);findT=setTimeout(findRun,150)};
+$("findup").onclick=()=>{if(findHits.length){findAt=(findAt-1+findHits.length)%findHits.length;findShow()}};
+$("finddn").onclick=()=>{if(findHits.length){findAt=(findAt+1)%findHits.length;findShow()}};
+function findClose(){$("findbar").hidden=true;$("find").value="";findRun()}
+$("findx").onclick=findClose;
+$("csearch").onclick=()=>{if(!$("info").hidden)info(false);$("findbar").hidden=false;$("find").focus();findRun()};
+async function openFind(key,q){await chat(key);$("findbar").hidden=false;$("find").value=q;setTimeout(findRun,400)}
+// Über alle Chats: Treffer unter der Chatliste
+let gsT=0,gsRun=0;
+function globalSearch(){
+  clearTimeout(gsT);gsT=setTimeout(async()=>{
+    const q=norm($("q").value.trim()),run=++gsRun;
+    if(q.length<2){$("msghits").hidden=true;$("msghitlist").replaceChildren();return}
+    const keys=[...Object.keys(me.groups||{}),...Object.keys(me.contacts||{}).filter(id=>(me.chats||{})[id]&&!(me.blocked||{})[id])],rows=[];
+    for(const k of keys){
+      let ms;try{ms=await chatMsgs(k)}catch{continue}
+      if(run!==gsRun)return;
+      for(const r of ms.slice().reverse()){
+        if(typeof r.text!=="string"||r.text.startsWith("\u0000")||!norm(r.text).includes(q))continue;
+        rows.push({k,r});if(rows.length>=30)break;
+      }
+      if(rows.length>=30)break;
+    }
+    rows.sort((a,b)=>new Date(b.r.at)-new Date(a.r.at));
+    $("msghitlist").replaceChildren(...rows.map(({k,r})=>{
+      const b=document.createElement("button");b.type="button";b.className="row hitrow";
+      const a=document.createElement("span");a.className="avatar";paint(a,k);
+      const t=document.createElement("span");const n=document.createElement("b");n.textContent=(me.groups||{})[k]?me.groups[k].name:who(k);
+      const sm=document.createElement("small");const i=norm(r.text).indexOf(q),from=Math.max(0,i-24);
+      sm.textContent=(from?"…":"")+r.text.slice(from,i)+r.text.slice(i,i+q.length)+r.text.slice(i+q.length,i+q.length+60);
+      const w=document.createElement("em");w.textContent=shortTime(new Date(r.at));t.append(n,sm);b.append(a,t,w);
+      b.onclick=()=>openFind(k,$("q").value.trim()).catch(fail);return b;
+    }));
+    $("msghits").hidden=!rows.length;if(rows.length)$("nohits").hidden=true;
+  },250);
+}
+
+$("sharecode").onclick=async()=>{
+  const c=open;if(!c||c.gid||!c.keys[c.id])return;
+  const text="One Message – Prüfcode von "+me.id+" für "+c.id+": "+c.keys[c.id].out+"\nIn One Message beim Kontakt unter „Schlüssel prüfen“ einfügen.";
+  try{if(navigator.share)await navigator.share({title:"One Message Prüfcode",text});else{await navigator.clipboard.writeText(text);toast("Code kopiert. Füg ihn in eine SMS oder einen anderen Messenger ein.")}}catch{}
+};
+
+// ---------- Umzug aufs neue Handy (Version 1.5) ----------
+// Die Datei enthält den (schon mit dem Passwort verschlüsselten) Tresor und die (verschlüsselten) Chats.
+// Zusätzlich wird alles mit dem Umzugs-Code verschlüsselt. Auf dem neuen Handy braucht man Datei, Code und Passwort.
+const MOVEABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+// Binärdaten (verschlüsselte Chats) für JSON verpacken und zurück.
+const mvB=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const mvU=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+function mvOut(v){if(v instanceof ArrayBuffer)return {__b:mvB(new Uint8Array(v))};if(ArrayBuffer.isView(v))return {__b:mvB(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))};
+  if(Array.isArray(v))return v.map(mvOut);if(v&&typeof v==="object"){const o={};for(const k in v)o[k]=mvOut(v[k]);return o}return v}
+function mvIn(v){if(v&&typeof v==="object"&&!Array.isArray(v)&&typeof v.__b==="string"&&Object.keys(v).length===1)return mvU(v.__b);
+  if(Array.isArray(v))return v.map(mvIn);if(v&&typeof v==="object"){const o={};for(const k in v)o[k]=mvIn(v[k]);return o}return v}
+async function moveKey(code,salt){
+  const b=await crypto.subtle.importKey("raw",enc.encode("onemessage-move|"+code.replace(/[^A-Z0-9]/g,"")),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt,iterations:310000},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+let moveBlob=null,moveName="";
+$("moveform").onsubmit=async e=>{
+  e.preventDefault();const button=e.submitter||$("moveform").querySelector(".main");button.disabled=true;
+  try{
+    await readKey($("movepw").value).catch(()=>{throw new Error("Das Passwort ist falsch.")});
+    flushSave();
+    const rows=await tx("msgs","readonly",o=>o.getAll()),out=await tx("out","readonly",o=>o.getAll()).catch(()=>[]);
+    const pack=JSON.stringify({v:1,id:me.id,at:Date.now(),store:localStorage.getItem(STORE),msgs:mvOut(rows),out:mvOut(out)});
+    const code=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>MOVEABC[x%32]).join("").match(/.{4}/g).join("-");
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await moveKey(code,salt),enc.encode(pack)));
+    const head=enc.encode("OMMOVE1"),file=new Uint8Array(head.length+16+12+ct.length);file.set(head,0);file.set(salt,head.length);file.set(iv,head.length+16);file.set(ct,head.length+28);
+    moveBlob=new Blob([file],{type:"application/octet-stream"});moveName="One-Message-Umzug-"+me.id+".onemessage";
+    $("movecode").textContent=code;$("moveready").hidden=false;$("moveform").hidden=true;$("movepw").value="";
+  }catch(err){fail(err)}
+  button.disabled=false;
+};
+function moveDownload(){const a=document.createElement("a");a.href=URL.createObjectURL(moveBlob);a.download=moveName;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+$("movesave").onclick=()=>{if(moveBlob)moveDownload()};
+$("moveshare").onclick=async()=>{
+  if(!moveBlob)return;const f=new File([moveBlob],moveName,{type:"application/octet-stream"});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"One Message Umzug"});else moveDownload()}catch{}
+};
+$("movewipe").onclick=async()=>{
+  if(!await confirmBox({title:"Dieses Handy leeren?",text:"Mach das erst, wenn auf dem neuen Handy alles da ist. Deine ID bleibt bestehen, sie ist dann nur noch auf dem neuen Handy.",ok:"Handy leeren",type:me.id}))return;
+  await pushOff().catch(()=>{});
+  try{(await idb()).close()}catch{}
+  try{indexedDB.deleteDatabase("onemessage")}catch{}
+  VK=null;clearTimeout(saveT);localStorage.removeItem(STORE);location.reload();
+};
+$("movein").onclick=()=>{$("mvfile").value="";$("mvcode").value="";$("mvfilename").textContent="Datei auswählen";$("moveinbox").hidden=false};
+$("mvno").onclick=()=>{$("moveinbox").hidden=true};
+$("mvfile").onchange=()=>{const f=$("mvfile").files[0];$("mvfilename").textContent=f?f.name:"Datei auswählen"};
+$("mvgo").onclick=async()=>{
+  const b=$("mvgo");b.disabled=true;$("error").textContent="";
+  try{
+    if(localStorage.getItem(STORE))throw new Error("Auf diesem Gerät gibt es schon eine ID. Ein Umzug geht nur auf ein leeres Gerät.");
+    const f=$("mvfile").files[0];if(!f)throw new Error("Bitte zuerst die Umzugs-Datei auswählen.");
+    const code=$("mvcode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==12)throw new Error("Der Umzugs-Code hat 12 Zeichen.");
+    const buf=new Uint8Array(await f.arrayBuffer()),head=dec.decode(buf.slice(0,7));
+    if(head!=="OMMOVE1")throw new Error("Das ist keine Umzugs-Datei von One Message.");
+    const salt=buf.slice(7,23),iv=buf.slice(23,35),ct=buf.slice(35);
+    let pack;try{pack=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},await moveKey(code,salt),ct)))}catch{throw new Error("Der Umzugs-Code passt nicht zur Datei.")}
+    if(!pack||pack.v!==1||typeof pack.store!=="string")throw new Error("Die Umzugs-Datei ist beschädigt.");
+    const msgs=mvIn(pack.msgs||[]),outs=mvIn(pack.out||[]);
+    await tx("msgs","readwrite",o=>{for(const r of msgs)o.put(r)});
+    await tx("out","readwrite",o=>{for(const r of outs)o.put(r)}).catch(()=>{});
+    localStorage.setItem(STORE,pack.store);
+    try{sessionStorage.setItem("om-moved","1")}catch{}
+    location.reload();
+  }catch(err){fail(err)}
+  b.disabled=false;
+};
+
 $("kvid").onclick=()=>{if(!open||open.gid)return;navigator.clipboard.writeText(open.id).then(()=>toast("ID kopiert."),()=>{})};
 $("kvtrust").onclick=()=>$("safetyh").scrollIntoView({behavior:"smooth",block:"start"});
 $("kvsn").onclick=()=>{$("snbox").open=true;$("snbox").scrollIntoView({behavior:"smooth",block:"start"})};
 $("mykv").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>toast("ID kopiert."),()=>{});
 
 $("myname").addEventListener("input",meDirty);
-$("picchange").onclick=()=>$("mypic").click();
+
 $("myshare").onclick=()=>{const t="Schreib mir sicher in One Message. Meine ID: "+me.id+"\n"+location.origin+location.pathname;
   (navigator.share?navigator.share({title:"One Message",text:t}):navigator.clipboard.writeText(t).then(()=>toast("Text mit deiner ID kopiert."))).catch(()=>{})};
 
@@ -4096,7 +4402,7 @@ $("gonego").onclick=async()=>{
 // Die ID des Kundendiensts. SUPPORT_FP ist der Fingerabdruck seines Schlüssels (fest in der App,
 // darum unterschrieben mit jedem Update). Passt der Schlüssel dazu, ist der Kundendienst ohne
 // Prüfcode geprüft. Ist SUPPORT_FP leer, prüft man ihn wie jeden anderen Kontakt.
-const SUPPORT_ID="QZNXPUX7",SUPPORT_FP="";
+const SUPPORT_ID="QZNXPUX7",SUPPORT_FP="JXFHgwMfkMw4oysG";
 async function supportPin(c){
   if(!c||c.gid||c.id!==SUPPORT_ID||!SUPPORT_FP||me.id===SUPPORT_ID)return;
   const k=c.keys[c.id],p=c.peers[0];if(!k||!p)return;
