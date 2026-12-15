@@ -883,6 +883,42 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 .gonebox{background:var(--card);border-radius:22px;padding:26px 22px 18px;max-width:380px;text-align:center;border:1px solid var(--line)}
 .gonebox h2{margin:12px 0 6px!important;font-size:1.25rem!important;color:var(--text)!important;text-transform:none!important;letter-spacing:0!important;font-weight:800!important}.gonebox>.ai{margin:0 auto;display:grid;place-items:center}.gonebox p{color:var(--muted);font-size:.9rem;margin:0 0 18px}
 .gonebox .main{width:100%}.gonebox small{display:block;color:var(--muted);margin-top:10px;font-size:.78rem}
+
+/* ---------- Version 1.1 ---------- */
+#confirm{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.66);display:grid;place-items:center;padding:24px;animation:fadein .15s}
+#confirm[hidden]{display:none}
+.cfbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 18px;width:100%;max-width:380px;box-shadow:var(--shadow)}
+.cfbox h2{margin:0 0 8px!important;font-size:1.2rem!important;font-weight:800!important;color:var(--text)!important;text-transform:none!important;letter-spacing:0!important}
+.cfbox p{margin:0 0 16px;color:var(--muted);font-size:.92rem;line-height:1.45}
+#cfin{width:100%;box-sizing:border-box;margin:0 0 6px;font:700 1.05rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+#cfhint{display:block;color:var(--muted);font-size:.78rem;margin:0 0 14px}#cfhint[hidden]{display:none}
+.cfacts{display:flex;gap:10px}.cfacts button{flex:1;justify-content:center;padding:12px 10px;border-radius:999px;font-weight:700}
+#cfok:disabled{opacity:.4}
+@keyframes fadein{from{opacity:0}}
+#snbox{padding:0;margin-top:10px}#snbox[hidden]{display:none!important}
+#snbox>summary{list-style:none;cursor:pointer}#snbox>summary::-webkit-details-marker{display:none}
+#snbox>summary>span{flex:1}#snbox[open]>summary>.ic:last-child{transform:rotate(90deg)}
+.sninner{padding:4px 16px 18px;border-top:1px solid var(--line)}
+.snlead{color:var(--muted);font-size:.84rem;margin:12px 0 14px}
+.sngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;font:600 1.02rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;color:var(--text)}
+.snqr{background:#fff;border-radius:16px;padding:12px;width:180px;margin:18px auto 14px}.snqr svg{display:block;width:100%;height:auto}
+.snacts{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.fprow{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid var(--line)}
+.fprow small{color:var(--muted);font-size:.76rem}.fprow code{font:600 .9rem ui-monospace,monospace;letter-spacing:.06em;color:var(--text)}
+.tick.wait{letter-spacing:0;opacity:.7}
+#msginfo{display:flex;flex-direction:column;gap:0;padding:4px 18px 10px;text-align:left}
+#msginfo .tl{display:grid;grid-template-columns:18px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:6px 0;position:relative}
+#msginfo .tl i{grid-row:1/3;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--card);justify-self:center;z-index:1}
+#msginfo .tl.done i{border-color:var(--accent);background:var(--accent)}
+#msginfo .tl:not(:last-of-type)::after{content:"";position:absolute;left:8px;top:22px;bottom:-8px;width:2px;background:var(--line)}
+#msginfo .tl.done:not(:last-of-type)::after{background:color-mix(in srgb,var(--accent) 55%,var(--line))}
+#msginfo .tl b{font-size:.88rem;font-weight:600;color:var(--muted)}#msginfo .tl.done b{color:var(--text)}
+#msginfo .tl:has(+ .mcode)::after,#msginfo .tl:last-child::after{display:none}
+#snbox>summary>span{font-size:1rem}#snbox>summary>span small{font-size:.8rem}
+#msginfo .tl small{grid-column:3;grid-row:1;font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#msginfo .tl em{grid-column:2;grid-row:2;font-style:normal;font-size:.74rem;color:var(--accent)}
+#msginfo .mcode{display:flex;flex-direction:column;gap:2px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2)}
+#msginfo .mcode small{font-size:.72rem;color:var(--muted)}#msginfo .mcode code{font:700 .95rem ui-monospace,monospace;letter-spacing:.08em;color:var(--text)}
 </style>
 </head>
 <body>
@@ -891,6 +927,7 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 <div id="error" role="alert"></div>
 <div id="vlhint" hidden><b>Prüf-Link erkannt</b>Nutzt du One Message schon als App auf dem Home-Bildschirm? Dann kopiere den Link und füge ihn dort unter Kontakte ins Feld „ID oder Prüf-Link“ ein. Sonst leg hier eine ID an, danach wird automatisch geprüft.<br><button id="vlhintcopy" type="button">Link kopieren</button></div>
 <div id="toast" role="status" hidden></div>
+<div id="confirm" hidden role="alertdialog" aria-labelledby="cftitle" aria-describedby="cftext"><div class="cfbox"><h2 id="cftitle"></h2><p id="cftext"></p><input id="cfin" autocomplete="off" autocapitalize="characters" spellcheck="false" hidden><small id="cfhint" hidden></small><div class="cfacts"><button type="button" id="cfno" class="pillbtn soft">Abbrechen</button><button type="button" id="cfok"></button></div></div></div>
 <div id="gone" hidden role="alertdialog" aria-labelledby="gonet"><div class="gonebox"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><h2 id="gonet">Deine ID gibt es nicht mehr</h2><p>Sie wurde auf dem Server gelöscht, zum Beispiel beim Neustart von One Message oder weil die App lange nicht geöffnet wurde. Mit dieser ID kannst du nicht mehr schreiben.</p><button type="button" class="main" id="gonego">Neue ID anlegen</button><small>Dabei werden die alten Chats auf diesem Gerät gelöscht.</small></div></div>
 <div id="updbar" hidden role="alert"><span id="updtext"></span><button type="button" id="updgo">Neu starten</button><button type="button" id="updx" aria-label="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <div id="scanner" hidden role="dialog" aria-label="QR-Code scannen"><video id="scanvideo" playsinline muted></video><div class="scantop"><b id="scantitle">QR-Code scannen</b><button type="button" id="scanclose" aria-label="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="scanframe"></div><p class="scanhint"><span id="scanerr"></span><br>Halte den QR-Code von One Message in den Rahmen.</p></div>
@@ -979,7 +1016,7 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 1.0.3<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.1<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
 <button id="picdel" type="button" hidden>Bild entfernen</button></div>
@@ -1117,7 +1154,7 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.0.3 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.1 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Quantensicher</b><p>Jede Nachricht hat zusätzlich eine Hülle mit ML-KEM-768 (wie Signal und Apple). Auch ein künftiger Quantencomputer öffnet heute mitgeschnittene Nachrichten nicht.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
 <div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von einer Fachfirma geprüft.</span></div>
 <div class="group"><button class="row nav" type="button" data-open="secstat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Sicherheitsstatus<small>Was geschützt ist und was noch fehlt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="meta"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
@@ -1160,6 +1197,14 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 </details>
 <button id="unverify" type="button" hidden>Prüfung zurücknehmen</button>
 <span id="safety" hidden></span></div>
+<details class="group" id="snbox"><summary class="row"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><span>Sicherheitsnummer und Fingerabdruck<small>Zum Vergleichen beim Treffen</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
+<div class="sninner"><p class="snlead">Vergleicht diese Zahlen. Sind sie auf beiden Handys gleich, ist eure Verbindung sicher.</p>
+<div class="sngrid" id="sngrid"></div>
+<div class="snqr" id="snqr"></div>
+<div class="snacts"><button type="button" class="pillbtn" id="snscan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>Nummer scannen</button><button type="button" class="pillbtn soft" id="sncopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button></div>
+<div class="fprow"><small>Fingerabdruck von <b id="fpname"></b></small><code id="fptheir"></code></div>
+<div class="fprow"><small>Dein Fingerabdruck</small><code id="fpmine"></code></div>
+</div></details>
 <div id="commonbox" hidden><h2>Gemeinsame Gruppen</h2><div id="common" class="group"></div></div>
 </div>
 <div id="gbox" hidden><h2 id="gcount">Mitglieder</h2><div id="gview" class="group"></div><div id="gadmin"><h2>Mitglieder ändern</h2><div id="gmembers"></div><button id="gsave" type="button" class="wide">Mitglieder speichern</button></div></div>
@@ -1190,10 +1235,10 @@ html[data-theme=light] #info #chips span.warn{color:#9a5a00!important}
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version" data-build="53">Version 1.0.3</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="54">Version 1.1</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
-<p id="msginfo"></p>
+<div id="msginfo"></div>
 <div class="group acts"><button id="copymsg" type="button"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></i><span>Kopieren</span></button><button id="replybtn" type="button"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg></i><span>Antworten</span></button><button id="delme" type="button"><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Nur bei mir löschen</span></button><button id="delall" type="button" class="dz"><i class="ai red"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Für alle löschen</span></button></div>
 <button id="delcancel" type="button">Abbrechen</button>
 </div>
@@ -2432,7 +2477,8 @@ function tickOf(rec,key){
   if(!rec.mine||!rec.u)return null;if(rec.fail)return ["!",false];
   const g=(me.groups||{})[key],ps=g?g.members.filter(x=>x!==me.id):[key],st=rec.st||{};
   const rd=ps.length&&ps.every(p=>(st[p]||{}).rd),dv=ps.length&&ps.every(p=>(st[p]||{}).dv);
-  return [dv||rd?"✓✓":"✓",!!rd];
+  const sv=!rec.v5||ps.length&&ps.every(p=>(st[p]||{}).srv||(st[p]||{}).dv);
+  return [dv||rd?"✓✓":sv?"✓":"···",!!rd];
 }
 let openSwipe=null;
 function swipeable(wrap,btn){
@@ -2537,10 +2583,11 @@ for(const b of document.querySelectorAll("button.i")){const sm=b.parentElement.q
 for(const b of document.querySelectorAll("button.i"))b.onclick=e=>{e.preventDefault();e.stopPropagation();const m=b.closest("span").querySelector(".more");m.hidden=!m.hidden;b.classList.toggle("on",!m.hidden)};
 for(const x of document.querySelectorAll("[data-open]"))x.onclick=()=>page(x.dataset.open);
 $("pwform").onsubmit=async e=>{
-  e.preventDefault();$("error").textContent="";$("pwdone").textContent="";const button=e.submitter;button.disabled=true;
+  e.preventDefault();$("error").textContent="";$("pwdone").textContent="";const button=e.submitter||$("pwform").querySelector("button:not(.eye)");button.disabled=true;
   try{
     if($("pw1").value.length<8||$("pw1").value.length>36)throw new Error("Das neue Passwort muss 8 bis 36 Zeichen haben.");
     if($("pw1").value!==$("pw2").value)throw new Error("Die neuen Passwörter sind nicht gleich.");
+    if(!await confirmBox({title:"Passwort ändern?",text:"Ab jetzt entsperrst du nur noch mit dem neuen Passwort. Merk es dir gut: Es gibt keine Wiederherstellung.",ok:"Passwort ändern",danger:false})){button.disabled=false;return}
     const secret=await readKey($("pwold").value).catch(()=>{throw new Error("Das alte Passwort ist falsch.")});
     await lockSecret(secret,$("pw1").value);save();$("pwform").reset();$("pwdone").textContent="Passwort geändert.";
   }catch(err){fail(err)}
@@ -2657,7 +2704,7 @@ $("gsave").onclick=async()=>{
 };
 $("leave").onclick=async()=>{
   const c=open;if(!c||!c.gid)return;$("error").textContent="";
-  if($("leave").lastChild.textContent!=="Wirklich verlassen?"){$("leave").lastChild.textContent="Wirklich verlassen?";return}
+  if(!await confirmBox({title:"Gruppe verlassen?",text:"Du bekommst keine Nachrichten aus „"+((me.groups[c.gid]||{}).name||"")+"“ mehr. Zurück kommst du nur, wenn dich jemand neu hinzufügt.",ok:"Verlassen"}))return;
   try{
     const old=me.groups[c.gid],rest=old.members.filter(x=>x!==me.id);
     me.groups[c.gid]={...old,members:rest};
@@ -2766,8 +2813,10 @@ $("vform").onsubmit=e=>{
   me.verified={...me.verified,[c.id]:k.fp};me.vtime={...me.vtime,[c.id]:Date.now()};afterVerify(c.id);save();$("vcode").value="";
   fillInfo();gate();$("peer").textContent=titleText(c.id);$("infonote").textContent="Geprüft. Du kannst jetzt schreiben.";
 };
-$("unverify").onclick=()=>{
-  const c=open;if(!c||c.gid)return;me.verified={...me.verified};delete me.verified[c.id];save();
+$("unverify").onclick=async()=>{
+  const c=open;if(!c||c.gid)return;
+  if(!await confirmBox({title:"Prüfung zurücknehmen?",text:"Danach könnt ihr erst wieder schreiben, wenn ihr euch neu gegenseitig geprüft habt.",ok:"Zurücknehmen"}))return;
+  me.verified={...me.verified};delete me.verified[c.id];save();
   fillInfo();gate();$("peer").textContent=titleText(c.id);$("infonote").textContent="Prüfung zurückgenommen.";
 };
 
@@ -3082,6 +3131,7 @@ async function handleScan(txt,link){
   try{
     txt=String(txt).trim();let m;
     if(VLINK.test(txt))return await useVLink(txt);
+    if((m=/^OMSN1:(\d{60})$/.exec(txt)))return await snCompare(m[1]);
     if((m=/^OM1\.([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})\.([A-Z0-9]{8})\.([A-Z0-9]{8})\.([A-Z0-9]{20})$/.exec(txt)))return await qrVerify(m[1],m[2],m[3],m[4],m[5]);
     if((m=/(?:^|[#&?])add=([A-Z0-9]{8})(?:\.([A-Za-z0-9_-]{16}))?(?![A-Za-z0-9_-])/.exec(txt)))return await qrAdd(m[1],link?null:m[2]||null,link);
     if(/^[A-Za-z0-9]{8}$/.test(txt))return await qrAdd(txt.toUpperCase(),null);
@@ -3211,6 +3261,7 @@ function fillInfo(){
     $("sbpq").textContent=q==="yes"?"Aktiv":q==="no"?"Fehlt":"Kommt";$("sbpq").className="stat "+(q==="yes"?"good":q==="no"?"warn":"");
     const t=(me.vtime||{})[c.id];$("ssvf").textContent=t?"Am "+new Date(t).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})+". Niemand hängt sich dazwischen.":"Niemand hängt sich dazwischen.";
   }else{$("secsum").hidden=true;$("vbox").hidden=false}
+  fillSafety().catch(()=>{$("snbox").hidden=true});
   $("nicksave").hidden=true;
   const muted=!!(me.muted||{})[c.id];$("imute").classList.toggle("on",muted);$("imute").querySelector("span").textContent=muted?"Laut":"Stumm";
   $("qcopy").hidden=!!group;$("idrow").hidden=!!group;$("idval").textContent=group?"":c.id;$("idcopy").lastChild.textContent="Kopieren";$("qverify").hidden=!!group;
@@ -3237,15 +3288,17 @@ $("qverify").onclick=()=>$("safetyh").scrollIntoView({behavior:"smooth",block:"s
 $("accept").onclick=()=>{if(!open)return;accept(open.id);fillInfo();list();$("infonote").textContent="Angenommen. Ab jetzt bekommt diese ID dein Profil und deine Lesebestätigungen."};
 $("clearchat").onclick=async()=>{
   const c=open;if(!c)return;
-  if($("clearchat").lastChild.textContent!=="Wirklich leeren?"){$("clearchat").lastChild.textContent="Wirklich leeren?";return}
+  if(!await confirmBox({title:"Chat leeren?",text:"Alle Nachrichten mit "+(c.gid?(me.groups[c.gid]||{}).name:who(c.id))+" werden auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",ok:"Chat leeren"}))return;
   try{await delMsgs((await chatMsgs(c.id)).map(r=>r.mid))}catch(err){fail(err)}
   delete lastInfo[c.id];
   me.unread={...me.unread,[c.id]:0};save();$("msgs").replaceChildren();c.bubbles.clear();
   $("clearchat").lastChild.textContent="Chat leeren";$("infonote").textContent="Chat auf diesem Gerät geleert.";
 };
 function setBlock(id,on){me.blocked={...me.blocked};if(on)me.blocked[id]=true;else delete me.blocked[id];save()}
-$("block").onclick=()=>{
-  const c=open;if(!c||c.gid)return;const on=!(me.blocked||{})[c.id];setBlock(c.id,on);fillInfo();
+$("block").onclick=async()=>{
+  const c=open;if(!c||c.gid)return;const on=!(me.blocked||{})[c.id];
+  if(on&&!await confirmBox({title:who(c.id)+" blockieren?",text:"Du bekommst von dieser ID keine Nachrichten mehr. Du kannst das jederzeit unter Einstellungen aufheben.",ok:"Blockieren"}))return;
+  setBlock(c.id,on);fillInfo();
   $("infonote").textContent=on?"Blockiert. Du bekommst von dieser ID nichts mehr angezeigt.":"Blockierung aufgehoben.";
 };
 function fillBlocked(){
@@ -3260,7 +3313,7 @@ async function fillData(){
   try{$("msgcount").textContent=await tx("msgs","readonly",o=>o.count())}catch{$("msgcount").textContent="?"}
 }
 $("clearall").onclick=async()=>{
-  if($("clearall").lastChild.textContent!=="Wirklich alle leeren?"){$("clearall").lastChild.textContent="Wirklich alle leeren?";return}
+  if(!await confirmBox({title:"Alle Chats leeren?",text:"Alle Nachrichten in allen Chats werden auf diesem Gerät gelöscht. Kontakte bleiben. Das lässt sich nicht rückgängig machen.",ok:"Alle leeren"}))return;
   try{await tx("msgs","readwrite",o=>o.clear());lastInfo={};me.unread={};save();list();$("datanote").textContent="Alle Chats auf diesem Gerät geleert."}catch(err){fail(err)}
   $("clearall").lastChild.textContent="Alle Chats auf diesem Gerät leeren";fillData();
 };
@@ -3342,8 +3395,9 @@ $("reportform").onsubmit=async e=>{
   button.disabled=false;
 };
 $("delform").onsubmit=async e=>{
-  e.preventDefault();$("error").textContent="";const button=e.submitter;
-  if(button.textContent!=="Wirklich löschen?"){button.textContent="Wirklich löschen?";return}
+  e.preventDefault();$("error").textContent="";const button=e.submitter||$("delform").querySelector("button:not(.eye)");
+  if(!$("delpw").value)return;
+  if(!await confirmBox({title:"ID endgültig löschen?",text:"Deine ID "+me.id+", alle Kontakte und alle Chats werden gelöscht. Deine Kontakte können dir danach nicht mehr schreiben. Das lässt sich nicht rückgängig machen.",ok:"Endgültig löschen",type:me.id}))return;
   button.disabled=true;
   try{
     await readKey($("delpw").value).catch(()=>{throw new Error("Das Passwort ist falsch.")});
@@ -3498,8 +3552,10 @@ async function sendNow(peer,plain,quiet,meta){
   const m=meta||{u:randomId(),s:Date.now()};
   const s=await outbound(peer),[type,body]=s.encrypt("\u0000from:"+me.id+"\n\u0000id:"+m.u+"|"+m.s+"\n"+plain);keep(peer.id);
   const env=await sealEnv(peer,{f:me.id,fs:mySid,t:Number(type),b:body});
+  if(m.on)m.on("enc",peer.id);
   if(!quiet&&setting("jitter"))await sleep(300+Math.random()*2700);
   await put(peer.sid,env);
+  if(m.on)m.on("srv",peer.id);
   if(!quiet)pushCall({box:peer.sid}).catch(()=>{});
 }
 // Steuer-Nachrichten (Quittungen, Löschen) gehen leise, ohne Benachrichtigung.
@@ -3550,10 +3606,12 @@ async function post(c,content){
   const rp=c.reply;c.reply=null;$("replybar").hidden=true;
   const plain=(ttl?"\u0000ttl:"+ttl+"\n":"")+(c.gid?groupHead(c.gid,u):"")+(rp?REPLY+JSON.stringify(rp)+"\n":"")+content;
   const r=parse("\u0000from:"+me.id+"\n"+plain);
-  const rec={mid:"me:"+u,u,chat:c.id,peer:c.gid?null:c.id,mine:true,text:r.text,ttl:r.ttl,at:s,olm:true,reply:r.reply,st:{}};
+  const rec={mid:"me:"+u,u,chat:c.id,peer:c.gid?null:c.id,mine:true,text:r.text,ttl:r.ttl,at:s,olm:true,reply:r.reply,st:{},v5:true};
+  const on=(k,id)=>{const x={...(rec.st||{})[id]};x[k]=x[k]||Date.now();rec.st={...rec.st,[id]:x};putMsg(rec).catch(()=>{});
+    if(open===c){const el=c.bubbles&&c.bubbles.get&&c.bubbles.get(rec.mid);if(el){el.rec=rec;decorate(c,el)}}};
   await putMsg(rec);if(open===c)render(c).catch(()=>{});
   let err=null;
-  for(const peer of c.peers){try{await shareProfile(peer).catch(()=>{});await send(peer,plain,false,{u,s})}catch(e){err=e}}
+  for(const peer of c.peers){try{await shareProfile(peer).catch(()=>{});await send(peer,plain,false,{u,s,on})}catch(e){err=e}}
   if(err){rec.fail=true;await putMsg(rec);if(open===c)render(c).catch(()=>{});throw err}
   rec.pq=c.peers.every(p=>pqState(p.id)==="yes");await putMsg(rec);if(open===c)render(c).catch(()=>{});
 }
@@ -3787,7 +3845,7 @@ async function handle(f,r,addRc){
   if(!r.u)return changed;
   const chat=r.group?r.group.g:f,mid=f+":"+r.u;
   if(await getMsg(mid))return changed;
-  await putMsg({mid,u:r.u,chat,peer:f,mine:false,text:r.text,ttl:r.ttl,at:Math.max(Math.min(r.s||Date.now(),Date.now()),Date.now()-864e5),olm:true,pq:curPq,reply:r.reply});
+  await putMsg({mid,u:r.u,chat,peer:f,mine:false,text:r.text,ttl:r.ttl,at:Math.max(Math.min(r.s||Date.now(),Date.now()),Date.now()-864e5),olm:true,pq:curPq,reply:r.reply,rx:Date.now(),from:f});
   addRc(f,"d",r.u);
   if(!r.group&&!(me.chats||{})[f])markChat(f);
   if(!(open&&open.id===chat&&!document.hidden)){me.unread={...me.unread,[chat]:((me.unread||{})[chat]||0)+1};previews[chat]=preview(r);save()}
@@ -3806,7 +3864,8 @@ $("msgs").onclick=e=>{
   for(const b of document.querySelectorAll("[data-react]"))b.classList.toggle("on",b.dataset.react===mineR);
   const fmt=d=>new Date(d).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   let t="";const rec=el.rec;
-  if(rec&&rec.mine){
+  timeline(rec).catch(()=>{});
+  if(false){
     const ps=chatPeers(open),st=rec.st||{},n=ps.length,dv=ps.filter(p=>(st[p]||{}).dv),rd=ps.filter(p=>(st[p]||{}).rd);
     t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
     if(rec.fail)t+=" · Senden fehlgeschlagen";
@@ -3814,9 +3873,85 @@ $("msgs").onclick=e=>{
     else if(n>1)t+=" · Angekommen bei "+dv.length+" von "+n+" · Gelesen von "+rd.length+" von "+n;
     else{t+=dv.length?" · Angekommen "+fmt(st[ps[0]].dv):" · Noch nicht angekommen";if(rd.length)t+=" · Gelesen "+fmt(st[ps[0]].rd)}
   }else if(rec)t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
-  $("msginfo").textContent=t;
 };
 $("delcancel").onclick=closeSheet;
+// Nachrichten-Info: Zeitleiste in 5 Stufen und Sicherheitscode.
+async function timeline(rec){
+  const box=$("msginfo");box.replaceChildren();if(!rec)return;
+  const tm=d=>new Date(d).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const row=(label,when,done,extra)=>{const r=document.createElement("span");r.className="tl"+(done?" done":"");
+    const d=document.createElement("i");const l=document.createElement("b");l.textContent=label;const w=document.createElement("small");w.textContent=when||(done?"":"Noch nicht");
+    r.append(d,l,w);if(extra){const x=document.createElement("em");x.textContent=extra;r.append(x)}box.append(r)};
+  if(rec.mine){
+    const ps=chatPeers(open),st=rec.st||{},n=ps.length,pick=k=>ps.map(p=>(st[p]||{})[k]).filter(Boolean),one=k=>{const a=pick(k);return a.length?Math.max(...a):0};
+    const cnt=k=>n>1?pick(k).length+" von "+n:"";
+    if(rec.fail){row("Senden fehlgeschlagen","Tippe die Nachricht neu",false);return}
+    const old=!rec.v5,enc=one("enc"),srv=one("srv"),dv=one("dv"),rd=one("rd");
+    row("Gesendet",tm(rec.at),true);
+    row("Verschlüsselt",enc?tm(enc):old?"":"",old||!!enc,rec.pq===true?"Quantensicher":rec.pq===false?"Ohne Quantenschutz":"");
+    row("Beim Server angekommen",srv?tm(srv):old&&!dv?"":dv&&!srv?"":"",old||!!srv||!!dv,cnt("srv"));
+    row("Beim Empfänger angekommen",dv?tm(dv):"",!!dv&&(n<2||pick("dv").length===n),cnt("dv"));
+    row("Gelesen",rd?tm(rd):"",!!rd&&(n<2||pick("rd").length===n),cnt("rd"));
+  }else{
+    row("Gesendet",tm(rec.at),true);
+    row("Entschlüsselt",rec.rx?tm(rec.rx):"",true,rec.pq===true?"Quantensicher":rec.pq===false?"Ohne Quantenschutz":"");
+  }
+  const code=await msgCode(rec);
+  if(code){const c=document.createElement("span");c.className="mcode";const l=document.createElement("small");l.textContent="Sicherheitscode dieser Nachricht";
+    const v=document.createElement("code");v.textContent=code;const h=document.createElement("small");h.textContent="Auf beiden Handys gleich = unverändert angekommen.";c.append(l,v,h);box.append(c)}
+}
+
+// Sicherheitscode einer Nachricht: aus Absender, Nachrichten-Nummer und Inhalt. Auf beiden Handys gleich,
+// solange die Nachricht unverändert angekommen ist.
+async function msgCode(rec){
+  const from=rec.mine?me.id:(rec.from||rec.peer);if(!rec.u||!from)return "";
+  const h=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode("onemessage-msg|"+from+"|"+rec.u+"|"+(rec.text||""))));
+  return [...h.slice(0,8)].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase().match(/.{4}/g).join(" ");
+}
+
+// ---------- Sicherheitsnummer und Fingerabdruck (Version 1.1) ----------
+// Sicherheitsnummer: 60 Ziffern, aus beiden Schlüsseln, auf beiden Handys gleich.
+// Fingerabdruck: nur ein Schlüssel. Dein Fingerabdruck auf deinem Handy = dein Fingerabdruck beim Kontakt.
+async function safetyNumber(fp){
+  const h=new Uint8Array(await crypto.subtle.digest("SHA-512",enc.encode("onemessage-safety|"+fp)));const out=[];
+  for(let i=0;i<12;i++){let v=0;for(let j=0;j<5;j++)v=v*256+h[i*5+j];out.push(String(v%100000).padStart(5,"0"))}
+  return out;
+}
+async function keyPrint(str){const h=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode("onemessage-fp|"+str)));return [...h.slice(0,10)].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase().match(/.{4}/g).join(" ")}
+let snOpen=null;
+async function fillSafety(){
+  const c=open;if(!c||c.gid||!c.keys||!c.keys[c.id]){$("snbox").hidden=true;return}
+  $("snbox").hidden=false;const k=c.keys[c.id],sn=await safetyNumber(k.fp);snOpen={id:c.id,sn:sn.join("")};
+  $("sngrid").replaceChildren(...sn.map(g=>{const b=document.createElement("span");b.textContent=g;return b}));
+  $("snqr").innerHTML=qrSvg("OMSN1:"+snOpen.sn);
+  const p=c.peers[0],ik=(await olmKeys(c.id,p.sid)).ik;
+  $("fpname").textContent=who(c.id);$("fptheir").textContent=await keyPrint(me.contacts[c.id]+"|"+ik);$("fpmine").textContent=await keyPrint(me.pub+"|"+acct.identity_key());
+}
+$("sncopy").onclick=()=>{if(!snOpen)return;navigator.clipboard.writeText("One Message Sicherheitsnummer mit "+who(snOpen.id)+": "+snOpen.sn.match(/.{5}/g).join(" ")).then(()=>toast("Sicherheitsnummer kopiert."),()=>{})};
+$("snscan").onclick=()=>openScanner(handleScan,"Sicherheitsnummer scannen");
+async function snCompare(num){
+  const c=open;if(!c||c.gid||!c.keys||!c.keys[c.id])throw new Error("Öffne zuerst das Profil des Kontakts, mit dem du vergleichen willst.");
+  const mine=(await safetyNumber(c.keys[c.id].fp)).join("");
+  if(num!==mine){await confirmBox({title:"Nummern sind verschieden",text:"Die Sicherheitsnummer von "+who(c.id)+" passt nicht zu deiner. Jemand könnte sich dazwischenhängen. Schreib nichts Vertrauliches und prüft euch neu.",ok:"Verstanden",danger:false});return}
+  const k=c.keys[c.id];me.verified={...me.verified,[c.id]:k.fp};me.vtime={...me.vtime,[c.id]:Date.now()};afterVerify(c.id);save();gate();fillInfo();
+  toast("Sicherheitsnummern stimmen überein. Damit auch "+who(c.id)+" dich geprüft hat, lass deine Nummer scannen.");
+}
+
+// ---------- Nachfrage vor wichtigen Änderungen (Version 1.1) ----------
+// type: Wort, das man zur Bestätigung abtippen muss (z. B. die eigene ID).
+function confirmBox({title,text,ok="Bestätigen",danger=true,type=""}){
+  return new Promise(res=>{
+    $("cftitle").textContent=title;$("cftext").textContent=text;$("cfok").textContent=ok;$("cfok").className=danger?"danger":"main";
+    const inp=$("cfin");inp.hidden=!type;inp.value="";inp.placeholder=type;$("cfhint").hidden=!type;
+    $("cfhint").textContent=type?"Tippe zur Bestätigung "+type+" ein.":"";$("cfok").disabled=!!type;
+    inp.oninput=()=>{$("cfok").disabled=inp.value.trim().toUpperCase()!==type.toUpperCase()};
+    const done=v=>{$("confirm").hidden=true;$("cfok").onclick=$("cfno").onclick=null;document.removeEventListener("keydown",esc);res(v)};
+    const esc=e=>{if(e.key==="Escape")done(false)};document.addEventListener("keydown",esc);
+    $("cfok").onclick=()=>done(true);$("cfno").onclick=()=>done(false);$("confirm").hidden=false;
+    setTimeout(()=>(type?inp:$("cfno")).focus(),50);
+  });
+}
+
 $("pid").onclick=()=>{if(!open||open.gid)return;navigator.clipboard.writeText(open.id).then(()=>toast("ID kopiert."),()=>{})};
 $("secundo").onclick=()=>$("unverify").click();
 $("nick").addEventListener("input",()=>{$("nicksave").hidden=$("nick").value.trim()===((me.nick||{})[open&&open.id]||"")});
@@ -3838,7 +3973,7 @@ $("gonego").onclick=async()=>{
 // Die ID des Kundendiensts. SUPPORT_FP ist der Fingerabdruck seines Schlüssels (fest in der App,
 // darum unterschrieben mit jedem Update). Passt der Schlüssel dazu, ist der Kundendienst ohne
 // Prüfcode geprüft. Ist SUPPORT_FP leer, prüft man ihn wie jeden anderen Kontakt.
-const SUPPORT_ID="4MTYZ3AU",SUPPORT_FP="";
+const SUPPORT_ID="QZNXPUX7",SUPPORT_FP="";
 async function supportPin(c){
   if(!c||c.gid||c.id!==SUPPORT_ID||!SUPPORT_FP||me.id===SUPPORT_ID)return;
   const k=c.keys[c.id],p=c.peers[0];if(!k||!p)return;
@@ -3944,8 +4079,9 @@ function decorate(c,el){
   const t=el.querySelector(".tick"),rec=el.rec;
   if(t){
     const ps=chatPeers(c),st=rec.st||{},rd=rec.u&&ps.length&&ps.every(p=>(st[p]||{}).rd),dv=rec.u&&ps.length&&ps.every(p=>(st[p]||{}).dv);
-    t.textContent=rec.fail?"!":!rec.u?"":dv||rd?"✓✓":"✓";t.classList.toggle("read",!!rd);t.classList.toggle("bad",!!rec.fail);
-    t.title=rec.fail?"Nicht gesendet":rd?"Gelesen":dv?"Angekommen":"Gesendet";
+    const sv=!rec.v5||(rec.u&&ps.length&&ps.every(p=>(st[p]||{}).srv||(st[p]||{}).dv));
+    t.textContent=rec.fail?"!":!rec.u?"":dv||rd?"✓✓":sv?"✓":"···";t.classList.toggle("read",!!rd);t.classList.toggle("bad",!!rec.fail);t.classList.toggle("wait",!rec.fail&&!sv&&!dv&&!rd);
+    t.title=rec.fail?"Nicht gesendet":rd?"Gelesen":dv?"Beim Empfänger":sv?"Beim Server":"Wird gesendet";
   }
   const rs=((me.reacts||{})[c.id]||{})[el.key]||{},counts={};
   for(const e of Object.values(rs))counts[e]=(counts[e]||0)+1;
