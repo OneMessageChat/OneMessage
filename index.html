@@ -163,6 +163,18 @@ select.sel{font:inherit;font-size:.9rem;color:var(--accent);background:var(--car
 #version{font-size:.72rem;opacity:.6}
 #error{color:var(--bad);text-align:center;font-size:.9rem;padding-top:8px}#error:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#intro .fine{font-size:.8rem;color:var(--muted);margin:10px 4px 6px}
+textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--card2);padding:12px 14px;min-height:90px;resize:vertical;width:100%;box-sizing:border-box}
+#abuse select{width:100%;font:inherit;color:inherit;background:var(--card2);border:0;border-radius:14px;padding:12px 14px}
+#abuse .row{padding-left:0;padding-right:0;background:none}
+#abuse form{margin:8px 0 0}
+#pushdiag{list-style:none;padding:0;margin:8px 0 0}
+#pushdiag li{padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+#pushdiag li:first-child{border-top:0}
+#pushdiag li small{display:block;color:var(--muted);margin-top:2px}
+.legal h2{margin-top:22px}
+.legal p,.legal li{font-size:.92rem}
+.legal ul{padding-left:20px}
 </style>
 </head>
 <body>
@@ -196,6 +208,7 @@ select.sel{font:inherit;font-size:.9rem;color:var(--accent);background:var(--car
 <div class="brand"><img class="logo" alt=""><span>One Message</span></div>
 <div id="slides"><article><div class="art"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div><h1>Nur ihr zwei lest mit</h1><p>Jede Nachricht bekommt ihren eigenen Schlüssel. Nicht mal der Server kann sie öffnen.</p></article><article><div class="art"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg></div><h1>Keine Nummer, keine E-Mail</h1><p>Du bekommst eine zufällige ID. Mehr braucht niemand, um dich zu finden.</p></article><article><div class="art"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></div><h1>Spurlos, wenn du willst</h1><p>Nachrichten löschen sich nach dem Lesen. Fotos verlieren Ort und Gerät, deine Stimme lässt sich verstellen.</p></article><article><div class="art"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div><h1>Eine ehrliche Testversion</h1><p>Noch nicht von Fachleuten geprüft, und es gibt kein Backup: Gerät weg heißt ID weg.</p></article></div>
 <div id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+<p class="fine">Mit „Los geht's“ akzeptierst du die Nutzungsregeln: keine illegalen Inhalte, keine Belästigung, kein Spam. Jede ID kann gemeldet und blockiert werden.</p>
 <button id="start" class="main wide" type="button">Los geht's</button>
 </section>
 
@@ -219,10 +232,10 @@ select.sel{font:inherit;font-size:.9rem;color:var(--accent);background:var(--car
 <button class="row nav" type="button" data-open="chats"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Chats<br><small>Selbstlöschen, Fotos, Stimme</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 <button class="row nav" type="button" data-open="look"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Darstellung<br><small>Farbe, Schrift, Hintergrund</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 <button class="row nav" type="button" data-open="data"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span>Daten und Speicher<br><small>Was auf diesem Gerät liegt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden<br><small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden<br><small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="legal"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Rechtliches<br><small>Impressum, Datenschutz, Nutzungsregeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<p style="text-align:center;font-size:.75rem">Version 31</p></div>
+<p style="text-align:center;font-size:.75rem">Version 32</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
 <button id="picdel" type="button" hidden>Bild entfernen</button></div>
@@ -278,6 +291,10 @@ select.sel{font:inherit;font-size:.9rem;color:var(--accent);background:var(--car
 <label class="row"><span>Ruhezeit<br><small>Kein Ton und kein Vibrieren in dieser Zeit.</small></span><select data-sel="quiet"><option value="off">Aus</option><option value="22-7">22 bis 7 Uhr</option><option value="23-8">23 bis 8 Uhr</option><option value="0-24">Immer</option></select></label>
 <label class="row"><span>Ton<br><small>Klang bei neuen Nachrichten.</small></span><select data-sel="tone"><option value="ping">Ping</option><option value="double">Doppel</option><option value="low">Tief</option></select></label>
 </div>
+<h2>Klappt es nicht?</h2>
+<p>Der Test prüft Schritt für Schritt, woran es hängt, und schickt dir eine Probe-Benachrichtigung.</p>
+<button id="pushtest" type="button" class="wide">Benachrichtigungen testen</button>
+<div class="group pad" id="pushdiagbox" hidden><ul id="pushdiag"></ul></div>
 </div>
 <div data-page="chats" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Chats</h1>
 <div class="group">
@@ -311,6 +328,27 @@ select.sel{font:inherit;font-size:.9rem;color:var(--accent);background:var(--car
 <p>Beschreib kurz, was nicht geklappt hat. Die Meldung geht <b>unverschlüsselt</b> an den Entwickler, also bitte keine privaten Nachrichten oder Passwörter hineinschreiben.</p>
 <form id="reportform" class="col"><textarea id="reporttext" maxlength="2000" minlength="3" required placeholder="Was ist passiert?"></textarea><label class="row"><span>Technische Infos mitsenden<br><small>App-Version und Browser, keine Chats.</small></span><input type="checkbox" role="switch" id="reportinfo" checked></label><button class="main">Meldung senden</button></form>
 <p id="reportdone" role="status"></p>
+</div>
+<div data-page="legal" hidden class="legal"><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Rechtliches</h1>
+<h2>Impressum</h2>
+<div class="group pad"><p id="legalowner"></p></div>
+<h2>Datenschutzerklärung</h2>
+<div class="group pad">
+<p><b>Verantwortlich</b> ist die Person im Impressum.</p>
+<p><b>Keine Telefonnummer, keine E-Mail.</b> Du bekommst eine zufällige ID. Name und Profilbild gehen nur verschlüsselt an deine Kontakte.</p>
+<p><b>Was auf dem Server liegt:</b> ein Briefkasten-Code, der aus deiner ID berechnet wird (nicht die ID selbst), deine öffentlichen Schlüssel, verschlüsselte Nachrichten bis zum Abholen (höchstens 30 Tage), die Push-Adresse deines Geräts, wenn du Benachrichtigungen einschaltest, und Meldungen, die du selbst abschickst (Fehler oder gemeldete Nutzer). Beim Verbinden sieht der Server technisch bedingt deine IP-Adresse.</p>
+<p><b>Was der Server nicht sieht:</b> Inhalte, Fotos, Sprachnachrichten, Namen, Kontakte, Gruppen. Das ist Ende-zu-Ende verschlüsselt.</p>
+<p><b>Auf deinem Gerät</b> liegen deine Chats, mit deinem Passwort verschlüsselt. Es gibt kein Backup.</p>
+<p><b>Dienstleister:</b> Supabase (Server und Datenbank), GitHub Pages (lädt die App aus, sieht dabei deine IP-Adresse) und die Push-Dienste von Apple, Google oder Mozilla (bekommen nur ein „Klingeln“ ohne Inhalt).</p>
+<p><b>Rechtsgrundlage</b> ist die Bereitstellung der App (Art. 6 Abs. 1 lit. b DSGVO). Fehler- und Nutzer-Meldungen verarbeiten wir, um die App sicher zu halten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<p><b>Deine Rechte:</b> Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Löschen kannst du alles selbst unter Profil und Konto → ID löschen.</p>
+</div>
+<h2>Nutzungsregeln</h2>
+<div class="group pad">
+<p>One Message duldet keine illegalen oder anstößigen Inhalte, keine Belästigung, Drohungen, Betrug oder Spam.</p>
+<p>Jeden Kontakt kannst du im Profil melden und blockieren. Meldungen sehen wir uns an. Wer gegen die Regeln verstößt, dessen ID wird gesperrt.</p>
+<p>Die App ist eine Testversion. Es gibt keine Garantie, dass sie immer funktioniert oder dass Nachrichten ankommen.</p>
+</div>
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
@@ -353,7 +391,18 @@ select.sel{font:inherit;font-size:.9rem;color:var(--accent);background:var(--car
 </div>
 <div id="gbox" hidden><h2 id="gcount">Mitglieder</h2><div id="gview" class="group"></div><div id="gadmin"><h2>Mitglieder ändern</h2><div id="gmembers"></div><button id="gsave" type="button" class="wide">Mitglieder speichern</button></div></div>
 <h2>Aktionen</h2>
-<div class="group acts"><button id="accept" type="button" class="ok">Anfrage annehmen</button><button id="clearchat" type="button">Chat leeren</button><button id="block" type="button">Blockieren</button><button id="leave" type="button">Gruppe verlassen</button></div>
+<div class="group acts"><button id="accept" type="button" class="ok">Anfrage annehmen</button><button id="clearchat" type="button">Chat leeren</button><button id="block" type="button">Blockieren</button><button id="reportuser" type="button">Melden</button><button id="leave" type="button">Gruppe verlassen</button></div>
+<div id="abuse" class="group pad" hidden>
+<p><b>Melden</b></p>
+<p>Die Meldung geht an den Entwickler. Er kann eure Chats nicht lesen. Mitgeschickt werden die ID dieser Person, der Grund und was du unten freiwillig angibst.</p>
+<form id="abform" class="col">
+<select id="abreason" aria-label="Grund"><option value="spam">Spam oder Werbung</option><option value="harass">Belästigung oder Drohung</option><option value="illegal">Illegale Inhalte</option><option value="scam">Betrug</option><option value="other">Anderes</option></select>
+<textarea id="abtext" maxlength="1000" placeholder="Was ist passiert? (freiwillig)"></textarea>
+<label class="row"><span>Letzte 10 Nachrichten mitschicken<br><small>Als Beweis, unverschlüsselt. Fotos und Sprachnachrichten nur als Platzhalter.</small></span><input type="checkbox" role="switch" id="abmsgs"></label>
+<label class="row"><span>Auch blockieren<br><small>Du bekommst von dieser ID nichts mehr.</small></span><input type="checkbox" role="switch" id="abblock" checked></label>
+<button class="danger">Meldung senden</button>
+</form>
+</div>
 <p id="infonote"></p>
 </div>
 <div id="chatempty" hidden><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Noch keine Nachrichten</b><span>Alles, was ihr hier schreibt, ist Ende-zu-Ende verschlüsselt.</span></div>
@@ -368,7 +417,7 @@ select.sel{font:inherit;font-size:.9rem;color:var(--accent);background:var(--car
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 31</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 32</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
@@ -1112,6 +1161,8 @@ const URL_BASE="https://tkhagpvximcmghrwuqdi.supabase.co/rest/v1/";
 const PUSH_URL="https://tkhagpvximcmghrwuqdi.supabase.co/functions/v1/notify";
 const KEY="sb_publishable_SXNazjf8mK1lHJEYtAHLDw_gEaJZCEd";
 const STORE="onemessage3";
+// Impressum: vor der Veröffentlichung ausfüllen (Pflicht in Deutschland).
+const OWNER={name:"",street:"",city:"",mail:""};
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -1489,6 +1540,8 @@ function page(name){
   if(name==="account"){showProfile();$("profiledone").textContent="";newPic=null;$("copy").textContent="Kopieren"}
   if(name==="privacy")fillBlocked();
   if(name==="data")fillData();
+  if(name==="legal")fillLegal();
+  if(name==="notify"){$("pushdiagbox").hidden=true;$("pushdiag").replaceChildren()}
   if(name==="security"){qView();$("qdone").textContent=""}for(const el of document.querySelectorAll("[data-page]"))el.hidden=el.dataset.page!==name;$("error").textContent="";$("pwdone").textContent="";$("pwform").reset();scrollTo(0,0)}
 let sounder=null,buzzed=0;
 function buzz(chat){
@@ -1814,7 +1867,7 @@ $("nicksave").onclick=()=>{
 };
 function info(on){
   $("info").hidden=!on;$("msgs").hidden=on;$("send").hidden=on;$("infonote").textContent="";gate();
-  if(on){$("replybar").hidden=true;$("chatempty").hidden=true;fillInfo();$("info").scrollTop=0}
+  if(on){$("replybar").hidden=true;$("chatempty").hidden=true;$("abuse").hidden=true;fillInfo();$("info").scrollTop=0}
   ttlBadge();
 }
 function ttlBadge(){
@@ -1851,7 +1904,7 @@ function fillInfo(){
     $("common").replaceChildren(...gs.map(([gid,g])=>{const b=mrow(gid,g.members.length+" Mitglieder",()=>chat(gid).catch(fail));b.querySelector("span:not(.avatar)").firstChild.textContent=g.name;return b}));
   }
   $("nick").value=group?"":(me.nick||{})[c.id]||"";
-  $("oneinfo").hidden=!!group;$("block").hidden=!!group;$("leave").hidden=!group;
+  $("oneinfo").hidden=!!group;$("block").hidden=!!group;$("reportuser").hidden=!!group;$("leave").hidden=!group;
   $("leave").textContent="Gruppe verlassen";$("clearchat").textContent="Chat leeren";
   $("block").textContent=(me.blocked||{})[c.id]?"Blockierung aufheben":"Blockieren";
   $("accept").hidden=!!group||!(me.pending||{})[c.id];fillVerify();
@@ -1893,6 +1946,74 @@ $("clearall").onclick=async()=>{
   if($("clearall").textContent!=="Wirklich alle leeren?"){$("clearall").textContent="Wirklich alle leeren?";return}
   try{await tx("msgs","readwrite",o=>o.clear());lastInfo={};me.unread={};save();list();$("datanote").textContent="Alle Chats auf diesem Gerät geleert."}catch(err){fail(err)}
   $("clearall").textContent="Alle Chats auf diesem Gerät leeren";fillData();
+};
+
+// ---------- Rechtliches ----------
+function fillLegal(){
+  const o=OWNER,lines=[o.name,o.street,o.city,o.mail&&("E-Mail: "+o.mail)].filter(Boolean);
+  const p=$("legalowner");p.replaceChildren();
+  if(!o.name){p.textContent="Testversion für Freunde. Die Angaben zum Anbieter werden vor der Veröffentlichung ergänzt.";return}
+  lines.forEach((t,i)=>{if(i)p.append(document.createElement("br"));p.append(t)});
+}
+// ---------- Nutzer melden ----------
+$("reportuser").onclick=()=>{
+  const c=open;if(!c||c.gid)return;
+  const box=$("abuse");box.hidden=!box.hidden;
+  if(!box.hidden){$("abform").reset();$("abblock").checked=!(me.blocked||{})[c.id];$("abblock").closest("label").hidden=!!(me.blocked||{})[c.id];box.scrollIntoView({behavior:"smooth",block:"start"})}
+};
+async function evidence(id){
+  const recs=(await chatMsgs(id)).slice(-10);
+  return recs.map(r=>{
+    let t=String(r.text||"");
+    if(t.startsWith(PHOTO))t="[Foto]";else if(t.startsWith(VOICE))t="[Sprachnachricht]";
+    return new Date(atOf(r)).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})+" "+(r.mine?"Ich":"Gemeldet")+": "+t.slice(0,600);
+  }).join("\n").slice(0,8000);
+}
+$("abform").onsubmit=async e=>{
+  e.preventDefault();const c=open;if(!c||c.gid)return;
+  $("error").textContent="";const button=e.submitter;button.disabled=true;
+  try{
+    const ev=$("abmsgs").checked?await evidence(c.id):"";
+    await api("report_user",{...auth(),p_target:await serverId(c.id),p_target_id:c.id,p_reason:$("abreason").value,p_text:$("abtext").value.trim(),p_evidence:ev});
+    const blockToo=$("abblock").checked&&!(me.blocked||{})[c.id];
+    if(blockToo)setBlock(c.id,true);
+    $("abuse").hidden=true;fillInfo();
+    $("infonote").textContent="Danke, die Meldung ist angekommen."+(blockToo?" Die ID ist jetzt blockiert.":"");
+  }catch(err){
+    fail(/report_user/.test(err.message)&&/404/.test(err.message)?new Error("Melden ist auf dem Server noch nicht eingerichtet (version32.sql fehlt)."):err);
+  }
+  button.disabled=false;
+};
+// ---------- Benachrichtigungen testen ----------
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+$("pushtest").onclick=async()=>{
+  const ul=$("pushdiag"),btn=$("pushtest");ul.replaceChildren();$("pushdiagbox").hidden=false;btn.disabled=true;
+  const step=(ok,text,hint)=>{const li=document.createElement("li");li.textContent=(ok===true?"✅ ":ok===false?"❌ ":"⚠️ ")+text;if(hint){const s=document.createElement("small");s.textContent=hint;li.append(s)}ul.append(li);return ok};
+  try{
+    if(isIOS()&&!standalone()){step(false,"Nicht vom Home-Bildschirm gestartet","Auf dem iPhone gehen Benachrichtigungen nur so: in Safari auf Teilen → „Zum Home-Bildschirm“, dann One Message über das neue Symbol öffnen (iOS 16.4 oder neuer).");return}
+    if(!step(canPush(),"Gerät und Browser können Benachrichtigungen",canPush()?"":"Dieser Browser kann keine Web-Benachrichtigungen. Nimm Chrome, Edge, Firefox oder Safari."))return;
+    const perm=Notification.permission;
+    if(!step(perm==="granted"?true:perm==="default"?null:false,perm==="granted"?"Erlaubnis erteilt":perm==="default"?"Noch nicht erlaubt":"Im Browser oder Handy blockiert",
+      perm==="granted"?"":perm==="default"?"Schalte oben „Benachrichtigungen“ ein und tippe auf „Erlauben“.":"Erlaube Benachrichtigungen für One Message in den Handy-Einstellungen (iPhone: Einstellungen → Mitteilungen → One Message)."))return;
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(!step(!!reg,"Hintergrund-Dienst läuft",reg?"":"Schalte oben „Benachrichtigungen“ aus und wieder ein."))return;
+    const sub=await reg.pushManager.getSubscription();
+    if(!step(!!sub,"Gerät ist angemeldet",sub?"":"Schalte oben „Benachrichtigungen“ aus und wieder ein."))return;
+    let raw;
+    try{raw=(await pushCall({action:"key"})).key}catch(err){step(false,"Benachrichtigungs-Dienst nicht erreichbar",err.message+" Prüfe in Supabase, ob die Edge Function „notify“ läuft und „Verify JWT“ aus ist.");return}
+    const key=un64(raw.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-raw.length%4)%4));
+    const same=!sub.options.applicationServerKey||b64(sub.options.applicationServerKey)===b64(key);
+    if(!step(same,"Schlüssel passt zum Server",same?"":"Schalte oben „Benachrichtigungen“ aus und wieder ein, dann meldet sich das Gerät neu an."))return;
+    try{await api("save_sub",{...auth(),p_endpoint:sub.endpoint});step(true,"Server kennt dieses Gerät")}catch(err){step(false,"Server kennt dieses Gerät nicht",err.message);return}
+    let res;
+    try{res=await pushCall({action:"test",...auth()})}catch(err){step(false,"Probe-Benachrichtigung abgelehnt","Der Dienst „notify“ auf dem Server ist veraltet. Ersetze ihn durch notify.ts aus Version 32 und führe version32.sql aus.");return}
+    if(!res||typeof res.sent!=="number"){step(false,"Probe-Benachrichtigung nicht verstanden","Der Dienst „notify“ auf dem Server ist veraltet. Ersetze ihn durch notify.ts aus Version 32.");return}
+    if(res.wait){step(null,"Kurz warten","Probe nur alle 30 Sekunden. Gleich nochmal versuchen.");return}
+    if(!step(res.sent>0,res.sent>0?"Probe an "+res.sent+(res.sent>1?" Geräte":" Gerät")+" geschickt":"Keine Geräte gefunden",res.sent>0?"Mach die App jetzt zu. In ein paar Sekunden sollte „Neue Nachricht“ erscheinen.":"Schalte oben „Benachrichtigungen“ aus und wieder ein."))return;
+    if(res.failed)step(false,res.failed+" Gerät(e) vom Push-Dienst abgelehnt",res.why||"");
+  }catch(err){step(false,"Unerwarteter Fehler",err.message)}
+  finally{btn.disabled=false}
 };
 $("reportform").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";$("reportdone").textContent="";const button=e.submitter;button.disabled=true;
