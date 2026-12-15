@@ -695,6 +695,84 @@ select.picked{display:none!important}
 .group #nickbox #nick{flex:1;min-width:0;padding:10px 0}
 /* Kurze Zeilen ohne Unterzeile mittig ausrichten */
 [data-tab=settings] .row>span:not(:has(small)){padding:4px 0}
+/* Version 45: Anpassen */
+html[data-oled=true]{--bg:#000;--card:#0d0d10;--card2:#1a1a1f;--line:#1d1d22;--chatbg:#000;--bubble:#17171b;--glass:rgba(10,10,12,.86)}
+html[data-oled=true] #chat header,html[data-oled=true] #send{background:#000}
+#msgs.wall-sunset,.swatch.wall-sunset{background:linear-gradient(160deg,#ffe1c7,#ffc9da 50%,#e3d6ff)}
+html[data-theme=dark] #msgs.wall-sunset,html[data-theme=dark] .swatch.wall-sunset{background:linear-gradient(160deg,#3a1d2b,#2b1840 55%,#141a33)}
+#msgs.wall-ocean,.swatch.wall-ocean{background:linear-gradient(165deg,#d6f1ff,#c8e3ff 50%,#d4fbf0)}
+html[data-theme=dark] #msgs.wall-ocean,html[data-theme=dark] .swatch.wall-ocean{background:linear-gradient(165deg,#0a2238,#0c2b40 55%,#0a2a2a)}
+#msgs.wall-forest,.swatch.wall-forest{background:linear-gradient(165deg,#e1f6df,#cfeedb 50%,#eef6d6)}
+html[data-theme=dark] #msgs.wall-forest,html[data-theme=dark] .swatch.wall-forest{background:linear-gradient(165deg,#0e2418,#12261c 55%,#1a2613)}
+#msgs.wall-lavender,.swatch.wall-lavender{background:linear-gradient(165deg,#efe6ff,#fae4f3 50%,#e4ebff)}
+html[data-theme=dark] #msgs.wall-lavender,html[data-theme=dark] .swatch.wall-lavender{background:linear-gradient(165deg,#221a38,#2a1832 55%,#161c36)}
+#msgs.wall-night,.swatch.wall-night{background:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,.6),transparent),radial-gradient(1.4px 1.4px at 85% 65%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 35% 80%,rgba(255,255,255,.5),transparent),linear-gradient(170deg,#141b3a,#2a1a4a 60%,#0d1226)}
+html[data-theme=dark] #msgs.wall-night,html[data-theme=dark] .swatch.wall-night{background:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,.5),transparent),radial-gradient(1.4px 1.4px at 85% 65%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 35% 80%,rgba(255,255,255,.4),transparent),linear-gradient(170deg,#0b1026,#1c1236 60%,#070a18)}
+.swatch.wall-pastel{background:radial-gradient(60% 60% at 15% 15%,#ffd6e8,transparent 70%),radial-gradient(60% 60% at 85% 85%,#d4f7e3,transparent 70%),radial-gradient(60% 60% at 85% 15%,#d6e9ff,transparent 70%),#f1f3f9}
+html[data-theme=dark] .swatch.wall-pastel{background:radial-gradient(60% 60% at 15% 15%,rgba(236,72,153,.35),transparent 70%),radial-gradient(60% 60% at 85% 85%,rgba(16,185,129,.3),transparent 70%),radial-gradient(60% 60% at 85% 15%,rgba(59,130,246,.35),transparent 70%),#0e131d}
+.swatch.wall-gradient{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 45%,var(--chatbg)),var(--chatbg))}
+.swatch.wall-dots{background:radial-gradient(color-mix(in srgb,var(--accent) 45%,transparent) 1.3px,transparent 1.8px) 0 0/8px 8px,var(--chatbg)}
+.swatch.wall-plain{background:var(--chatbg)}
+.swatch.wall-photo{background:var(--card2) center/cover;display:grid;place-items:center;color:var(--muted)}.swatch.wall-photo .ic{width:16px;height:16px}
+.swatch{width:34px;height:34px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25)}
+#msgs.wall-photo{background-color:var(--chatbg);background-size:cover;background-position:center;background-attachment:local}
+#infoavatar.tap{cursor:pointer;position:relative}
+#infoavatar.tap::after{content:'';position:absolute;right:2px;bottom:2px;width:30px;height:30px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-2.5h6L17 8h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/17px no-repeat;box-shadow:0 0 0 3px var(--card)}
+#newcontact,#newgroup{background:var(--card);border-radius:22px;box-shadow:var(--shadow);margin:0 0 10px;padding:0 14px;font-size:1rem}
+#newgroup{margin-bottom:16px}
+#newcontact summary,#newgroup summary{display:flex;align-items:center;gap:14px;list-style:none;color:var(--accent);font-weight:600;padding:12px 0;cursor:pointer}
+#newcontact summary::-webkit-details-marker{display:none}
+#newcontact summary .ic,#newgroup summary .ic{width:32px!important;height:32px!important;padding:7px!important;box-sizing:border-box;border-radius:10px!important;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#newcontact[open],#newgroup[open]{padding-bottom:14px}
+#newcontact #add{display:flex;gap:8px;margin:0}#newcontact #friend{flex:1;min-width:0}
+.nchint{display:block;color:var(--muted);font-size:.8rem;margin:8px 2px 0}
+
+/* ===================== Version 46: ruhig und erwachsen ===================== */
+/* Symbole: schlichte Linien statt bunter Kacheln */
+.tile,.ai{background:none!important;box-shadow:none!important;color:color-mix(in srgb,var(--text) 72%,transparent)!important}
+.tile{width:26px!important;height:26px!important}
+.tile .ic,.ai .ic{width:21px!important;height:21px!important;stroke-width:1.7!important}
+.ai.red,.dz .ai,.fold.dz .ai{color:var(--bad)!important}
+.acts button.ok .ai{color:var(--accent)!important}
+.vsteps li>i{background:var(--card2)!important;color:var(--text)!important}
+/* Knöpfe: flach, eine Farbe, kein Leuchten */
+.main,.pillbtn,#send .main,#fab,.badge,.segs button[aria-pressed=true],#qmsg,#copycode.pillbtn,#vbar button,.wshield,.vhero.ok .vico,.wchecks .ok{background:var(--accent)!important;box-shadow:none!important}
+.main,#qmsg,#vbar button{color:var(--on)!important}
+html[data-theme=light] .main,html[data-theme=light] #qmsg,html[data-theme=light] .pillbtn:not(.soft),html[data-theme=light] #vbar button{color:#fff!important}
+#qmsg .ic{color:inherit!important}
+.pillbtn.soft{background:var(--card2)!important;color:var(--text)!important}
+#fab{border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.22)!important;color:#fff}
+.vico{background:color-mix(in srgb,#f59e0b 85%,#000)!important;box-shadow:none!important}
+/* Formen: etwas weniger rund, weniger Schimmer */
+.group,.fold,.callout,.stat,.feat,.addcard,#newcontact,#newgroup,.wchecks,.demo2,.hero,.mehero,.mecard,#info .profile{border-radius:16px!important}
+.mehero,.hero,#info .profile,.mecard{background:var(--card)!important}
+.quick button{border-radius:14px!important}
+.segs button{border-radius:10px!important;box-shadow:none!important}
+.segs button:not([aria-pressed=true]){background:var(--card2)!important}
+h1{font-weight:700!important;letter-spacing:-.02em!important}
+.nav>span,.row>span{font-weight:450}
+#chips span{border-radius:8px!important}
+.pill2{border-radius:8px!important;box-shadow:none!important}
+/* Avatare: ruhigere Farben */
+.avatar.c0{background:#2f7f73!important}.avatar.c1{background:#3d64a8!important}.avatar.c2{background:#6a55a8!important}
+.avatar.c3{background:#a84d62!important}.avatar.c4{background:#a86b2f!important}.avatar.c5{background:#2f7891!important}
+.avatar{background:#2f7f73;text-shadow:none!important}
+/* Kontakt-Profil: schlicht wie eine Visitenkarte */
+#info .profile{background:none!important;box-shadow:none!important;padding:14px 0 6px!important;margin:6px 0 10px!important}
+#info .profile .avatar.big{width:92px!important;height:92px!important;font-size:1.9rem!important;box-shadow:none!important}
+#info .profile h1{font-size:1.45rem!important;margin:12px 0 0!important}
+#infoid{letter-spacing:.06em!important;font-size:.85rem!important}
+#chips{gap:2px 0!important;margin-top:6px!important}
+#chips span{background:none!important;padding:0!important;font-size:.8rem!important;color:var(--muted)!important}
+#chips span+span::before{content:"·";margin:0 8px;color:var(--muted)}
+#chips span.warn{color:#c27a00!important}
+html[data-theme=dark] #chips span.warn{color:#e0a040!important}
+.quick button,#qmsg{background:var(--card)!important;color:var(--text)!important;box-shadow:var(--shadow)!important;font-weight:550!important}
+.quick button .ic,#qmsg .ic{color:var(--accent)!important}
+#idval{letter-spacing:.08em!important;font-size:1rem!important}
+html[data-theme=light] #qmsg{color:var(--text)!important}
+#chips span:first-child{display:none}#chips span:nth-child(2)::before{content:none}
+.mehero .avatar.big{box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -703,6 +781,7 @@ select.picked{display:none!important}
 <div id="error" role="alert"></div>
 <div id="vlhint" hidden><b>Prüf-Link erkannt</b>Nutzt du One Message schon als App auf dem Home-Bildschirm? Dann kopiere den Link und füge ihn dort unter Kontakte ins Feld „ID oder Prüf-Link“ ein. Sonst leg hier eine ID an, danach wird automatisch geprüft.<br><button id="vlhintcopy" type="button">Link kopieren</button></div>
 <div id="toast" role="status" hidden></div>
+<input id="wallfile" type="file" accept="image/*" hidden><input id="gpicfile" type="file" accept="image/*" hidden>
 <div id="picker" hidden role="dialog" aria-modal="true"><div id="pkback"></div><div id="pksheet"><b id="pktitle"></b><small id="pkhint"></small><div id="pklist" role="radiogroup"></div><button id="pkcancel" type="button">Abbrechen</button></div></div>
 <div id="welcome" hidden role="dialog" aria-label="Sicherheits-Check">
 <div class="wshield"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
@@ -755,12 +834,12 @@ select.picked{display:none!important}
 <div class="segs" id="segs" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true">Alle</button><button type="button" data-f="unread" aria-pressed="false">Ungelesen <i id="segu"></i></button><button type="button" data-f="one" aria-pressed="false">Personen</button><button type="button" data-f="groups" aria-pressed="false">Gruppen</button></div>
 <div id="chats"></div><p class="nohits" id="nohits" hidden>Nichts gefunden.</p><button id="fab" type="button" aria-label="Neuer Chat"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><div id="nochats" class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Noch keine Chats</b>Füge unter „Kontakte“ die ID eines Freundes hinzu.</p></div></div>
 <div data-tab="contacts" hidden><div class="hhead"><h1>Kontakte</h1><button class="meav" type="button" data-me aria-label="Mein Profil"><span class="avatar" id="homeav2"></span></button></div>
-<div class="addcard"><div class="addhead"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg></i><div><b>Kontakt hinzufügen</b><small>Mit seiner ID oder einem Prüf-Link</small></div></div>
+<details id="newcontact"><summary><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>Neuer Kontakt</summary>
 <form id="add">
 <input id="friend" placeholder="ID oder Prüf-Link" maxlength="200" required autocapitalize="characters" autocomplete="off">
 <button class="main">Hinzufügen</button>
-</form></div>
-<details id="newgroup"><summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Neue Gruppe</summary>
+</form><small class="nchint">Mit der ID deines Freundes oder einem Prüf-Link, den er dir geschickt hat.</small></details>
+<details id="newgroup"><summary><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Neue Gruppe</summary>
 <form id="group" class="col"><input id="gname" placeholder="Name der Gruppe" maxlength="30" required autocomplete="off"><div id="gpick"></div><button class="main">Gruppe erstellen</button></form></details>
 <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q2" type="search" placeholder="Kontakte durchsuchen" autocomplete="off" enterkeyhint="search"></label>
 <div id="contacts"></div><p class="nohits" id="nohits2" hidden>Nichts gefunden.</p></div>
@@ -784,7 +863,7 @@ select.picked{display:none!important}
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 44<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 46<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
 <button id="picdel" type="button" hidden>Bild entfernen</button></div>
@@ -867,10 +946,10 @@ select.picked{display:none!important}
 </div>
 <div data-page="look" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Darstellung</h1>
 <div class="group">
-<label class="row"><span>Design</span><select data-sel="theme" aria-label="Design"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="auto">Wie das Gerät</option></select></label>
+<label class="row"><span>Design</span><select data-sel="theme" aria-label="Design"><option value="auto">Wie das Gerät</option><option value="light">Hell</option><option value="dark">Dunkel</option><option value="oled">Echtes Schwarz</option></select></label>
 <label class="row"><span>Farbe</span><select data-sel="accent"><option value="green">Grün</option><option value="blue">Blau</option><option value="violet">Lila</option><option value="orange">Orange</option></select></label>
 <label class="row"><span>Schriftgröße</span><select data-sel="font"><option value="90">Klein</option><option value="100">Normal</option><option value="115">Groß</option><option value="130">Sehr groß</option></select></label>
-<label class="row"><span>Chat-Hintergrund</span><select data-sel="wall" aria-label="Chat-Hintergrund"><option value="pastel">Pastell</option><option value="gradient">Verlauf</option><option value="dots">Punkte</option><option value="plain">Einfarbig</option></select></label>
+<label class="row"><span>Chat-Hintergrund</span><select data-sel="wall" aria-label="Chat-Hintergrund"><option value="pastel">Pastell</option><option value="sunset">Sonnenuntergang</option><option value="ocean">Ozean</option><option value="forest">Wald</option><option value="lavender">Lavendel</option><option value="night">Sternennacht</option><option value="gradient">Verlauf in deiner Farbe</option><option value="dots">Punkte</option><option value="plain">Einfarbig</option><option value="photo">Eigenes Foto …</option></select></label>
 <label class="row"><span>Profilbilder anzeigen<small>Aus: nur Buchstaben.</small></span><input type="checkbox" role="switch" data-set="showPics"></label>
 <label class="row"><span>Blasenform</span><select data-sel="bubble"><option value="round">Rund</option><option value="square">Eckig</option></select></label>
 <label class="row"><span>Kompakte Liste</span><input type="checkbox" role="switch" data-set="compact"></label>
@@ -910,7 +989,7 @@ select.picked{display:none!important}
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 44 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 46 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Quantensicher</b><p>Jede Nachricht hat zusätzlich eine Hülle mit ML-KEM-768 (wie Signal und Apple). Auch ein künftiger Quantencomputer öffnet heute mitgeschnittene Nachrichten nicht.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
 <h2>Probier es aus</h2>
 <div class="demo2">
@@ -922,8 +1001,12 @@ select.picked{display:none!important}
 <div class="dfoot"><button type="button" class="pillbtn soft" id="demoagain"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Neuer Schlüssel</button><button type="button" class="pillbtn soft" id="demohack"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg>Wenn jemand mitliest?</button></div>
 <p class="dnote" id="demonote">Jede Nachricht bekommt einen eigenen Schlüssel. Tippe auf „Neuer Schlüssel“: gleicher Text, völlig anderer Zeichensalat.</p>
 </div>
-<h2>Neu in Version 44</h2>
-<ul class="group whatsnew"><li><b>Quantensicher:</b> zusätzliche Hülle mit ML-KEM-768 um jede Nachricht.</li><li><b>Tresor:</b> Kontakte, Namen und Einstellungen liegen auf dem Gerät jetzt komplett verschlüsselt.</li><li>Passwort-Schutz mit Argon2id, dem aktuellen Standard.</li><li>Spam-Schutz für Briefkästen.</li><li>Aufgeräumt: eigenes Profil als Karte, kürzere Einstellungen.</li></ul>
+<h2>Neu in Version 46</h2>
+<ul class="group whatsnew"><li>Ruhigeres, erwachsenes Aussehen: schlichte Symbole, flache Knöpfe in einer Farbe.</li></ul>
+<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 45</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
+<ul class="group whatsnew"><li>Design „Echtes Schwarz“ für OLED-Handys.</li><li>Neue Chat-Hintergründe: Sonnenuntergang, Ozean, Wald, Lavendel, Sternennacht, mit Vorschau.</li><li>Eigenes Foto als Chat-Hintergrund, verschlüsselt nur auf deinem Gerät.</li><li>Gruppenbilder: Wer die Gruppe erstellt hat, tippt im Gruppen-Profil aufs Bild.</li><li>„Neuer Kontakt“ klappt auf wie „Neue Gruppe“.</li></ul></details>
+<details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 44</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
+<ul class="group whatsnew"><li><b>Quantensicher:</b> zusätzliche Hülle mit ML-KEM-768 um jede Nachricht.</li><li><b>Tresor:</b> Kontakte, Namen und Einstellungen liegen auf dem Gerät jetzt komplett verschlüsselt.</li><li>Passwort-Schutz mit Argon2id, dem aktuellen Standard.</li><li>Spam-Schutz für Briefkästen.</li><li>Aufgeräumt: eigenes Profil als Karte, kürzere Einstellungen.</li></ul></details>
 <details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 43</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
 <ul class="group whatsnew"><li>Schlüssel prüfen: „GhostNote öffnen“ kopiert deinen Code und öffnet ghostnote.pro in einem Schritt.</li></ul></details>
 <details class="fold"><summary><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></i><span>Version 42</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></summary>
@@ -1014,7 +1097,7 @@ select.picked{display:none!important}
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 44</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 46</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
@@ -2180,7 +2263,7 @@ function notice(key,m,r){
 const DEFAULTS={reverify:"0",theme:"auto",vlinkHours:"24",idleDays:"180",decoy:false,jitter:false,tone:"ping",keepDays:"0",bubble:"round",compact:false,readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
 const setting=key=>key==="wall"?((w=>w==="pattern"?"pastel":w)(me.wall??(me.wallpaper===false?"plain":"pastel"))):key==="lockAfter"?me.lockAfter??(me.autolock===false?"-1":"0"):me[key]??DEFAULTS[key];
 const darkMQ=matchMedia("(prefers-color-scheme: light)");darkMQ.addEventListener?.("change",()=>{if(me)look()});
-function look(){const r=document.documentElement,t=setting("theme"),th=t==="auto"?(darkMQ.matches?"light":"dark"):t;r.dataset.theme=th;const tc=document.querySelector("meta[name=theme-color]");if(tc)tc.content=th==="light"?"#f2f4f5":"#000000";r.dataset.accent=setting("accent");wallApply();r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
+function look(){const r=document.documentElement,t=setting("theme"),th=t==="auto"?(darkMQ.matches?"light":"dark"):t==="oled"?"dark":t;r.dataset.theme=th;r.dataset.oled=String(t==="oled");const tc=document.querySelector("meta[name=theme-color]");if(tc)tc.content=th==="light"?"#f2f4f5":"#000000";r.dataset.accent=setting("accent");wallApply();r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
 function optText(sel,val){const o=document.querySelector('[data-sel="'+sel+'"] option[value="'+val+'"]');return o?o.textContent:""}
 function mainSummary(){
   const ids=Object.keys(me.contacts||{}).filter(id=>!(me.blocked||{})[id]),ok=ids.filter(id=>(me.verified||{})[id]).length;
@@ -2222,8 +2305,9 @@ const cleanName=s=>String(s||"").replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u034
 const who=id=>id===me.id?(me.profile||{}).n||id:(me.nick||{})[id]||((me.profiles||{})[id]||{}).n||id;
 function paint(a,key){
   const group=(me.groups||{})[key],photo=key===me.id?(me.profile||{}).p:setting("showPics")&&((me.profiles||{})[key]||{}).p;
-  a.className="avatar c"+[...key].reduce((s,c)=>s+c.charCodeAt(0),0)%6+(a.classList.contains("big")?" big":"");
-  if(group)a.innerHTML=icon("users");
+  a.className="avatar c"+[...key].reduce((s,c)=>s+c.charCodeAt(0),0)%6+(a.classList.contains("big")?" big":"")+(a.classList.contains("tap")?" tap":"");
+  if(group&&okPic(group.p)){const img=document.createElement("img");img.alt="";img.src=group.p;a.replaceChildren(img)}
+  else if(group)a.innerHTML=icon("users");
   else if(photo){const img=document.createElement("img");img.alt="";img.src=photo;a.replaceChildren(img)}
   else a.textContent=[...who(key)].slice(0,2).join("").toUpperCase();
 }
@@ -2317,7 +2401,7 @@ function list(){
   const q=($("q").value||"").trim().toLowerCase(),un=k=>((me.unread||{})[k]||0)>0;
   const keys=[...groups,...active].filter(k=>hit(k,q)&&(homeF==="all"||homeF==="unread"&&un(k)||homeF==="groups"&&(me.groups||{})[k]||homeF==="one"&&!(me.groups||{})[k]));
   $("chats").replaceChildren(...keys.sort((x,y)=>at(y)-at(x)).map(chatRow));
-  $("nohits").hidden=!(groups.length+active.length)||keys.length>0;$("nohits").textContent=q?"Nichts gefunden.":homeF==="unread"?"Alles gelesen. 🎉":"Hier ist noch nichts.";
+  $("nohits").hidden=!(groups.length+active.length)||keys.length>0;$("nohits").textContent=q?"Nichts gefunden.":homeF==="unread"?"Alles gelesen.":"Hier ist noch nichts.";
   $("segu").textContent=[...groups,...active].filter(un).length||"";
   paint($("homeav"),me.id);paint($("homeav2"),me.id);
   const total=Object.values(me.unread||{}).reduce((a,b)=>a+b,0);
@@ -2342,7 +2426,7 @@ function tab(name){
 for(const el of document.querySelectorAll(".logo"))el.src=document.querySelector("link[rel=apple-touch-icon]").href;
 for(const el of document.querySelectorAll("[data-go]"))el.onclick=()=>tab(el.dataset.go);
 for(const x of document.querySelectorAll("[data-set]"))x.onchange=()=>{me[x.dataset.set]=x.checked;save();look();list()};
-for(const x of document.querySelectorAll("[data-sel]"))x.onchange=()=>{me[x.dataset.sel]=x.value;save();look();list();if(x.dataset.sel==="keepDays")cleanOld().catch(()=>{});if(x.dataset.sel==="idleDays")touch(true)};
+for(const x of document.querySelectorAll("[data-sel]"))x.onchange=()=>{me[x.dataset.sel]=x.value;save();look();list();if(x.dataset.sel==="keepDays")cleanOld().catch(()=>{});if(x.dataset.sel==="idleDays")touch(true);if(x.dataset.sel==="wall"&&x.value==="photo"){picking=Date.now();$("wallfile").click()}};
 // "i" steht am Ende der Unterzeile, nicht hinter dem Titel (bricht sonst unschön um).
 for(const b of document.querySelectorAll("button.i")){const sm=b.parentElement.querySelector("small:not(.more)");if(sm)sm.append(" ",b)}
 // Kleine Infos hinter dem "i" auf- und zuklappen.
@@ -2389,13 +2473,14 @@ $("wgo").onclick=()=>{$("welcome").hidden=true};
 $("pin1").addEventListener("input",()=>{
   const p=$("pin1").value,kinds=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length;
   const sc=!p?0:p.length<8?1:Math.min(4,1+(p.length>=12)+(kinds>=2)+(kinds>=3));
-  const [w,c,t]=[[0,"var(--bad)","Wähle ein starkes Passwort."],[22,"var(--bad)","Zu kurz: mindestens 8 Zeichen."],[45,"#f59e0b","Okay. Mit Zahlen oder mehr Zeichen wird es stärker."],[75,"var(--accent2)","Gut."],[100,"var(--accent)","Stark. 💪"]][sc];
+  const [w,c,t]=[[0,"var(--bad)","Wähle ein starkes Passwort."],[22,"var(--bad)","Zu kurz: mindestens 8 Zeichen."],[45,"#f59e0b","Okay. Mit Zahlen oder mehr Zeichen wird es stärker."],[75,"var(--accent2)","Gut."],[100,"var(--accent)","Stark."]][sc];
   const bar=$("pwmeter").firstChild;bar.style.width=w+"%";bar.style.background=c;$("pwlabel").textContent=t;
 });
 for(const b of document.querySelectorAll("#segs button"))b.onclick=()=>{homeF=b.dataset.f;for(const x of document.querySelectorAll("#segs button"))x.setAttribute("aria-pressed",String(x===b));list()};
-$("q").oninput=()=>list();$("q2").oninput=()=>list();
+$("q").oninput=()=>list();
+$("newcontact").addEventListener("toggle",()=>{if($("newcontact").open)$("newgroup").open=false});$("newgroup").addEventListener("toggle",()=>{if($("newgroup").open)$("newcontact").open=false});$("q2").oninput=()=>list();
 for(const b of document.querySelectorAll("[data-me]"))b.onclick=()=>{tab("settings");page("account")};
-$("fab").onclick=()=>{tab("contacts");setTimeout(()=>$("friend").focus(),50)};
+$("fab").onclick=()=>{tab("contacts");$("newcontact").open=true;$("newgroup").open=false;setTimeout(()=>$("friend").focus(),50)};
 $("start").onclick=()=>show("setup");
 $("slides").addEventListener("scroll",()=>{const s=$("slides"),i=Math.round(s.scrollLeft/s.clientWidth);[...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===i))},{passive:true});
 [...$("dots").children].forEach((d,j)=>d.onclick=()=>$("slides").scrollTo({left:j*$("slides").clientWidth,behavior:"smooth"}));
@@ -2445,8 +2530,8 @@ const GROUP="\u0000group:";
 const groupHead=(gid,mid,extra)=>GROUP+JSON.stringify({g:gid,n:me.groups[gid].name,m:me.groups[gid].members,mid,...extra})+"\n";
 // Wer die Gruppe erstellt hat, steht vorne und darf Mitglieder ändern.
 function groupTools(group){
-  $("gbox").hidden=!group;if(!group)return;
-  const admin=group.members[0]===me.id;$("gsave").hidden=!admin;$("gadmin").hidden=!admin;
+  $("gbox").hidden=!group;$("infoavatar").classList.remove("tap");if(!group)return;
+  const admin=group.members[0]===me.id;$("gsave").hidden=!admin;$("gadmin").hidden=!admin;$("infoavatar").classList.toggle("tap",admin);
   const ids=[...new Set([...group.members,...Object.keys(me.contacts)])].filter(x=>x!==me.id);
   $("gmembers").replaceChildren(...(admin?ids:[]).map(id=>{
     const row=document.createElement("label"),box=document.createElement("input");row.className="row";box.type="checkbox";box.value=id;box.checked=group.members.includes(id);
@@ -2521,7 +2606,7 @@ const titleText=id=>who(id);
 // Ohne Prüfung kein Schreiben: Statt dem Eingabefeld erscheint ein Hinweis.
 function gate(){
   const c=open;if(!c||!c.keys)return;$("peer").classList.toggle("vf",!c.gid&&checked(c,c.id)&&!keyMoved(c,c.id)&&!vDue(c.id));
-  if(!c.gid&&c.keys[c.id]&&vDue(c.id)&&!c.dueShown){c.dueShown=true;toast("⏰ Zeit, den Schlüssel von "+who(c.id)+" neu zu prüfen. Oben auf den Namen tippen. Schreiben geht trotzdem.")}
+  if(!c.gid&&c.keys[c.id]&&vDue(c.id)&&!c.dueShown){c.dueShown=true;toast("Zeit, den Schlüssel von "+who(c.id)+" neu zu prüfen. Oben auf den Namen tippen. Schreiben geht trotzdem.")}
   c.missing=c.peers.filter(p=>!checked(c,p.id)).map(p=>p.id);
   const inInfo=!$("info").hidden,stop=c.missing.length>0;
   $("vbar").hidden=inInfo||!stop;$("send").hidden=inInfo||stop;
@@ -2572,7 +2657,7 @@ $("vform").onsubmit=e=>{
     return;
   }
   me.verified={...me.verified,[c.id]:k.fp};me.vtime={...me.vtime,[c.id]:Date.now()};save();$("vcode").value="";
-  fillInfo();gate();$("peer").textContent=titleText(c.id);$("infonote").textContent="Geprüft ✅ Du kannst jetzt schreiben.";
+  fillInfo();gate();$("peer").textContent=titleText(c.id);$("infonote").textContent="Geprüft. Du kannst jetzt schreiben.";
 };
 $("unverify").onclick=()=>{
   const c=open;if(!c||c.gid)return;me.verified={...me.verified};delete me.verified[c.id];save();
@@ -2583,7 +2668,12 @@ $("unverify").onclick=()=>{
 // ---------- Chat-Aussehen (Version 34) ----------
 function wallApply(){
   const w=setting("wall"),m=$("msgs");if(!m)return;
-  m.classList.toggle("plain",w==="plain");m.classList.toggle("wall-pastel",w==="pastel");m.classList.toggle("wall-gradient",w==="gradient");m.classList.toggle("wall-dots",w==="dots");
+  for(const c of [...m.classList])if(c==="plain"||c.startsWith("wall-"))m.classList.remove(c);
+  const pic=w==="photo"&&me.wallpic;
+  if(w==="plain")m.classList.add("plain");else if(w!=="photo"||pic)m.classList.add("wall-"+w);else m.classList.add("wall-pastel");
+  // Eigenes Foto: im Dunkeln etwas abgedunkelt, damit die Blasen lesbar bleiben.
+  const dim=document.documentElement.dataset.theme==="dark"?.42:.1;
+  m.style.backgroundImage=pic?"linear-gradient(rgba(0,0,0,"+dim+"),rgba(0,0,0,"+dim+")),url("+me.wallpic+")":"";
 }
 // Nur 1 bis 3 Emojis ohne Text: groß und ohne Blase.
 const segm=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter("de",{granularity:"grapheme"}):null;
@@ -2649,7 +2739,9 @@ function openPick(sel){
   const sm=sel.closest(".row")&&sel.closest(".row").querySelector(":scope>span>small:not(.more)");$("pkhint").textContent=sm?sm.firstChild.textContent.trim():"";
   $("pklist").replaceChildren(...[...sel.options].map(o=>{
     const b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",String(o.value===sel.value));
-    const t=document.createElement("span");t.textContent=o.textContent.replace(/^⏱\s*/,"");const ck=document.createElement("i");ck.className="ck";ck.innerHTML=icon("check");b.append(t,ck);
+    const t=document.createElement("span");t.textContent=o.textContent.replace(/^⏱\s*/,"");const ck=document.createElement("i");ck.className="ck";ck.innerHTML=icon("check");
+    if(sel.dataset.sel==="wall"){const w=document.createElement("i");w.className="swatch wall-"+o.value;if(o.value==="photo"){if(me.wallpic)w.style.backgroundImage="url("+me.wallpic+")";else w.innerHTML=icon("photo")}b.append(w)}
+    b.append(t,ck);
     b.onclick=()=>{for(const x of $("pklist").children)x.setAttribute("aria-checked",String(x===b));
       if(sel.value!==o.value){sel.value=o.value;sel.dispatchEvent(new Event("change",{bubbles:true}))}
       syncPicks();setTimeout(closePick,140)};
@@ -2677,6 +2769,34 @@ for(const row of document.querySelectorAll("[data-tab=settings] .row")){
   const k=c.dataset.set||c.dataset.sel||c.id,m=ROWICON[k];if(!m)continue;
   const t=document.createElement("i");t.className="tile "+m[1];t.innerHTML=icon(m[0]);row.prepend(t);
 }
+
+// ---------- Eigenes Foto als Chat-Hintergrund (Version 45) ----------
+// Wird verkleinert und liegt nur verschlüsselt im Tresor auf diesem Gerät.
+async function wallPhoto(file){
+  const img=await createImageBitmap(file,{imageOrientation:"from-image"}),k=Math.min(1,1080/Math.max(img.width,img.height)),cv=document.createElement("canvas");
+  cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  return cv.toDataURL("image/jpeg",.72);
+}
+$("wallfile").onchange=async()=>{
+  picking=0;const f=$("wallfile").files[0];$("wallfile").value="";
+  if(!f){if(!me.wallpic){me.wall="pastel";save();look();syncPicks()}return}
+  try{me.wallpic=await wallPhoto(f);me.wall="photo";save();look();syncPicks();toast("Foto als Chat-Hintergrund gespeichert. Es liegt verschlüsselt nur auf diesem Gerät.")}catch{fail(new Error("Das Foto ließ sich nicht öffnen."))}
+};
+$("wallfile").addEventListener("cancel",()=>{picking=0;if(!me.wallpic){me.wall="pastel";save();look();syncPicks()}});
+// ---------- Gruppenbild (Version 45) ----------
+// Nur wer die Gruppe erstellt hat, kann das Bild ändern. Es geht verschlüsselt an alle Mitglieder.
+const okPic=p=>typeof p==="string"&&p.length<60000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
+$("infoavatar").onclick=()=>{const c=open,g=c&&c.gid&&me.groups[c.gid];if(!g||g.members[0]!==me.id)return;picking=Date.now();$("gpicfile").click()};
+$("gpicfile").addEventListener("cancel",()=>{picking=0});
+$("gpicfile").onchange=async()=>{
+  picking=0;const f=$("gpicfile").files[0],c=open;$("gpicfile").value="";if(!f||!c||!c.gid)return;
+  try{
+    const p=await avatarPhoto(f),g=me.groups[c.gid];me.groups={...me.groups,[c.gid]:{...g,p}};save();
+    const plain=groupHead(c.gid,randomId(),{u:true,p})+"Gruppenbild geändert";
+    for(const id of g.members)if(id!==me.id)await send(await pair(id),plain);
+    paint($("infoavatar"),c.gid);paint($("peeravatar"),c.gid);list();$("infonote").textContent="Gruppenbild geändert.";
+  }catch(err){fail(err)}
+};
 // ---------- Prüf-Link (Version 33) ----------
 // Ein Einmal-Link ersetzt das Kopieren und Einfügen des Prüfcodes. Der Server bekommt nur
 // einen verschlüsselten Umschlag. Der Schlüssel dazu steht im Link hinter dem "#" und
@@ -2759,7 +2879,7 @@ async function useVLink(str){
   let sent=true;
   try{await send(peer,VOK+JSON.stringify({t,p:await vlProof(key,t,me.id)}),true)}catch{sent=false}
   await chat(p.f);
-  toast(sent?"Geprüft ✅ "+who(p.f)+" bekommt automatisch Bescheid. Ihr könnt jetzt sicher schreiben.":"Geprüft ✅ Die Bestätigung an "+who(p.f)+" ging nicht raus. Schick deinen eigenen Prüf-Link zurück.");
+  toast(sent?"Geprüft. "+who(p.f)+" bekommt automatisch Bescheid. Ihr könnt jetzt sicher schreiben.":"Geprüft. Die Bestätigung an "+who(p.f)+" ging nicht raus. Schick deinen eigenen Prüf-Link zurück.");
 }
 // Bestätigung vom Kontakt: Er hat meinen Link geöffnet und die Schlüssel passten.
 async function vokIn(f,x){
@@ -2770,7 +2890,7 @@ async function vokIn(f,x){
   if(k.fp!==rec.fp){save();return false}
   me.verified={...me.verified,[f]:k.fp};me.vtime={...me.vtime,[f]:Date.now()};save();
   if(open&&open.id===f&&open.keys){open.keys[f]=k;gate();$("peer").textContent=titleText(f);$("peersub").textContent="Geprüft · Tippen für Profil";if(!$("info").hidden)fillInfo()}
-  toast(who(f)+" hat deinen Prüf-Link geöffnet. Ihr seid gegenseitig geprüft ✅");
+  toast(who(f)+" hat deinen Prüf-Link geöffnet. Ihr seid gegenseitig geprüft.");
   return true;
 }
 // Prüf-Link aus der Adresszeile: erst merken, nach dem Entsperren abarbeiten.
@@ -3290,13 +3410,13 @@ function learnGroup(g,sender){
   const known=(me.groups||{})[g.g],members=[...new Set(g.m)];
   if(!known){
     if(!members.includes(me.id)||members[0]!==sender)return false;
-    me.groups={...me.groups,[g.g]:{name:cleanName(g.n)||"Gruppe",members}};save();return true;
+    me.groups={...me.groups,[g.g]:{name:cleanName(g.n)||"Gruppe",members,...(okPic(g.p)?{p:g.p}:{})}};save();return true;
   }
   if(!g.u)return false;
   const onlyLeft=known.members.includes(sender)&&members.join()===known.members.filter(x=>x!==sender).join();
   if(sender!==known.members[0]&&!onlyLeft)return false;
   if(!members.includes(me.id))removeGroup(g.g);
-  else{me.groups={...me.groups,[g.g]:{...known,members}};save()}
+  else{me.groups={...me.groups,[g.g]:{...known,members,...(sender===known.members[0]&&okPic(g.p)?{p:g.p}:{})}};save()}
   return true;
 }
 // Unbekannter Absender: Seine ID steht verschlüsselt in der Nachricht und wird geprüft.
