@@ -826,6 +826,19 @@ html[data-theme=light] .stat.warn{color:#b26a00}html[data-theme=light] .stat.bad
 #updgo{padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:.85rem}
 #updx{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--muted)}#updx .ic{width:18px;height:18px}
 html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::after{animation:none!important;transition:none!important}
+
+/* Version 1.0.1 */
+#error{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));z-index:90;padding:12px 16px;border-radius:14px;font-weight:600;background:color-mix(in srgb,#ef4444 18%,var(--card2));color:#ffb4a8;box-shadow:var(--shadow);text-align:center}
+html[data-theme=light] #error{color:#b3261e;background:#fde8e6}
+.pwwrap{position:relative;display:block;width:100%}.pwwrap input{width:100%;padding-right:52px!important;box-sizing:border-box}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0!important;margin:0!important;border-radius:50%;background:transparent!important;color:var(--muted)!important;display:grid;place-items:center;box-shadow:none!important}
+.eye .ic{width:20px;height:20px}
+#pwlabel{display:block;min-height:2.7em}
+.shake{animation:shake .35s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.emptyacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;pointer-events:auto}
+.emptyacts .pillbtn .ic{width:18px!important;height:18px!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;color:inherit!important}
+.idcard .wqr{width:40px;height:40px;padding:0;display:grid;place-items:center;flex:none;margin-left:-4px}#welcome .idcard{gap:8px;padding:12px}#welcome .idcard>span{min-width:0}#wid{font-size:1.3rem!important;letter-spacing:.1em!important}#wcopy{flex:none;padding-left:12px;padding-right:12px}.idcard .wqr .ic{width:20px;height:20px;margin:0}
+#nocontacts{padding:24px 12px}
 </style>
 </head>
 <body>
@@ -844,8 +857,8 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <h1>Du bist sicher drin</h1>
 <p class="sub1">Das hat One Message gerade für dich erledigt:</p>
 <ul class="wchecks"><li><i class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Schlüssel erzeugt</b>Direkt auf deinem Handy. Dein geheimer Schlüssel verlässt es nie.</span></li><li><i class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Mit deinem Passwort verschlossen</b>Alles auf diesem Gerät ist damit verschlüsselt.</span></li><li><i class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Keine Nummer, keine E-Mail</b>Niemand kann dich darüber finden oder zuordnen.</span></li><li><i class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Anonymer Briefkasten</b>Der Server kennt nur einen Code, nicht deine ID.</span></li></ul>
-<div class="card idcard"><span><small>Deine ID</small><b id="wid"></b></span><button id="wcopy" type="button" class="pillbtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
-<p class="fine">Schick deine ID an Freunde. Beim ersten Chat prüft ihr einmal kurz eure Schlüssel, dann kann sich niemand dazwischenhängen.</p>
+<div class="card idcard"><span><small>Deine ID</small><b id="wid"></b></span><button id="wcopy" type="button" class="pillbtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button><button id="wqr" type="button" class="pillbtn soft wqr" aria-label="QR-Code zeigen"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button></div>
+<p class="fine">Schick deine ID an Freunde. Beim ersten Chat prüft ihr euch einmal gegenseitig, dann kann sich niemand dazwischenhängen.</p>
 <button id="wgo" type="button" class="main wide">Los geht's</button>
 </div>
 
@@ -868,7 +881,7 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <h1>Willkommen zurück</h1>
 <p class="sub1">Deine Chats sind sicher verschlossen.</p>
 <form id="unlock" class="col">
-<input id="pin" type="password" placeholder="Passwort oder PIN" required autocomplete="current-password">
+<input id="pin" type="password" placeholder="Passwort" required autocomplete="current-password">
 <button class="main">Entsperren</button>
 </form>
 <div id="pinpad" hidden><div id="pindots" aria-live="polite"></div><div id="pinkeys"></div><button type="button" id="usepw" class="link">Passwort benutzen</button></div>
@@ -888,7 +901,7 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <div data-tab="chats"><div class="hhead"><h1>Chats</h1><button class="meav" type="button" data-me aria-label="Mein Profil"><span class="avatar" id="homeav"></span></button></div>
 <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chats durchsuchen" autocomplete="off" enterkeyhint="search"></label>
 <div class="segs" id="segs" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true">Alle</button><button type="button" data-f="unread" aria-pressed="false">Ungelesen <i id="segu"></i></button><button type="button" data-f="one" aria-pressed="false">Personen</button><button type="button" data-f="groups" aria-pressed="false">Gruppen</button></div>
-<div id="chats"></div><p class="nohits" id="nohits" hidden>Nichts gefunden.</p><button id="fab" type="button" aria-label="Neuer Chat"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><div id="nochats" class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Noch keine Chats</b>Füge unter „Kontakte“ die ID eines Freundes hinzu.</p></div></div>
+<div id="chats"></div><p class="nohits" id="nohits" hidden>Nichts gefunden.</p><button id="fab" type="button" aria-label="Neuer Chat"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><div id="nochats" class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Noch keine Chats</b>Füge einen Freund mit seiner ID oder seinem QR-Code hinzu.</p><div class="emptyacts"><button type="button" class="pillbtn" id="ecadd"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>Kontakt hinzufügen</button><button type="button" class="pillbtn soft" id="ecscan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>QR scannen</button></div></div></div>
 <div data-tab="contacts" hidden><div class="hhead"><h1>Kontakte</h1><button class="meav" type="button" data-me aria-label="Mein Profil"><span class="avatar" id="homeav2"></span></button></div>
 <details id="newcontact"><summary><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>Neuer Kontakt</summary>
 <form id="add">
@@ -898,7 +911,7 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <details id="newgroup"><summary><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Neue Gruppe</summary>
 <form id="group" class="col"><input id="gname" placeholder="Name der Gruppe" maxlength="30" required autocomplete="off"><div id="gpick"></div><button class="main">Gruppe erstellen</button></form></details>
 <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q2" type="search" placeholder="Kontakte durchsuchen" autocomplete="off" enterkeyhint="search"></label>
-<div id="contacts"></div><p class="nohits" id="nohits2" hidden>Nichts gefunden.</p></div>
+<div id="contacts"></div><p class="nohits" id="nohits2" hidden>Nichts gefunden.</p><p class="nohits" id="nocontacts" hidden>Noch keine Kontakte. Füg oben einen Freund mit seiner ID oder seinem QR-Code hinzu.</p></div>
 <div data-tab="settings" hidden>
 <div data-page="main"><h1>Einstellungen</h1>
 <button class="mecard" type="button" data-open="account"><span class="avatar" id="setavatar"></span><span class="mt"><b id="setname"></b><small id="setid"></small><em>Profil, ID und Konto</em></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
@@ -920,7 +933,7 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 1.0<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.0.1<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
 <button id="picdel" type="button" hidden>Bild entfernen</button></div>
@@ -998,7 +1011,7 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <label class="row"><span>Fotoqualität</span><select data-sel="photoSize"><option value="1280">Normal</option><option value="800">Klein</option></select></label>
 <label class="row"><span>Stimme verstellen<small>Für deine Sprachnachrichten.</small></span><input type="checkbox" role="switch" data-set="disguise"></label>
 <label class="row"><span>Senden-Knopf bei Enter</span><input type="checkbox" role="switch" data-set="enterSend"></label>
-<label class="row"><span>Chatliste sortieren</span><select data-sel="sortChats" aria-label="Chatliste sortieren"><option value="recent">Neueste zuerst</option><option value="unread">Ungelesene zuerst</option><option value="name">Nach Name</option></select></label>
+<label class="row"><span>Sortierung<small>Reihenfolge der Chatliste.</small></span><select data-sel="sortChats" aria-label="Sortierung der Chatliste"><option value="recent">Neueste zuerst</option><option value="unread">Ungelesene zuerst</option><option value="name">Nach Name</option></select></label>
 <label class="row"><span>Tastatur-Vorschläge aus<small>Keine Autokorrektur und keine Wortvorschläge beim Schreiben.</small></span><input type="checkbox" role="switch" data-set="noSuggest"></label>
 <label class="row"><span>Verlauf automatisch löschen<small>Ältere Nachrichten auf diesem Gerät.</small></span><select data-sel="keepDays"><option value="0">Nie</option><option value="1">Nach 1 Tag</option><option value="7">Nach 7 Tagen</option><option value="30">Nach 30 Tagen</option><option value="90">Nach 90 Tagen</option></select></label>
 </div>
@@ -1057,11 +1070,10 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.0 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.0.1 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Quantensicher</b><p>Jede Nachricht hat zusätzlich eine Hülle mit ML-KEM-768 (wie Signal und Apple). Auch ein künftiger Quantencomputer öffnet heute mitgeschnittene Nachrichten nicht.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
-<h2>Version 1.0</h2>
-<ul class="group whatsnew"><li><b>Ende-zu-Ende verschlüsselt</b> mit eigenem Schlüssel für jede Nachricht, zusätzlich quantensicher.</li><li><b>Gegenseitige Schlüsselprüfung</b> per Prüfcode, Prüf-Link oder QR-Code. Erst wenn ihr euch beide geprüft habt, könnt ihr schreiben.</li><li>Profil mit Bild, eigene Namen für Kontakte, Gruppen, Fotos, Sprachnachrichten, Selbstlöschen.</li><li>Daten auf dem Gerät verschlüsselt, Sperre mit Passwort, PIN oder Rechner-Tarnung, ID löscht sich bei Nichtnutzung.</li><li>Sicherheitsstatus und Update-Schutz: Nur vom Entwickler unterschriebene Versionen werden installiert.</li></ul>
-<div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von Fachleuten geprüft. Mehr unter Privatsphäre → Was der Server sieht.</span></div>
+<div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von einer Fachfirma geprüft.</span></div>
+<div class="group"><button class="row nav" type="button" data-open="secstat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Sicherheitsstatus<small>Was geschützt ist und was noch fehlt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="meta"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
 </div>
 </div>
 <nav>
@@ -1079,7 +1091,7 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <div class="quick"><button id="qmsg" type="button"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Nachricht</button><button id="imute" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mute"/></svg><span>Stumm</span></button><button id="qcopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg><span>ID kopieren</span></button><button id="qverify" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Prüfen</button></div>
 <div class="group" id="idrow"><div class="row"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg></i><span>ID<small id="idval"></small></span><button id="idcopy" type="button" class="pillbtn soft"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button></div></div>
 <h2>Dieser Chat</h2>
-<div class="group"><label class="row" id="ttlrow"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><span>Selbstlöschen<small>Nach dem Anschauen, für neue Nachrichten.</small></span><select id="ttl" class="sel" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></label><div id="nickbox"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></i><input id="nick" placeholder="Eigener Name (nur für dich)" maxlength="30" autocomplete="off" aria-label="Eigener Name"><button id="nicksave" type="button">Speichern</button></div></div>
+<div class="group"><label class="row" id="ttlrow"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></i><span>Selbstlöschen<small>Nach dem Anschauen, für neue Nachrichten.</small></span><select id="ttl" class="sel" aria-label="Selbstlöschen nach dem Anschauen"><option value="0">⏱ Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></label><div id="nickbox"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></i><input id="nick" placeholder="Eigener Name" maxlength="30" autocomplete="off" aria-label="Eigener Name"><button id="nicksave" type="button">Speichern</button></div></div>
 <div id="mediabox" hidden><h2>Fotos <small id="mediacount"></small></h2><div id="media"></div></div>
 <div id="oneinfo">
 <h2 id="safetyh">Schlüssel prüfen</h2>
@@ -1130,11 +1142,11 @@ html[data-calm=true] *,html[data-calm=true] *::before,html[data-calm=true] *::af
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version" data-build="50">Version 1.0</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="51">Version 1.0.1</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
-<div class="group acts"><button id="replybtn" type="button"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg></i><span>Antworten</span></button><button id="delme" type="button"><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Nur bei mir löschen</span></button><button id="delall" type="button" class="dz"><i class="ai red"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Für alle löschen</span></button></div>
+<div class="group acts"><button id="copymsg" type="button"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></i><span>Kopieren</span></button><button id="replybtn" type="button"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg></i><span>Antworten</span></button><button id="delme" type="button"><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Nur bei mir löschen</span></button><button id="delall" type="button" class="dz"><i class="ai red"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Für alle löschen</span></button></div>
 <button id="delcancel" type="button">Abbrechen</button>
 </div>
 </main>
@@ -1939,7 +1951,7 @@ function openVault(secret){
 }
 addEventListener("pagehide",()=>flushSave());
 const show=id=>{for(const s of ["intro","setup","lock","home","chat"])$(s).hidden=s!==id;$("version").hidden=id==="chat"||id==="home"};
-const fail=e=>{$("error").textContent=e&&e.message||"Etwas ist schiefgelaufen."};
+let failT=0;const fail=e=>{$("error").textContent=e&&e.message||"Etwas ist schiefgelaufen.";clearTimeout(failT);failT=setTimeout(()=>{$("error").textContent=""},7000)};
 
 async function api(name,args){
   const r=await fetch(URL_BASE+"rpc/"+name,{method:"POST",cache:"no-store",
@@ -1997,7 +2009,7 @@ function newId(){
 }
 $("create").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";
-  const button=e.submitter||$("create").querySelector("button");button.disabled=true;
+  const button=e.submitter||$("create").querySelector(".main");button.disabled=true;
   try{
     const pin=$("pin1").value;
     if(pin.length<8||pin.length>36)throw new Error("Das Passwort muss 8 bis 36 Zeichen haben.");
@@ -2027,7 +2039,7 @@ async function lockSecret(secret,pin){
 // Bis Version 19 lag hier nur der private Schlüssel (jwk), jetzt {jwk, pk}.
 async function readKey(pin){
   const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(me.iv)},await (me.kdf==="a2"?pwKey:pinKey)(pin,un64(me.salt)),un64(me.locked))
-    .catch(()=>{throw new Error("Falsche PIN.")});
+    .catch(()=>{throw new Error("Falsches Passwort.")});
   const s=JSON.parse(dec.decode(raw));
   return s.jwk?s:{jwk:s,pk:null};
 }
@@ -2274,14 +2286,14 @@ $("unlock").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";
   const wait=Math.ceil(((me.blockedUntil||0)-Date.now())/1000);
   if(wait>0)return fail(new Error("Zu viele Fehlversuche. Warte "+wait+" Sekunden."));
-  e.submitter.disabled=true;
+  const sb=e.submitter||$("unlock").querySelector(".main");sb.disabled=true;
   try{await unlock($("pin").value);me.fails=0;me.blockedUntil=0;save()}
   catch(err){
     me.fails=(me.fails||0)+1;
     if(me.fails>=5)me.blockedUntil=Date.now()+Math.min(3600,30*2**(me.fails-5))*1000;
-    save();fail(err);
+    save();fail(err);$("pin").value="";$("pin").classList.remove("shake");void $("pin").offsetWidth;$("pin").classList.add("shake");$("pin").focus();
   }
-  e.submitter.disabled=false;
+  sb.disabled=false;
 };
 
 function home(){
@@ -2438,7 +2450,7 @@ function list(){
   const q2=($("q2").value||"").trim().toLowerCase(),byName=(x,y)=>who(x).localeCompare(who(y),"de",{sensitivity:"base"});
   const cs=all.filter(id=>hit(id,q2)).sort(byName),rows=[];let L="";
   for(const id of cs){const l=(who(id)[0]||"#").toUpperCase(),k=/[A-ZÄÖÜ]/.test(l)?l:"#";if(k!==L){L=k;const h=document.createElement("div");h.className="letter";h.textContent=k;rows.push(h)}rows.push(contactEntry(id))}
-  $("contacts").replaceChildren(...rows);$("nohits2").hidden=!all.length||cs.length>0;
+  $("contacts").replaceChildren(...rows);$("nohits2").hidden=!all.length||cs.length>0;$("nocontacts").hidden=all.length>0;
   // Chats: Filter (Alle, Ungelesen, Personen, Gruppen) und Suche.
   const q=($("q").value||"").trim().toLowerCase(),un=k=>((me.unread||{})[k]||0)>0;
   const keys=[...groups,...active].filter(k=>hit(k,q)&&(homeF==="all"||homeF==="unread"&&un(k)||homeF==="groups"&&(me.groups||{})[k]||homeF==="one"&&!(me.groups||{})[k]));
@@ -2496,6 +2508,19 @@ $("locknow").onclick=()=>lock();
 function showWelcome(){$("wid").textContent=me.id;$("wcopy").lastChild.textContent="Kopieren";$("welcome").hidden=false}
 $("wcopy").onclick=()=>navigator.clipboard.writeText(me.id).then(()=>{$("wcopy").lastChild.textContent="Kopiert ✓"},()=>{});
 $("wgo").onclick=()=>{$("welcome").hidden=true};
+// Auge im Passwort-Feld: kurz anzeigen, was man getippt hat.
+for(const id of ["pin","pin1","pin2","pwold","pw1","pw2"]){
+  const i=$(id);if(!i||i.type!=="password")continue;
+  const w=document.createElement("span");w.className="pwwrap";i.replaceWith(w);w.append(i);
+  const b=document.createElement("button");b.type="button";b.className="eye";b.setAttribute("aria-label","Passwort anzeigen");
+  b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>';
+  b.onclick=()=>{const show=i.type==="password";i.type=show?"text":"password";b.querySelector("use").setAttribute("href",show?"#i-eyeoff":"#i-eye");b.setAttribute("aria-label",show?"Passwort verbergen":"Passwort anzeigen");i.focus()};
+  w.append(b);i.form&&i.form.addEventListener("submit",()=>{i.type="password";b.querySelector("use").setAttribute("href","#i-eye")});
+}
+$("ecadd").onclick=()=>{document.querySelector("[data-go=contacts]").click();$("newcontact").open=true;setTimeout(()=>$("friend").focus(),50)};
+$("ecscan").onclick=()=>openScanner(handleScan);
+
+$("wqr").onclick=()=>showMyQr().catch(fail);
 // Passwort-Stärke beim Anlegen.
 $("pin1").addEventListener("input",()=>{
   const p=$("pin1").value,kinds=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length;
@@ -2640,7 +2665,7 @@ function gate(){
   const inInfo=!$("info").hidden,stop=c.missing.length>0;
   $("vbar").hidden=inInfo||!stop;$("send").hidden=inInfo||stop;
   if(stop)$("vtext").textContent=c.gid?"Noch nicht gegenseitig geprüft: "+c.missing.map(who).join(", ")
-    :wait.length?"Du hast "+who(c.id)+" geprüft. Jetzt muss "+who(c.id)+" noch deinen Code prüfen. Schick deinen Code.":moved.length?"Der Schlüssel von "+who(c.id)+" hat sich geändert. Prüft neu, dann kannst du wieder schreiben.":"Prüfe zuerst den Schlüssel von "+who(c.id)+". Dann kannst du schreiben.";
+    :wait.length?"Du hast "+who(c.id)+" geprüft. Jetzt muss "+who(c.id)+" noch deinen Code prüfen. Schick deinen Code.":moved.length?"Der Schlüssel von "+who(c.id)+" hat sich geändert. Prüft neu, dann kannst du wieder schreiben.":"Prüft zuerst gegenseitig eure Schlüssel. Dann könnt ihr schreiben.";
   pqUi();
 }
 $("vgo").onclick=async()=>{
@@ -2652,10 +2677,10 @@ function fillVerify(){
   const every=optText("reverify",setting("reverify")).replace("Nach","nach");
   const [t,txt,cls]=!k?["Schlüssel nicht verfügbar",c.keyErr||"Versuch es gleich noch mal.","na"]
     :moved?["Schlüssel geändert","Zum Beispiel durch ein neues Handy, oder jemand hängt sich dazwischen. Bis ihr neu geprüft habt, ist Schreiben gesperrt.","warn"]
-    :!mutual?["Warte auf "+name,"Du hast den Code von "+name+" geprüft. Jetzt muss "+name+" deinen Code prüfen. Schick deinen Code (Schritt 1 und 2).","warn"]
+    :ok&&!mutual?["Warte auf "+name,"Du hast den Code von "+name+" geprüft. Jetzt muss "+name+" deinen Code prüfen. Schick deinen Code (Schritt 1 und 2).","warn"]
     :due?["Zeit für eine neue Prüfung","Deine Einstellung: "+every+". Schreiben geht trotzdem.","warn"]
     :ok?["Geprüft",Number(setting("reverify"))?"Die App erinnert dich "+every+" an eine neue Prüfung.":"Ihr seid sicher verbunden. Das müsst ihr nie wieder machen.","ok"]
-    :["Noch nicht geprüft","Nur beim ersten Mal nötig. Bis dahin ist Schreiben gesperrt.","warn"];
+    :["Noch nicht geprüft","Prüft euch einmal gegenseitig. Bis dahin ist Schreiben gesperrt.","warn"];
   $("vtitle").textContent=t;$("vstate").textContent=txt;$("vhero").className="vhero "+cls;
   $("vhero").querySelector("use").setAttribute("href",cls==="ok"?"#i-check":"#i-shield");
   $("mycode").textContent=k?k.out.replace(/[A-Z0-9]/g,"•"):"–";$("safety").textContent=k?k.fp:"";
@@ -2795,7 +2820,7 @@ const ROWICON={calm:["sparkle","t-gray"],sortChats:["updown","t-gray"],noSuggest
   decoy:["sparkle","t-teal"],jitter:["timer","t-orange"],lockAfter:["lock","t-green"],qmode:["key","t-violet"],pinShuffle:["grid","t-gray"],idleDays:["trash","t-red"],
   push:["bell","t-red"],sound:["wave","t-orange"],vibrate:["phone","t-violet"],quiet:["moon","t-blue"],tone:["mic","t-teal"],
   defTtl:["timer","t-violet"],photoSize:["photo","t-blue"],disguise:["mic","t-orange"],enterSend:["send","t-teal"],keepDays:["trash","t-gray"],
-  theme:["moon","t-violet"],accent:["palette","t-orange"],font:["text","t-blue"],wall:["photo","t-teal"],showPics:["user","t-green"],bubble:["chat","t-blue"],compact:["db","t-gray"],reportinfo:["info","t-gray"]};
+  theme:["moon","t-violet"],accent:["palette","t-orange"],font:["text","t-blue"],wall:["photo","t-teal"],showPics:["user","t-green"],bubble:["chat","t-blue"],compact:["grid","t-gray"],reportinfo:["info","t-gray"]};
 for(const row of document.querySelectorAll("[data-tab=settings] .row")){
   if(row.querySelector(":scope>.tile,:scope>.ai"))continue;
   const c=row.querySelector("[data-set],[data-sel],#qmode,#push,#reportinfo");if(!c)continue;
@@ -3713,7 +3738,7 @@ $("msgs").onclick=e=>{
   if(e.target.tagName==="AUDIO"||e.target.closest(".vp"))return;
   if(e.target.tagName==="IMG"&&e.target.closest(".msg")){closeSheet();$("viewer").querySelector("img").src=e.target.src;$("viewer").hidden=false;return}
   const el=e.target.closest(".msg");if(!el)return closeSheet();
-  selected=el;$("delall").hidden=!el.classList.contains("me");$("sheet").hidden=false;
+  selected=el;$("delall").hidden=!el.classList.contains("me");$("copymsg").hidden=!el.rec||typeof el.rec.text!=="string"||el.rec.text.startsWith("\u0000");$("sheet").hidden=false;
   const mineR=(((me.reacts||{})[open.id]||{})[el.key]||{})[me.id];
   for(const b of document.querySelectorAll("[data-react]"))b.classList.toggle("on",b.dataset.react===mineR);
   const fmt=d=>new Date(d).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
@@ -3725,10 +3750,11 @@ $("msgs").onclick=e=>{
     else if(!rec.u)t+="";
     else if(n>1)t+=" · Angekommen bei "+dv.length+" von "+n+" · Gelesen von "+rd.length+" von "+n;
     else{t+=dv.length?" · Angekommen "+fmt(st[ps[0]].dv):" · Noch nicht angekommen";if(rd.length)t+=" · Gelesen "+fmt(st[ps[0]].rd)}
-  }else if(rec)t="Empfangen · gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"")+(rec.olm?" · Eigener Schlüssel":"");
+  }else if(rec)t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
   $("msginfo").textContent=t;
 };
 $("delcancel").onclick=closeSheet;
+$("copymsg").onclick=()=>{const el=selected;closeSheet();if(el&&el.rec)navigator.clipboard.writeText(el.rec.text).then(()=>toast("Kopiert."),()=>{})};
 // ---------- Sicherheitsstatus (Version 49) ----------
 // Ehrlich: zeigt auch, was noch fehlt.
 const AUDIT={internal:"15.12.2026",external:null};
@@ -3737,21 +3763,21 @@ function fillSecStat(){
   const pqY=ids.filter(id=>pqState(id)==="yes"),pqN=ids.filter(id=>pqState(id)==="no"),pqS=ids.filter(id=>pqState(id)==="srv");
   const vf=ids.filter(id=>(me.verified||{})[id]&&(me.vby||{})[id]===me.verified[id]);
   const set=(sid,bid,txt,stat,cls)=>{$(sid).textContent=txt;$(bid).textContent=stat;$(bid).className="stat "+cls};
-  set("ss_e2e","sb_e2e","Signal-Prinzip (Double Ratchet, vodozemac). Jede Nachricht mit eigenem Schlüssel.","Aktiv","good");
-  set("ss_pq","sb_pq",!n?"Noch keine Kontakte.":pqN.length?"Ohne Schutz: "+pqN.map(who).join(", ")+". Sie brauchen die neue Version.":"ML-KEM-768 zusätzlich zur Kurven-Verschlüsselung."+(pqS.length?" Noch nicht bestätigt: "+pqS.map(who).join(", ")+" (kommt nach der Prüfung).":"")+(n-pqY.length-pqS.length?" "+(n-pqY.length-pqS.length)+" noch nicht nachgesehen.":""),
+  set("ss_e2e","sb_e2e","Signal-Prinzip: jede Nachricht mit eigenem Schlüssel.","Aktiv","good");
+  set("ss_pq","sb_pq",!n?"Noch keine Kontakte.":pqN.length?"Ohne Schutz: "+pqN.map(who).join(", ")+". Sie brauchen die neue Version.":"ML-KEM-768 zusätzlich zur normalen Verschlüsselung."+(pqS.length?" Noch nicht bestätigt: "+pqS.map(who).join(", ")+" (kommt nach der Prüfung).":"")+(n-pqY.length-pqS.length?" "+(n-pqY.length-pqS.length)+" noch nicht nachgesehen.":""),
     n?pqY.length+" von "+n:"–",pqN.length?"warn":"good");
   set("ss_vf","sb_vf",!n?"Noch keine Kontakte.":n-vf.length?"Noch nicht gegenseitig geprüft: "+ids.filter(id=>!vf.includes(id)).map(who).join(", ")+". Schreiben ist dort gesperrt.":"Alle Kontakte geprüft. Bei einem Schlüsselwechsel wird wieder gesperrt.",
     n?vf.length+" von "+n:"–",n-vf.length?"warn":"good");
-  set("ss_vault","sb_vault",(me.kdf==="a2"?"Passwort mit Argon2id, ":"")+"Kontakte und Einstellungen verschlüsselt (XChaCha20-Poly1305). Kein Backup in der Cloud.","Verschlüsselt","good");
+  set("ss_vault","sb_vault","Mit deinem Passwort verschlüsselt. Kein Backup in der Cloud.","Verschlüsselt","good");
   const sw=swStatus;
   if(!("serviceWorker" in navigator))set("ss_upd","sb_upd","Dieser Browser unterstützt den Schutz nicht.","Nicht möglich","warn");
   else if(!sw)set("ss_upd","sb_upd","Wird geprüft …","…","");
-  else if(!sw.keys)set("ss_upd","sb_upd","Der Entwickler hat das Unterschreiben noch nicht eingerichtet.","Nicht aktiv","warn");
+  else if(!sw.keys)set("ss_upd","sb_upd","Noch nicht eingerichtet.","Nicht aktiv","warn");
   else if(sw.bad)set("ss_upd","sb_upd","Ein Update wurde blockiert: "+sw.bad+". Du bleibst auf der geprüften Version.","Blockiert","bad");
   else if(!sw.meta)set("ss_upd","sb_upd","Diese Version ist nicht unterschrieben.","Nicht aktiv","warn");
-  else set("ss_upd","sb_upd","Nur unterschriebene Versionen werden installiert, keine älteren. Aktuell: Build "+sw.meta.v+(sw.pending?", Update bereit.":"."),"Aktiv","good");
+  else set("ss_upd","sb_upd","Nur unterschriebene Updates, nie ältere."+(sw.pending?" Update bereit.":""),"Aktiv","good");
   $("ss_fp").textContent=sw&&sw.meta?sw.meta.h.slice(0,32).match(/.{4}/g).join(" "):"–";
-  set("ss_audit","sb_audit",AUDIT.external?"Extern geprüft am "+AUDIT.external+".":"Interne Prüfung am "+AUDIT.internal+". Gefundene Punkte zu Schlüsselprüfung, Quantenschutz und Updates sind behoben, Server-Punkte folgen. Eine Prüfung durch eine unabhängige Fachfirma ist geplant, aber noch nicht erfolgt.",AUDIT.external?"Geprüft":"Ausstehend",AUDIT.external?"good":"warn");
+  set("ss_audit","sb_audit",AUDIT.external?"Extern geprüft am "+AUDIT.external+".":"Interne Prüfung am "+AUDIT.internal+". Eine Fachfirma prüft später.",AUDIT.external?"Geprüft":"Ausstehend",AUDIT.external?"good":"warn");
   const warn=pqN.length+(n-vf.length)+(sw&&sw.keys&&sw.meta&&!sw.bad?0:1)+(AUDIT.external?0:1);
   $("sshead").textContent=sw&&sw.bad?"Achtung: Update blockiert":warn?"Gut geschützt, "+warn+" offene Punkte":"Alles geschützt";
   $("sstext").textContent=sw&&sw.bad?"Jemand hat eventuell eine veränderte App-Version hochgeladen. Sag dem Entwickler Bescheid.":"Gelb heißt: Das fehlt noch. Rot heißt: Bitte handeln.";
