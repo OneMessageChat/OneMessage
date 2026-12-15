@@ -175,12 +175,55 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 .legal h2{margin-top:22px}
 .legal p,.legal li{font-size:.92rem}
 .legal ul{padding-left:20px}
+
+/* Version 33: Einstellungen */
+.mecard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px;border-radius:22px;margin:0 0 10px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.mecard .avatar{width:64px;height:64px;font-size:1.4rem}.mecard .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mecard b{font-size:1.2rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mecard small{color:var(--muted);font:600 .85rem ui-monospace,monospace;letter-spacing:.08em}.mecard em{font-style:normal;color:var(--accent);font-size:.85rem;margin-top:3px}
+.mecard>.ic{color:var(--muted);width:18px}
+.sumrow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.pill2{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;padding:5px 10px;border-radius:999px;background:var(--card);color:var(--muted)}.pill2 .ic{width:14px;height:14px}.pill2.good{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}.pill2.warn{color:#ffb35c;background:rgba(255,160,60,.12)}
+.tile{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;flex:none;color:#fff}.tile .ic{width:19px;height:19px;stroke-width:2}
+.t-blue{background:#2f7cf6}.t-green{background:#20a464}.t-red{background:#eb4b4b}.t-teal{background:#13a3a8}.t-violet{background:#8a5cf5}.t-gray{background:#6b777b}.t-orange{background:#f08c1a}
+.nav>span small{margin-top:1px}
+#locknow{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);font-weight:600}#locknow .ic{width:20px;height:20px}
+.foot{text-align:center;font-size:.75rem;line-height:1.5;margin:14px 0 8px}
+button.i{display:inline-grid;place-items:center;width:19px;height:19px;padding:0;margin:0 0 0 6px;border-radius:50%;background:var(--card2);color:var(--muted);font:italic 700 .72rem/1 Georgia,serif;vertical-align:1px}button.i.on{background:var(--accent);color:var(--on)}
+.row small.more{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--card2);color:var(--muted)}
+.row>span{min-width:0}
+select[data-sel],#qmode{font:inherit;font-size:.9rem;color:var(--accent);background:var(--card2);border:0;border-radius:10px;padding:8px;max-width:48%}
+.whatsnew li{margin:4px 0}.whatsnew{margin:0;padding:14px 16px 14px 34px;color:var(--muted)}
+/* Prüf-Link */
+.steps{margin:4px 0 12px;padding-left:20px;color:var(--muted);font-size:.88rem}.steps li{margin:3px 0}.steps b{color:var(--text);font-weight:600}
+#vlink{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}#vlink .ic{width:20px;height:20px}
+#vlstate{margin:4px 0 6px;font-size:.85rem;color:var(--text);background:var(--card2);border-radius:12px;padding:10px 12px}
+#vmanual{margin-top:12px}#vmanual summary{cursor:pointer;padding:6px 0;font-size:.82rem}#vmanual small{display:block;color:var(--muted);font-size:.8rem}
+#vform input{min-width:0}#vlcopy{background:var(--card2);color:var(--accent)}
+#toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:496px;margin:auto;z-index:40;background:var(--card2);color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;padding:12px 14px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#vlhint{background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:.88rem;color:var(--muted)}#vlhint b{display:block;color:var(--text);margin-bottom:2px}#vlhint button{margin-top:8px;padding:8px 14px;color:var(--accent);background:var(--card2)}
+/* Heller Modus */
+html[data-theme=light]{color-scheme:light;--bg:#f2f4f5;--card:#fff;--card2:#eceff1;--text:#111617;--muted:#5d6966;--line:#e2e6e8;--accent:#0b8a5b;--on:#fff;--mine:#d2f4e4;--bad:#d33a2f}
+html[data-theme=light][data-accent=blue]{--accent:#1a6fe0!important;--mine:#d9e8ff!important;--on:#fff!important}
+html[data-theme=light][data-accent=violet]{--accent:#7146e0!important;--mine:#e8e0ff!important;--on:#fff!important}
+html[data-theme=light][data-accent=orange]{--accent:#c25e00!important;--mine:#ffe6cc!important;--on:#fff!important}
+html[data-theme=light] #msgs{background-color:#e7ebed}
+html[data-theme=light] #msgs.plain{background:#e7ebed}
+html[data-theme=light] .msg{box-shadow:0 1px 1px rgba(0,0,0,.06)}
+html[data-theme=light] .msg small{color:rgba(0,0,0,.5)}
+html[data-theme=light] nav{background:rgba(255,255,255,.92)}
+html[data-theme=light] .row input[role=switch],html[data-theme=light] .sw .mute,html[data-theme=light] .contact .badge.mutedb{background:#cdd3d6}
+html[data-theme=light] #sheet{background:var(--card)}
+html[data-theme=light] .quote{background:rgba(0,0,0,.05)}
+html[data-theme=light] #chips .warn,html[data-theme=light] .pill2.warn{color:#a35a00;background:rgba(255,150,40,.16)}
+html[data-theme=light] .danger{color:#fff!important}
+html[data-theme=light] #toast{box-shadow:0 10px 30px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M4 12h3M17 12h3M5 18l2.5-1.5M19 18l-2.5-1.5M5 6l2.5 2M19 6l-2.5 2"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 7 4 12l6 5M4 12h10a6 6 0 0 1 6 6"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l1.5 2H8M10 21h4M3 3l18 18"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M4 12h3M17 12h3M5 18l2.5-1.5M19 18l-2.5-1.5M5 6l2.5 2M19 6l-2.5 2"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 7 4 12l6 5M4 12h10a6 6 0 0 1 6 6"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l1.5 2H8M10 21h4M3 3l18 18"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12Z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12 3.5 4.5 21 12 3.5 19.5 5 12Zm0 0h7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
 <main>
 <div id="error" role="alert"></div>
+<div id="vlhint" hidden><b>Prüf-Link erkannt</b>Nutzt du One Message schon als App auf dem Home-Bildschirm? Dann kopiere den Link und füge ihn dort unter Kontakte ins Feld „ID oder Prüf-Link“ ein. Sonst leg hier eine ID an, danach wird automatisch geprüft.<br><button id="vlhintcopy" type="button">Link kopieren</button></div>
+<div id="toast" role="status" hidden></div>
 
 <section id="setup" hidden>
 <img class="logo" alt="">
@@ -216,7 +259,7 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 <div data-tab="chats"><h1>Chats</h1><div id="chats"></div><div id="nochats" class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Noch keine Chats</b>Füge unter „Kontakte“ die ID eines Freundes hinzu.</p></div></div>
 <div data-tab="contacts" hidden><h1>Kontakte</h1>
 <form id="add">
-<input id="friend" placeholder="ID eines Freundes" maxlength="8" required autocapitalize="characters" autocomplete="off">
+<input id="friend" placeholder="ID oder Prüf-Link" maxlength="200" required autocapitalize="characters" autocomplete="off">
 <button class="main">Suchen</button>
 </form>
 <details id="newgroup"><summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Neue Gruppe</summary>
@@ -224,18 +267,25 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 <div id="contacts"></div></div>
 <div data-tab="settings" hidden>
 <div data-page="main"><h1>Einstellungen</h1>
-<button class="row nav me" type="button" data-open="account"><span class="avatar" id="setavatar"></span><span><b id="setname"></b><br><small id="setid"></small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<div class="group">
-<button class="row nav" type="button" data-open="privacy"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Privatsphäre<br><small>Blockieren, Vorschau, Prüfung</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="security"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Sicherheit<br><small>Automatisch sperren</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="notify"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Mitteilungen<br><small>Benachrichtigungen, Töne, Ruhezeit</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="chats"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Chats<br><small>Selbstlöschen, Fotos, Stimme</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="look"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Darstellung<br><small>Farbe, Schrift, Hintergrund</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="data"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span>Daten und Speicher<br><small>Was auf diesem Gerät liegt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="row nav" type="button" data-open="report"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><span>Fehler melden<br><small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Über One Message<br><small>So schützt dich die App</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="legal"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Rechtliches<br><small>Impressum, Datenschutz, Nutzungsregeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="mecard" type="button" data-open="account"><span class="avatar" id="setavatar"></span><span class="mt"><b id="setname"></b><small id="setid"></small><em>Profil, ID und Konto</em></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<div class="sumrow"><span class="pill2 good"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Ende-zu-Ende verschlüsselt</span><span class="pill2" id="sumverify"></span><span class="pill2" id="sumlock"></span></div>
+<h2>Schutz</h2><div class="group">
+<button class="row nav" type="button" data-open="privacy"><i class="tile t-blue"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Privatsphäre<small id="subprivacy">Wer dich erreicht, Prüf-Links, Tarnung</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="security"><i class="tile t-green"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><span>Sicherheit<small id="subsecurity">Sperre, PIN, Inaktivität</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
-<button id="locknow" class="wide" type="button">Jetzt sperren</button>
-<p style="text-align:center;font-size:.75rem">Version 32</p></div>
+<h2>App</h2><div class="group">
+<button class="row nav" type="button" data-open="notify"><i class="tile t-red"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></i><span>Mitteilungen<small id="subnotify">Benachrichtigungen, Töne, Ruhezeit</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="chats"><i class="tile t-teal"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></i><span>Chats<small id="subchats">Selbstlöschen, Fotos, Stimme</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="look"><i class="tile t-violet"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></i><span>Darstellung<small id="sublook">Hell oder dunkel, Farbe, Schrift</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="data"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg></i><span>Daten und Speicher<small>Was auf diesem Gerät liegt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+</div>
+<h2>Hilfe</h2><div class="group">
+<button class="row nav" type="button" data-open="report"><i class="tile t-orange"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg></i><span>Fehler melden<small>Direkt an den Entwickler</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="about"><i class="tile t-blue"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span>Über One Message<small>So schützt dich die App, Neues</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+</div>
+<button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
+<p class="foot">One Message · Version 33<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden>
 <button id="picdel" type="button" hidden>Bild entfernen</button></div>
@@ -245,7 +295,6 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 <h2>Deine ID</h2>
 <div class="card"><div id="myid"></div><button id="copy" type="button">Kopieren</button></div>
 <p>Schick diese ID an Freunde, damit sie dich finden.</p>
-<h2>Sicherheit</h2>
 <h2>Passwort ändern</h2>
 <form id="pwform" class="col"><input id="pwold" type="password" placeholder="Altes Passwort" required autocomplete="current-password"><input id="pw1" type="password" placeholder="Neues Passwort (mind. 8 Zeichen)" minlength="8" required autocomplete="new-password"><input id="pw2" type="password" placeholder="Neues Passwort wiederholen" minlength="8" required autocomplete="new-password"><button class="main">Passwort ändern</button></form>
 <p id="pwdone" role="status"></p>
@@ -254,13 +303,22 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 <form id="delform" class="col"><input id="delpw" type="password" placeholder="Passwort zur Bestätigung" required autocomplete="current-password"><button class="danger">ID endgültig löschen</button></form>
 </div>
 <div data-page="privacy" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Privatsphäre</h1>
-<div class="group">
-<label class="row"><span>Unbekannte blockieren<br><small>Nur Leute aus deinen Kontakten erreichen dich.</small></span><input type="checkbox" role="switch" data-set="blockUnknown"></label>
-<label class="row"><span>Vorschau in der Chatliste<br><small>Aus: Nur der Zähler, kein Text.</small></span><input type="checkbox" role="switch" data-set="preview"></label>
-<label class="row"><span>Beim App-Wechsel verdecken<br><small>Versteckt den Inhalt, soweit das Handy es zulässt.</small></span><input type="checkbox" role="switch" data-set="cover"></label>
+<h2>Wer dich erreicht</h2><div class="group">
+<label class="row"><span>Unbekannte blockieren<small>Nur deine Kontakte erreichen dich.</small></span><input type="checkbox" role="switch" data-set="blockUnknown"></label>
+<label class="row"><span>Lesebestätigungen senden<small>Aus: Niemand sieht, wann du gelesen hast.</small></span><input type="checkbox" role="switch" data-set="readReceipts"></label>
 </div>
-<div class="group"><label class="row"><span>Tarn-Nachrichten<br><small>Schickt ab und zu leere, verschlüsselte Umschläge an deine Kontakte. So sieht der Server nicht, wann du wirklich schreibst. Kostet etwas Datenvolumen.</small></span><input type="checkbox" role="switch" data-set="decoy"></label><label class="row"><span>Zufällige Sendeverzögerung<br><small>Wartet 0,3 bis 3 Sekunden, damit die Uhrzeit weniger verrät.</small></span><input type="checkbox" role="switch" data-set="jitter"></label><label class="row"><span>Lesebestätigungen senden<br><small>Aus: Andere sehen nicht, wann du gelesen hast.</small></span><input type="checkbox" role="switch" data-set="readReceipts"></label></div>
-<button class="row nav" type="button" data-open="meta"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Was der Server sieht<br><small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<h2>Schlüsselprüfung</h2><div class="group">
+<label class="row"><span>Prüf-Links gültig für<button type="button" class="i" aria-label="Mehr dazu">i</button><small class="more" hidden>Ein Prüf-Link funktioniert genau einmal. Wird er nicht geöffnet, löscht der Server ihn nach dieser Zeit. Kürzer ist sicherer.</small><small>Danach muss ein neuer her.</small></span><select data-sel="vlinkHours" aria-label="Prüf-Links gültig für"><option value="1">1 Stunde</option><option value="24">1 Tag</option><option value="168">7 Tage</option></select></label>
+</div>
+<h2>Auf diesem Gerät</h2><div class="group">
+<label class="row"><span>Vorschau in der Chatliste<small>Aus: Nur der Zähler, kein Text.</small></span><input type="checkbox" role="switch" data-set="preview"></label>
+<label class="row"><span>Beim Wechsel verdecken<button type="button" class="i" aria-label="Mehr dazu">i</button><small class="more" hidden>Legt eine Abdeckung über die App, sobald du wechselst. Wie gut das klappt, hängt vom Handy ab.</small><small>Inhalt in der App-Übersicht verstecken.</small></span><input type="checkbox" role="switch" data-set="cover"></label>
+</div>
+<h2>Gegen Mitleser am Server</h2><div class="group">
+<label class="row"><span>Tarn-Nachrichten<button type="button" class="i" aria-label="Mehr dazu">i</button><small class="more" hidden>Schickt ab und zu leere, verschlüsselte Umschläge an deine Kontakte. Dann sieht der Server nicht mehr, welche Post echt ist. Kostet etwas Datenvolumen.</small><small>Versteckt, wann du wirklich schreibst.</small></span><input type="checkbox" role="switch" data-set="decoy"></label>
+<label class="row"><span>Zufällige Sendeverzögerung<button type="button" class="i" aria-label="Mehr dazu">i</button><small class="more" hidden>Wartet vor dem Senden 0,3 bis 3 Sekunden. So lässt sich schwerer über die Uhrzeit raten, wer wem schreibt.</small><small>Die Uhrzeit verrät weniger.</small></span><input type="checkbox" role="switch" data-set="jitter"></label>
+<button class="row nav" type="button" data-open="meta"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+</div>
 <h2>Blockierte Kontakte</h2>
 <div id="blockedlist" class="group"></div>
 </div>
@@ -272,24 +330,28 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 </div>
 <div data-page="security" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Sicherheit</h1>
 <div class="group">
-<label class="row"><span>Automatisch sperren<br><small>Nach dem Verlassen der App.</small></span><select data-sel="lockAfter"><option value="0">Sofort</option><option value="60">Nach 1 Min</option><option value="300">Nach 5 Min</option><option value="900">Nach 15 Min</option><option value="-1">Nie</option></select></label>
+<label class="row"><span>Automatisch sperren<small>Nach dem Verlassen der App.</small></span><select data-sel="lockAfter" aria-label="Automatisch sperren"><option value="0">Sofort</option><option value="60">Nach 1 Min</option><option value="300">Nach 5 Min</option><option value="900">Nach 15 Min</option><option value="-1">Nie</option></select></label>
 </div>
 <h2>Entsperren mit</h2>
 <div class="group">
-<label class="row"><span>Art<br><small>Passwort, eigenes Ziffernfeld oder getarnt als Rechner.</small></span><select id="qmode"><option value="pw">Passwort</option><option value="pin">PIN-Feld</option><option value="calc">Rechner (Tarnung)</option></select></label>
-<label class="row"><span>Ziffern mischen<br><small>PIN-Feld jedes Mal in neuer Reihenfolge.</small></span><input type="checkbox" role="switch" data-set="pinShuffle"></label>
+<label class="row"><span>Art<button type="button" class="i" aria-label="Mehr dazu">i</button><small class="more" hidden>Beim Rechner tippst du deine geheime Rechnung und dann „=“. Langes Drücken auf „C“ zeigt das Passwort-Feld. PIN und Rechnung sind bequemer, aber schwächer als das Passwort, wenn jemand das Handy klaut.</small><small>Passwort, PIN oder getarnt als Rechner.</small></span><select id="qmode"><option value="pw">Passwort</option><option value="pin">PIN-Feld</option><option value="calc">Rechner (Tarnung)</option></select></label>
+<label class="row"><span>Ziffern mischen<small>PIN-Feld jedes Mal in neuer Reihenfolge.</small></span><input type="checkbox" role="switch" data-set="pinShuffle"></label>
 </div>
 <form id="qform" class="col" hidden><p id="qhelp"></p><input id="qpw" type="password" placeholder="Dein Passwort" required autocomplete="current-password"><input id="q1" type="password" required autocomplete="off"><input id="q2" type="password" required autocomplete="off"><button class="main">Speichern</button></form>
 <p id="qdone" role="status"></p>
-<p>Dein Passwort änderst du unter Profil und Konto, ganz oben. Es funktioniert immer weiter, auch mit PIN oder Rechner.</p>
+<p>Dein Passwort änderst du unter Profil und Konto. Es funktioniert immer weiter, auch mit PIN oder Rechner.</p>
+<h2>Deine ID</h2><div class="group">
+<label class="row"><span>Löschen, wenn unbenutzt<button type="button" class="i" aria-label="Mehr dazu">i</button><small class="more" hidden>Öffnest du die App so lange nicht, löscht der Server deine ID, deine Schlüssel und alle wartenden Nachrichten. Deine Kontakte können dir dann nicht mehr schreiben. Dafür merkt sich der Server nur den Tag deiner letzten Nutzung, keine Uhrzeit.</small><small>Wenn du die App so lange nicht öffnest.</small></span><select data-sel="idleDays" aria-label="ID löschen, wenn unbenutzt"><option value="0">Nie</option><option value="7">1 Woche</option><option value="30">1 Monat</option><option value="90">3 Monate</option><option value="180">6 Monate</option></select></label>
+</div>
+<p id="idlenote" role="status"></p>
 </div>
 <div data-page="notify" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Mitteilungen</h1>
 <div class="group">
-<label class="row"><span>Benachrichtigungen<br><small>Meldet nur „Neue Nachricht“, ohne Inhalt und Absender.</small></span><input type="checkbox" role="switch" id="push"></label>
-<label class="row"><span>Ton in der App<br><small>Kurzer Ton bei neuen Nachrichten.</small></span><input type="checkbox" role="switch" data-set="sound"></label>
-<label class="row"><span>Vibrieren<br><small>Nur auf Geräten, die das unterstützen.</small></span><input type="checkbox" role="switch" data-set="vibrate"></label>
-<label class="row"><span>Ruhezeit<br><small>Kein Ton und kein Vibrieren in dieser Zeit.</small></span><select data-sel="quiet"><option value="off">Aus</option><option value="22-7">22 bis 7 Uhr</option><option value="23-8">23 bis 8 Uhr</option><option value="0-24">Immer</option></select></label>
-<label class="row"><span>Ton<br><small>Klang bei neuen Nachrichten.</small></span><select data-sel="tone"><option value="ping">Ping</option><option value="double">Doppel</option><option value="low">Tief</option></select></label>
+<label class="row"><span>Benachrichtigungen<small>Meldet nur „Neue Nachricht“, ohne Inhalt und Absender.</small></span><input type="checkbox" role="switch" id="push"></label>
+<label class="row"><span>Ton in der App<small>Kurzer Ton bei neuen Nachrichten.</small></span><input type="checkbox" role="switch" data-set="sound"></label>
+<label class="row"><span>Vibrieren<small>Nur auf Geräten, die das unterstützen.</small></span><input type="checkbox" role="switch" data-set="vibrate"></label>
+<label class="row"><span>Ruhezeit<small>Kein Ton und kein Vibrieren in dieser Zeit.</small></span><select data-sel="quiet"><option value="off">Aus</option><option value="22-7">22 bis 7 Uhr</option><option value="23-8">23 bis 8 Uhr</option><option value="0-24">Immer</option></select></label>
+<label class="row"><span>Ton<small>Klang bei neuen Nachrichten.</small></span><select data-sel="tone"><option value="ping">Ping</option><option value="double">Doppel</option><option value="low">Tief</option></select></label>
 </div>
 <h2>Klappt es nicht?</h2>
 <p>Der Test prüft Schritt für Schritt, woran es hängt, und schickt dir eine Probe-Benachrichtigung.</p>
@@ -298,27 +360,28 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 </div>
 <div data-page="chats" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Chats</h1>
 <div class="group">
-<label class="row"><span>Selbstlöschen als Standard<br><small>Für Chats ohne eigene Wahl.</small></span><select data-sel="defTtl"><option value="0">Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></label>
-<label class="row"><span>Fotoqualität<br><small>Klein spart Daten.</small></span><select data-sel="photoSize"><option value="1280">Normal</option><option value="800">Klein</option></select></label>
-<label class="row"><span>Stimme verstellen<br><small>Für deine Sprachnachrichten.</small></span><input type="checkbox" role="switch" data-set="disguise"></label>
-<label class="row"><span>Senden-Knopf bei Enter<br><small>Auf der Tastatur schickt Enter die Nachricht ab.</small></span><input type="checkbox" role="switch" data-set="enterSend"></label>
-<label class="row"><span>Verlauf automatisch löschen<br><small>Ältere Nachrichten auf diesem Gerät entfernen.</small></span><select data-sel="keepDays"><option value="0">Nie</option><option value="1">Nach 1 Tag</option><option value="7">Nach 7 Tagen</option><option value="30">Nach 30 Tagen</option><option value="90">Nach 90 Tagen</option></select></label>
+<label class="row"><span>Selbstlöschen als Standard<small>Für Chats ohne eigene Wahl.</small></span><select data-sel="defTtl"><option value="0">Aus</option><option value="10">10 Sek</option><option value="60">1 Min</option><option value="300">5 Min</option><option value="3600">1 Std</option><option value="86400">1 Tag</option></select></label>
+<label class="row"><span>Fotoqualität<small>Klein spart Daten.</small></span><select data-sel="photoSize"><option value="1280">Normal</option><option value="800">Klein</option></select></label>
+<label class="row"><span>Stimme verstellen<small>Für deine Sprachnachrichten.</small></span><input type="checkbox" role="switch" data-set="disguise"></label>
+<label class="row"><span>Senden-Knopf bei Enter<small>Auf der Tastatur schickt Enter die Nachricht ab.</small></span><input type="checkbox" role="switch" data-set="enterSend"></label>
+<label class="row"><span>Verlauf automatisch löschen<small>Ältere Nachrichten auf diesem Gerät entfernen.</small></span><select data-sel="keepDays"><option value="0">Nie</option><option value="1">Nach 1 Tag</option><option value="7">Nach 7 Tagen</option><option value="30">Nach 30 Tagen</option><option value="90">Nach 90 Tagen</option></select></label>
 </div>
 </div>
 <div data-page="look" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Darstellung</h1>
 <div class="group">
-<label class="row"><span>Farbe<br><small>Knöpfe und deine Nachrichten.</small></span><select data-sel="accent"><option value="green">Grün</option><option value="blue">Blau</option><option value="violet">Lila</option><option value="orange">Orange</option></select></label>
-<label class="row"><span>Schriftgröße<br><small>Für die ganze App.</small></span><select data-sel="font"><option value="90">Klein</option><option value="100">Normal</option><option value="115">Groß</option><option value="130">Sehr groß</option></select></label>
-<label class="row"><span>Chat-Hintergrund<br><small>Muster im Chat.</small></span><input type="checkbox" role="switch" data-set="wallpaper"></label>
-<label class="row"><span>Profilbilder anzeigen<br><small>Aus: nur Buchstaben in den Kreisen.</small></span><input type="checkbox" role="switch" data-set="showPics"></label>
-<label class="row"><span>Blasenform<br><small>Form der Nachrichten.</small></span><select data-sel="bubble"><option value="round">Rund</option><option value="square">Eckig</option></select></label>
-<label class="row"><span>Kompakte Liste<br><small>Kleinere Einträge in Chats und Kontakten.</small></span><input type="checkbox" role="switch" data-set="compact"></label>
+<label class="row"><span>Design<small>Hell, dunkel oder wie dein Handy.</small></span><select data-sel="theme" aria-label="Design"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="auto">Wie das Gerät</option></select></label>
+<label class="row"><span>Farbe<small>Knöpfe und deine Nachrichten.</small></span><select data-sel="accent"><option value="green">Grün</option><option value="blue">Blau</option><option value="violet">Lila</option><option value="orange">Orange</option></select></label>
+<label class="row"><span>Schriftgröße<small>Für die ganze App.</small></span><select data-sel="font"><option value="90">Klein</option><option value="100">Normal</option><option value="115">Groß</option><option value="130">Sehr groß</option></select></label>
+<label class="row"><span>Chat-Hintergrund<small>Muster im Chat.</small></span><input type="checkbox" role="switch" data-set="wallpaper"></label>
+<label class="row"><span>Profilbilder anzeigen<small>Aus: nur Buchstaben in den Kreisen.</small></span><input type="checkbox" role="switch" data-set="showPics"></label>
+<label class="row"><span>Blasenform<small>Form der Nachrichten.</small></span><select data-sel="bubble"><option value="round">Rund</option><option value="square">Eckig</option></select></label>
+<label class="row"><span>Kompakte Liste<small>Kleinere Einträge in Chats und Kontakten.</small></span><input type="checkbox" role="switch" data-set="compact"></label>
 </div>
 </div>
 <div data-page="data" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Daten und Speicher</h1>
 <div class="group">
-<div class="row"><span>Nachrichten auf diesem Gerät<br><small>Verschlüsselt mit deinem Passwort gespeichert</small></span><b id="msgcount">…</b></div>
-<div class="row"><span>Kontakte<br><small>Davon blockiert: <span id="blockcount">0</span></small></span><b id="contactcount">…</b></div>
+<div class="row"><span>Nachrichten auf diesem Gerät<small>Verschlüsselt mit deinem Passwort gespeichert</small></span><b id="msgcount">…</b></div>
+<div class="row"><span>Kontakte<small>Davon blockiert: <span id="blockcount">0</span></small></span><b id="contactcount">…</b></div>
 </div>
 <p>Es gibt kein Backup auf dem Server. Wenn du das Handy verlierst, sind die Chats weg.</p>
 <div class="group acts"><button id="clearall" type="button">Alle Chats auf diesem Gerät leeren</button></div>
@@ -326,7 +389,7 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 </div>
 <div data-page="report" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Fehler melden</h1>
 <p>Beschreib kurz, was nicht geklappt hat. Die Meldung geht <b>unverschlüsselt</b> an den Entwickler, also bitte keine privaten Nachrichten oder Passwörter hineinschreiben.</p>
-<form id="reportform" class="col"><textarea id="reporttext" maxlength="2000" minlength="3" required placeholder="Was ist passiert?"></textarea><label class="row"><span>Technische Infos mitsenden<br><small>App-Version und Browser, keine Chats.</small></span><input type="checkbox" role="switch" id="reportinfo" checked></label><button class="main">Meldung senden</button></form>
+<form id="reportform" class="col"><textarea id="reporttext" maxlength="2000" minlength="3" required placeholder="Was ist passiert?"></textarea><label class="row"><span>Technische Infos mitsenden<small>App-Version und Browser, keine Chats.</small></span><input type="checkbox" role="switch" id="reportinfo" checked></label><button class="main">Meldung senden</button></form>
 <p id="reportdone" role="status"></p>
 </div>
 <div data-page="legal" hidden class="legal"><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Rechtliches</h1>
@@ -357,6 +420,8 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 <p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß den Zeichensalat.</p>
 <h2>Neuer Schlüssel für jede Nachricht</h2>
 <p>Jede Nachricht wird mit einem eigenen Schlüssel verschlüsselt, der danach weggeworfen wird (Double Ratchet, das Verfahren hinter Signal). Selbst wenn jemand einen Schlüssel stiehlt, kann er damit keine älteren Nachrichten lesen. Dafür nutzt die App die Bibliothek vodozemac. Nachrichten mit eigenem Schlüssel zeigen ein 🔑.</p>
+<h2>Neu in Version 33</h2>
+<ul class="group whatsnew"><li><b>Prüf-Link:</b> Schlüssel prüfen mit einem Tipp. Dein Kontakt öffnet den Link, und ihr seid beide geprüft.</li><li>Einstellungen neu sortiert, mit kurzen Infos hinter dem „i“.</li><li>Heller Modus unter Darstellung.</li><li>ID löschen, wenn sie lange unbenutzt ist (Sicherheit).</li></ul>
 <h2>Gut zu wissen</h2>
 <p>Die App ist eine Testversion und noch nicht von Fachleuten geprüft. Der Server sieht nicht, wer schreibt: Er kennt nur den Briefkasten des Empfängers. Mehr dazu unter Privatsphäre → Was der Server sieht.</p>
 </div>
@@ -380,11 +445,16 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 <div id="nickbox" class="group pad"><input id="nick" placeholder="Nur bei dir sichtbar" maxlength="30" autocomplete="off"><button id="nicksave" type="button">Speichern</button></div>
 <h2 id="safetyh">Schlüssel prüfen</h2>
 <div class="group pad" id="vbox"><p id="vstate"></p>
-<small>1. Deinen Prüfcode kopieren und in eine Einmal-Notiz einfügen (z. B. GhostNots.pro oder OneTimeSecret).<br>2. Den Notiz-Link auf einem anderen Weg schicken: SMS, E-Mail oder persönlich.<br>3. Der Kontakt macht dasselbe. Seinen Code fügst du unten ein.</small>
-<small style="margin-top:10px">Dein Prüfcode für diesen Kontakt (verdeckt, damit ihn niemand abliest)</small><code id="mycode" class="hidecode"></code>
+<ol class="steps" id="vsteps"><li>Tippe auf <b>Prüf-Link schicken</b>.</li><li>Schick ihn auf einem <b>anderen Weg</b>: SMS, WhatsApp, E-Mail oder persönlich. Nicht hier im Chat.</li><li>Dein Kontakt öffnet ihn einmal. Passt alles, seid ihr <b>beide</b> geprüft.</li></ol>
+<button id="vlink" type="button" class="main wide"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Prüf-Link schicken</span></button>
+<p id="vlstate" hidden></p><button id="vlcopy" type="button" class="wide" hidden>Link noch mal kopieren</button>
+<form id="vform"><input id="vcode" type="password" placeholder="Prüf-Link vom Kontakt einfügen" autocomplete="off"><button class="main">Prüfen</button></form>
+<details id="vmanual"><summary>Ohne Link prüfen (Code von Hand)</summary>
+<small>1. Deinen Prüfcode kopieren und in eine Einmal-Notiz einfügen (z. B. GhostNots.pro oder OneTimeSecret).<br>2. Den Notiz-Link auf einem anderen Weg schicken.<br>3. Der Kontakt macht dasselbe. Seinen Code fügst du oben ins Feld ein.</small>
+<small style="margin-top:10px">Dein Prüfcode für diesen Kontakt (verdeckt)</small><code id="mycode" class="hidecode"></code>
 <button id="copycode" type="button" class="wide">Prüfcode kopieren</button>
 <div class="links"><a href="https://ghostnots.pro/" target="_blank" rel="noopener noreferrer">GhostNots.pro öffnen</a><a href="https://onetimesecret.com/" target="_blank" rel="noopener noreferrer">OneTimeSecret öffnen</a></div>
-<form id="vform"><input id="vcode" type="password" placeholder="Prüfcode des Kontakts einfügen" autocomplete="off" autocapitalize="characters"><button class="main">Prüfen</button></form>
+</details>
 <button id="unverify" type="button" class="wide" hidden>Prüfung zurücknehmen</button>
 <span id="safety" hidden></span></div>
 <div id="commonbox" hidden><h2>Gemeinsame Gruppen</h2><div id="common" class="group"></div></div>
@@ -417,7 +487,7 @@ textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:var(-
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version">Version 32</p>
+<p style="text-align:center;font-size:.75rem" id="version">Version 33</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
 <p id="msginfo"></p>
@@ -1328,7 +1398,7 @@ async function enter(secret){
   if(!me.v29){me.verified={};me.v29=true;save()}
   for(const i of ["pin","pin1","pin2"])$(i).value="";pinBuf="";
   keysUp().catch(err=>fail(new Error("Schlüssel konnten nicht hochgeladen werden: "+err.message)));
-  home();cleanOld().catch(()=>{});
+  home();cleanOld().catch(()=>{});touch();vlStart();
 }
 function keepAcct(){me.olm=acct.pickle(PK);save()}
 function keep(id){me.sess={...me.sess,[id]:sess[id].slice(0,5).map(s=>s.pickle(PK))};keepAcct()}
@@ -1532,11 +1602,25 @@ function notice(key,m,r){
   if(m.id<=((me.seenMax||{})[key]||0))return false;
   me.unread={...me.unread,[key]:((me.unread||{})[key]||0)+1};previews[key]=preview(r);return true;
 }
-const DEFAULTS={decoy:false,jitter:false,tone:"ping",keepDays:"0",bubble:"round",compact:false,readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
+const DEFAULTS={theme:"dark",vlinkHours:"24",idleDays:"180",decoy:false,jitter:false,tone:"ping",keepDays:"0",bubble:"round",compact:false,readReceipts:true,requireVerify:false,quiet:"off",enterSend:true,showPics:true,preview:true,disguise:true,blockUnknown:false,wallpaper:true,cover:false,sound:true,vibrate:true,defTtl:"0",photoSize:"1280",accent:"green",font:"100"};
 const setting=key=>key==="lockAfter"?me.lockAfter??(me.autolock===false?"-1":"0"):me[key]??DEFAULTS[key];
-function look(){const r=document.documentElement;r.dataset.accent=setting("accent");r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
+const darkMQ=matchMedia("(prefers-color-scheme: light)");darkMQ.addEventListener?.("change",()=>{if(me)look()});
+function look(){const r=document.documentElement,t=setting("theme"),th=t==="auto"?(darkMQ.matches?"light":"dark"):t;r.dataset.theme=th;const tc=document.querySelector("meta[name=theme-color]");if(tc)tc.content=th==="light"?"#f2f4f5":"#000000";r.dataset.accent=setting("accent");r.dataset.bubble=setting("bubble");r.dataset.compact=setting("compact");r.style.fontSize=setting("font")+"%"}
+function optText(sel,val){const o=document.querySelector('[data-sel="'+sel+'"] option[value="'+val+'"]');return o?o.textContent:""}
+function mainSummary(){
+  const ids=Object.keys(me.contacts||{}).filter(id=>!(me.blocked||{})[id]),ok=ids.filter(id=>(me.verified||{})[id]).length;
+  const sv=$("sumverify");sv.hidden=!ids.length;sv.className="pill2 "+(ok===ids.length?"good":"warn");sv.textContent=ok+" von "+ids.length+" Kontakten geprüft";
+  const la=String(setting("lockAfter"));$("sumlock").textContent=la==="-1"?"Sperre aus":la==="0"?"Sperrt sofort":"Sperrt "+optText("lockAfter",la).replace("Nach","nach");
+  $("sumlock").className="pill2 "+(la==="-1"?"warn":"");
+  const q=(me.q&&me.q.mode)||"pw";
+  $("subsecurity").textContent=(q==="pin"?"PIN":q==="calc"?"Rechner-Tarnung":"Passwort")+" · "+(String(setting("idleDays"))==="0"?"ID bleibt":"ID weg nach "+({"7":"1 Woche","30":"1 Monat","90":"3 Monaten","180":"6 Monaten"}[String(setting("idleDays"))]||""));
+  $("subprivacy").textContent=(setting("blockUnknown")?"Nur Kontakte":"Alle mit deiner ID")+" · "+(setting("decoy")?"Tarnung an":"Tarnung aus");
+  $("subnotify").textContent=(me.push?"Benachrichtigungen an":"Benachrichtigungen aus")+(setting("quiet")!=="off"?" · Ruhezeit":"");
+  $("subchats").textContent="Selbstlöschen: "+(String(setting("defTtl"))==="0"?"aus":optText("defTtl",setting("defTtl")));
+  $("sublook").textContent=optText("theme",setting("theme"))+" · "+optText("accent",setting("accent"))+" · "+optText("font",setting("font"));
+}
 function page(name){
-  if(name==="main"){paint($("setavatar"),me.id);$("setname").textContent=(me.profile||{}).n||"Kein Name";$("setid").textContent=me.id}
+  if(name==="main"){paint($("setavatar"),me.id);$("setname").textContent=(me.profile||{}).n||"Kein Name";$("setid").textContent=me.id;mainSummary()}
   if(name==="account"){showProfile();$("profiledone").textContent="";newPic=null;$("copy").textContent="Kopieren"}
   if(name==="privacy")fillBlocked();
   if(name==="data")fillData();
@@ -1665,7 +1749,9 @@ function tab(name){
 for(const el of document.querySelectorAll(".logo"))el.src=document.querySelector("link[rel=apple-touch-icon]").href;
 for(const el of document.querySelectorAll("[data-go]"))el.onclick=()=>tab(el.dataset.go);
 for(const x of document.querySelectorAll("[data-set]"))x.onchange=()=>{me[x.dataset.set]=x.checked;save();look();list()};
-for(const x of document.querySelectorAll("[data-sel]"))x.onchange=()=>{me[x.dataset.sel]=x.value;save();look();list();if(x.dataset.sel==="keepDays")cleanOld().catch(()=>{})};
+for(const x of document.querySelectorAll("[data-sel]"))x.onchange=()=>{me[x.dataset.sel]=x.value;save();look();list();if(x.dataset.sel==="keepDays")cleanOld().catch(()=>{});if(x.dataset.sel==="idleDays")touch(true)};
+// Kleine Infos hinter dem "i" auf- und zuklappen.
+for(const b of document.querySelectorAll("button.i"))b.onclick=e=>{e.preventDefault();e.stopPropagation();const m=b.parentElement.querySelector(".more");m.hidden=!m.hidden;b.classList.toggle("on",!m.hidden)};
 for(const x of document.querySelectorAll("[data-open]"))x.onclick=()=>page(x.dataset.open);
 $("pwform").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";$("pwdone").textContent="";const button=e.submitter;button.disabled=true;
@@ -1700,7 +1786,9 @@ async function addContact(id){
 $("add").onsubmit=async e=>{
   e.preventDefault();$("error").textContent="";
   try{
-    const id=$("friend").value.trim().toUpperCase();
+    const raw=$("friend").value.trim();
+    if(VLINK.test(raw)){$("friend").value="";await useVLink(raw);return}
+    const id=raw.toUpperCase();
     if(!/^[A-Z0-9]{8}$/.test(id))throw new Error("Eine ID hat 8 Zeichen.");
     if(id===me.id)throw new Error("Das ist deine eigene ID.");
     await addContact(id);$("friend").value="";await chat(id);
@@ -1809,10 +1897,16 @@ $("vgo").onclick=async()=>{
   try{if(c.gid){await chat(c.missing[0])}info(true);$("safetyh").scrollIntoView({block:"start"})}catch(err){fail(err)}
 };
 function fillVerify(){
-  const c=open;if(!c||c.gid)return;const k=c.keys[c.id],ok=checked(c,c.id);
+  const c=open;if(!c||c.gid)return;const k=c.keys[c.id],ok=checked(c,c.id),name=who(c.id);
   $("vstate").textContent=!k?(c.keyErr||"Schlüssel nicht verfügbar."):ok?"✅ Geprüft. Ihr könnt sicher schreiben.":"⚠️ Noch nicht geprüft. Bis dahin kannst du nicht schreiben.";
   $("mycode").textContent=k?k.out.replace(/[A-Z0-9]/g,"•"):"–";$("safety").textContent=k?k.fp:"";
-  $("copycode").hidden=!k;$("vform").hidden=!k||ok;$("unverify").hidden=!ok;$("copycode").textContent="Prüfcode kopieren";
+  const wait=k&&!ok&&vlFor(c.id);
+  for(const x of ["vsteps","vlink","vform","vmanual"])$(x).hidden=!k||ok;
+  $("vlstate").hidden=$("vlcopy").hidden=!wait;
+  if(wait)$("vlstate").textContent="Link erstellt. Gültig bis "+new Date(wait[1].exp).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})+". Sobald "+name+" ihn öffnet, wird hier automatisch geprüft.";
+  $("vlink").querySelector("span").textContent=wait?"Neuen Prüf-Link schicken":"Prüf-Link schicken";
+  $("vcode").placeholder="Prüf-Link von "+name+" einfügen";
+  $("unverify").hidden=!ok;$("copycode").textContent="Prüfcode kopieren";
 }
 $("copycode").onclick=()=>{
   const c=open;if(!c||c.gid||!c.keys[c.id])return;
@@ -1821,6 +1915,7 @@ $("copycode").onclick=()=>{
 };
 $("vform").onsubmit=e=>{
   e.preventDefault();const c=open;if(!c||c.gid)return;const k=c.keys[c.id];if(!k)return;
+  if(VLINK.test($("vcode").value)){const v=$("vcode").value;$("vcode").value="";useVLink(v).catch(fail);return}
   const got=$("vcode").value.toUpperCase().replace(/[^A-Z0-9]/g,""),want=k.inn.replace(/-/g,""),own=k.out.replace(/-/g,"");
   if(!got.includes(want)){
     $("infonote").textContent=got.includes(own)?"Das ist dein eigener Prüfcode. Du brauchst den Code deines Kontakts.":"Der Code passt nicht. Vielleicht vertippt – oder jemand hängt sich dazwischen. Lass dir den Code noch mal schicken und schreib bis dahin nichts.";
@@ -1833,6 +1928,124 @@ $("unverify").onclick=()=>{
   const c=open;if(!c||c.gid)return;me.verified={...me.verified};delete me.verified[c.id];save();
   fillInfo();gate();$("peer").textContent=titleText(c.id);$("infonote").textContent="Prüfung zurückgenommen.";
 };
+
+// ---------- Prüf-Link (Version 33) ----------
+// Ein Einmal-Link ersetzt das Kopieren und Einfügen des Prüfcodes. Der Server bekommt nur
+// einen verschlüsselten Umschlag. Der Schlüssel dazu steht im Link hinter dem "#" und
+// wird nie an den Server geschickt. Wer den Link öffnet, vergleicht den Code darin mit dem
+// Code, den seine App erwartet. Passt er, stimmen die Schlüssel in BEIDE Richtungen. Dann
+// geht eine Bestätigung zurück, die nur mit dem Link-Schlüssel erstellt werden kann.
+const VOK="\u0000vok:";
+const VLINK=/(?:^|[#&?\s])v=([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/;
+const b64u=b=>b64(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u=x=>un64(x.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-x.length%4)%4));
+async function vlAes(k){return crypto.subtle.importKey("raw",unb64u(k),"AES-GCM",false,["encrypt","decrypt"])}
+async function vlProof(k,t,id){
+  const raw=await crypto.subtle.digest("SHA-256",new Uint8Array([...enc.encode("onemessage-vok-key|"),...unb64u(k)]));
+  const hk=await crypto.subtle.importKey("raw",raw,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC",hk,enc.encode("onemessage-vok|"+t+"|"+id)));
+}
+function vlTidy(){const now=Date.now(),x={};for(const [t,v] of Object.entries(me.vlinks||{}))if(v.exp+864e5>now)x[t]=v;me.vlinks=x}
+const vlFor=id=>Object.entries(me.vlinks||{}).find(([,v])=>v.id===id&&v.exp>Date.now());
+const vlUrl=(t,k)=>location.origin+location.pathname+"#v="+t+"."+k;
+let toastT=0;
+function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},7000)}
+$("toast").onclick=()=>{$("toast").hidden=true};
+async function makeVLink(c){
+  const k=c.keys[c.id];if(!k)throw new Error("Schlüssel nicht verfügbar.");
+  vlTidy();
+  // Ein offener alter Link für denselben Kontakt wird zurückgezogen.
+  for(const [t,v] of Object.entries(me.vlinks))if(v.id===c.id){api("verify_cancel",{...auth(),p_tok:t}).catch(()=>{});delete me.vlinks[t]}
+  const t=b64u(crypto.getRandomValues(new Uint8Array(16))),key=b64u(crypto.getRandomValues(new Uint8Array(32))),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode("onemessage-vlink|"+t)},await vlAes(key),
+    enc.encode(JSON.stringify({v:1,f:me.id,t:c.id,c:k.out}))));
+  const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);
+  const hours=Number(setting("vlinkHours"))||24;
+  await api("verify_put",{...auth(),p_tok:t,p_box:b64(all),p_hours:hours}).catch(e=>{
+    throw /verify_put/.test(e.message)&&/404/.test(e.message)?new Error("Prüf-Links sind auf dem Server noch nicht eingerichtet (version33.sql fehlt)."):e});
+  me.vlinks={...me.vlinks,[t]:{id:c.id,k:key,fp:k.fp,exp:Date.now()+hours*36e5}};save();
+  return vlUrl(t,key);
+}
+const vlText=name=>"Mein Prüf-Link für One Message"+(name?" ("+name+")":"")+". Öffne ihn einmal, dann sind unsere Schlüssel geprüft. Bitte nicht weiterleiten.";
+async function shareVLink(url){
+  const text=vlText((me.profile||{}).n);
+  if(navigator.share){
+    try{await navigator.share({title:"One Message Prüf-Link",text,url});return "geteilt"}
+    catch(e){if(e&&e.name==="AbortError")return "abgebrochen"}
+  }
+  await navigator.clipboard.writeText(text+"\n"+url);return "kopiert";
+}
+$("vlink").onclick=async()=>{
+  const c=open;if(!c||c.gid)return;const b=$("vlink");b.disabled=true;$("infonote").textContent="";$("error").textContent="";
+  try{
+    const how=await shareVLink(await makeVLink(c));fillVerify();
+    $("infonote").textContent=how==="kopiert"?"Link kopiert. Schick ihn per SMS, WhatsApp oder E-Mail, nicht hier im Chat.":how==="abgebrochen"?"Link erstellt, aber nicht geteilt. Tippe auf „Link noch mal kopieren“.":"";
+  }catch(err){fail(err)}
+  b.disabled=false;
+};
+$("vlcopy").onclick=async()=>{
+  const c=open,w=c&&vlFor(c.id);if(!w)return;
+  navigator.clipboard.writeText(vlText((me.profile||{}).n)+"\n"+vlUrl(w[0],w[1].k)).then(()=>{$("infonote").textContent="Link kopiert. Schick ihn auf einem anderen Weg als hier im Chat."},()=>{$("infonote").textContent="Kopieren ging nicht."});
+};
+// Einen Prüf-Link öffnen (aus der Adresszeile oder eingefügt).
+async function useVLink(str){
+  const m=VLINK.exec(str);if(!m)throw new Error("Das ist kein Prüf-Link.");
+  const [,t,key]=m;vlTidy();
+  if(me.vlinks[t])throw new Error("Das ist dein eigener Prüf-Link. Schick ihn deinem Kontakt per SMS, WhatsApp oder E-Mail.");
+  const box=await api("verify_take",{p_tok:t}).catch(e=>{throw /verify_take/.test(e.message)&&/404/.test(e.message)?new Error("Prüf-Links sind auf dem Server noch nicht eingerichtet (version33.sql fehlt)."):e});
+  if(!box)throw new Error("Dieser Prüf-Link ist abgelaufen oder wurde schon geöffnet. Lass dir einen neuen schicken. Hast du ihn nicht selbst geöffnet, hat ihn vielleicht jemand abgefangen.");
+  let p=null;
+  try{const all=un64(box);p=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:all.slice(0,12),additionalData:enc.encode("onemessage-vlink|"+t)},await vlAes(key),all.slice(12))))}catch{}
+  if(!p||p.v!==1||!/^[A-Z0-9]{8}$/.test(p.f)||typeof p.c!=="string")throw new Error("Der Prüf-Link ist beschädigt. Lass dir einen neuen schicken.");
+  if(p.f===me.id)throw new Error("Das ist dein eigener Prüf-Link.");
+  if(p.t!==me.id)throw new Error("Dieser Prüf-Link ist für eine andere ID ("+p.t+"), nicht für dich.");
+  if((me.blocked||{})[p.f])throw new Error("Du hast "+who(p.f)+" blockiert. Heb die Blockierung zuerst auf.");
+  await addContact(p.f);
+  const peer=await pair(p.f),k=await keyInfo(p.f,peer.sid);
+  if(p.c!==k.inn){
+    await chat(p.f);info(true);
+    $("infonote").textContent="⚠️ Achtung: Die Schlüssel passen NICHT zusammen. Jemand könnte sich dazwischenhängen. Schreib nichts Vertrauliches und sprich persönlich oder am Telefon mit "+who(p.f)+".";
+    $("safetyh").scrollIntoView({block:"start"});return;
+  }
+  me.verified={...me.verified,[p.f]:k.fp};if((me.pending||{})[p.f])accept(p.f);markChat(p.f);save();
+  let sent=true;
+  try{await send(peer,VOK+JSON.stringify({t,p:await vlProof(key,t,me.id)}),true)}catch{sent=false}
+  await chat(p.f);
+  toast(sent?"Geprüft ✅ "+who(p.f)+" bekommt automatisch Bescheid. Ihr könnt jetzt sicher schreiben.":"Geprüft ✅ Die Bestätigung an "+who(p.f)+" ging nicht raus. Schick deinen eigenen Prüf-Link zurück.");
+}
+// Bestätigung vom Kontakt: Er hat meinen Link geöffnet und die Schlüssel passten.
+async function vokIn(f,x){
+  vlTidy();const rec=me.vlinks[x.t];if(!rec||rec.id!==f)return false;
+  if(await vlProof(rec.k,x.t,f)!==x.p)return false;
+  const k=await keyInfo(f,await serverId(f));
+  delete me.vlinks[x.t];
+  if(k.fp!==rec.fp){save();return false}
+  me.verified={...me.verified,[f]:k.fp};save();
+  if(open&&open.id===f&&open.keys){open.keys[f]=k;gate();$("peer").textContent=titleText(f);$("peersub").textContent="Geprüft · Tippen für Profil";if(!$("info").hidden)fillInfo()}
+  toast(who(f)+" hat deinen Prüf-Link geöffnet. Ihr seid gegenseitig geprüft ✅");
+  return true;
+}
+// Prüf-Link aus der Adresszeile: erst merken, nach dem Entsperren abarbeiten.
+function vlStart(){
+  let v=null;try{v=sessionStorage.getItem("om-v");sessionStorage.removeItem("om-v")}catch{}
+  $("vlhint").hidden=true;
+  if(v)useVLink(v).catch(fail);
+}
+function vlCatch(){
+  const m=VLINK.exec(location.hash);if(!m)return false;
+  history.replaceState(null,"",location.pathname+location.search);
+  try{sessionStorage.setItem("om-v","#v="+m[1]+"."+m[2])}catch{}
+  return true;
+}
+window.addEventListener("hashchange",()=>{if(vlCatch()&&priv)vlStart()});
+$("vlhintcopy").onclick=()=>{let v="";try{v=sessionStorage.getItem("om-v")||""}catch{}
+  navigator.clipboard.writeText(location.origin+location.pathname+v).then(()=>{$("vlhintcopy").textContent="Kopiert ✓"},()=>{})};
+// Einmal am Tag: "heute benutzt" und die Frist fürs automatische Löschen melden.
+function touch(force){
+  const d=new Date().toISOString().slice(0,10);if(!force&&me.touched===d)return;
+  api("touch",{...auth(),p_days:Number(setting("idleDays"))||0}).then(()=>{me.touched=d;save();if(force)$("idlenote").textContent="Gespeichert."})
+    .catch(e=>{if(force)$("idlenote").textContent=/404/.test(e.message)?"Auf dem Server noch nicht eingerichtet (version33.sql fehlt).":e.message});
+}
 $("back").onclick=()=>{if(!$("info").hidden)return info(false);$("replybar").hidden=true;closeSheet();home();if(recorder)recorder.stop()};
 $("ttl").onchange=()=>{if(open){me.ttl={...me.ttl,[open.id]:$("ttl").value};save();ttlBadge()}};
 function showProfile(){paint($("myavatar"),me.id);$("myname").value=(me.profile||{}).n||"";$("picdel").hidden=!(me.profile||{}).p}
@@ -2204,7 +2417,7 @@ function parse(text){
     try{group=JSON.parse(text.slice(GROUP.length,end))}catch{return null}
     text=text.slice(end+1);
   }
-  let reply=null,react=null,rcpt=null,del=null;
+  let reply=null,react=null,rcpt=null,del=null,vok=null;
   const ids=x=>Array.isArray(x)?x.filter(v=>typeof v==="string"&&v.length<40).slice(0,200):null;
   if(text.startsWith(REPLY)){
     const end=text.indexOf("\n");
@@ -2219,13 +2432,16 @@ function parse(text){
   }else if(text.startsWith(DEL)){
     try{del=ids(JSON.parse(text.slice(DEL.length)))}catch{}
     if(!del)return null;
+  }else if(text.startsWith(VOK)){
+    try{const x=JSON.parse(text.slice(VOK.length));if(/^[A-Za-z0-9_-]{22}$/.test(x.t)&&/^[A-Za-z0-9_-]{43}$/.test(x.p))vok={t:x.t,p:x.p}}catch{}
+    if(!vok||group)return null;
   }
   let profile=null;
   if(!group&&text.startsWith(PROFILE)){
     try{const x=JSON.parse(text.slice(PROFILE.length));profile={n:typeof x.n==="string"?cleanName(x.n):"",
       p:typeof x.p==="string"&&x.p.length<80000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.p)?x.p:""}}catch{return null}
   }
-  return {text,ttl,group,from,u,s,profile,reply,react,rcpt,del};
+  return {text,ttl,group,from,u,s,profile,reply,react,rcpt,del,vok};
 }
 const REPLY="\u0000reply:",REACT="\u0000react:",RCPT="\u0000rcpt:",DEL="\u0000del:",EMOJI=["👍","❤️","😂","😮","😢","🙏"];
 const PROFILE="\u0000profile:";
@@ -2304,6 +2520,7 @@ function seenBefore(f,r){
   next[k]=now;me.seen=next;save();return false;
 }
 async function handle(f,r,addRc){
+  if(r.vok)return vokIn(f,r.vok);
   if(r.profile)return learnProfile(f,r.profile);
   if(r.rcpt){
     let ch=false;
@@ -2523,7 +2740,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 if(!window.crypto||!crypto.subtle)fail(new Error("Bitte über den https-Link öffnen."));
-else{me=load();if(me)look();show(me?"lock":"intro");if(me)lockView()}
+else{const vl=vlCatch();me=load();if(me)look();show(me?"lock":"intro");if(me)lockView();else if(vl)$("vlhint").hidden=false}
 </script>
 </body>
 </html>
