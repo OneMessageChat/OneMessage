@@ -1216,6 +1216,52 @@ html[data-theme=light] #toast,html[data-theme=light] .cfbox,html[data-theme=ligh
 /* Knöpfe und Pillen: flach, keine Leucht-Ränder */
 .segs button[aria-pressed=true],#fab,.main,.pillbtn,#vbar button{filter:none!important}
 #text:focus,input:focus,textarea:focus{outline:none!important;border-color:color-mix(in srgb,var(--accent) 60%,var(--line))!important}
+
+/* ---------- Version 1.7: Nachrichten-Menü ---------- */
+/* Leuchten wirklich überall aus (stärker als alle alten Regeln) */
+html :is(#_x,*),html :is(#_x,*)::before,html :is(#_x,*)::after{box-shadow:none!important;text-shadow:none!important}
+/* Feine Ringe um Profilbilder bleiben, ohne Schein */
+html body :is(#_y,#info .profile .avatar.big.okring){box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--accent)!important}
+html body :is(#_y,.mehero2 .avatar.big,#info .profile .avatar.big):not(.okring){box-shadow:0 0 0 1px var(--line)!important}
+html body :is(#_y,#pbadge,#mypic .edit){box-shadow:0 0 0 4px var(--bg)!important}
+/* Schwebende Fenster: dezenter neutraler Schatten */
+html body :is(#_y,#toast,.cfbox,#pksheet,#qrbox>*){box-shadow:0 10px 30px rgba(0,0,0,.45)!important}
+html[data-theme=light] body :is(#_y,#toast,.cfbox,#pksheet,#qrbox>*){box-shadow:0 8px 24px rgba(0,0,0,.12)!important}
+#sheet{padding:10px 14px calc(12px + env(safe-area-inset-bottom))!important;max-height:86vh;overflow:auto}
+#sheet #reacts{margin:0 0 10px}
+#sheet .mgrp{display:flex;flex-direction:column;border-radius:14px!important;overflow:hidden;margin:0 0 10px;padding:0!important;background:var(--card2)!important}
+#sheet .mgrp[hidden],#sheet .mgrp button[hidden]{display:none!important}
+#sheet .mgrp button{display:flex!important;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 16px!important;margin:0!important;border:0;border-radius:0!important;background:none!important;color:var(--text)!important;font:500 1rem/1.2 system-ui,-apple-system,sans-serif;text-align:left}
+#sheet .mgrp button+button{border-top:1px solid var(--line)!important}
+#sheet .mgrp button:active{background:color-mix(in srgb,var(--text) 8%,transparent)!important}
+#sheet .mgrp button>span{flex:1}
+#sheet .mgrp button>.ic{width:20px;height:20px;color:var(--muted)}
+#sheet .mgrp button.dz,#sheet .mgrp button.dz .ic{color:#ff453a!important}
+#sheet .mgrp .mrow b{font-weight:400;color:var(--muted);font-size:.92rem;white-space:nowrap}
+#sheet .mgrp .mrow .chev{width:16px;height:16px;color:var(--muted);opacity:.7}
+#mcodev{font:500 .88rem ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:.04em}
+#msub header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:0 0 12px}
+#msub header b{text-align:center;font-size:1.02rem;font-weight:650}
+#msubback{width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center;padding:0;color:var(--text)}
+#msubback .ic{width:18px;height:18px}
+#msub #msginfo{display:block;padding:0;margin:0;text-align:left}
+#msub .mpage-status{background:var(--card2);border-radius:14px;padding:8px 16px!important}
+#msginfo .mhero{display:flex;gap:14px;align-items:flex-start;padding:4px 2px 14px}
+#msginfo .mhero .mico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--card2);display:grid;place-items:center;color:var(--accent)}
+#msginfo .mhero .mico .ic{width:22px;height:22px}
+#msginfo .mhero b{display:block;font-size:1rem;margin:2px 0 4px}
+#msginfo .mhero p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.4}
+#msginfo .mkvs{background:var(--card2)!important;border-radius:14px;overflow:hidden;padding:0!important}
+#msginfo .mkv{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px}
+#msginfo .mkv+.mkv{border-top:1px solid var(--line)}
+#msginfo .mkv span{flex:1;font-size:.95rem}
+#msginfo .mkv b{font-weight:500;font-size:.92rem;color:var(--muted);text-align:right}
+#msginfo .mkv b.good{color:var(--accent)}#msginfo .mkv b.bad{color:#ff9f0a}
+#msginfo .mnote{color:var(--muted);font-size:.84rem;line-height:1.45;margin:12px 4px 0}
+#msginfo .mbig{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:var(--card2);border-radius:14px;padding:18px}
+#msginfo .mbig span{text-align:center;font:700 1.5rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
+#msginfo .mcopy{margin:14px auto 0;display:flex}
+#sheet #delcancel{margin-top:2px!important}
 </style>
 </head>
 <body>
@@ -1315,7 +1361,7 @@ html[data-theme=light] #toast,html[data-theme=light] .cfbox,html[data-theme=ligh
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 1.6.1<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.7<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero2"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden><h1 id="mename"></h1><button id="copy" type="button" class="pid" aria-label="ID kopieren"><span id="myid"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><div class="mechips"><span class="good">Ende-zu-Ende</span><span id="mecount"></span></div></div></div>
 <div class="quick mequick"><button type="button" id="myqr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span>QR-Code</span></button><button type="button" id="myshare"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg><span>ID teilen</span></button></div>
@@ -1460,7 +1506,7 @@ html[data-theme=light] #toast,html[data-theme=light] .cfbox,html[data-theme=ligh
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.6.1 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.7 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Gegenseitig geprüft</b><p>Erst wenn ihr eure Schlüssel geprüft habt, könnt ihr schreiben. So kann sich niemand unbemerkt dazwischenhängen.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
 <div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von einer Fachfirma geprüft.</span></div>
 <div class="group"><button class="row nav" type="button" data-open="secstat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Sicherheitsstatus<small>Was geschützt ist und was noch fehlt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="meta"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
@@ -1544,12 +1590,16 @@ html[data-theme=light] #toast,html[data-theme=light] .cfbox,html[data-theme=ligh
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version" data-build="62">Version 1.6.1</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="63">Version 1.7</p>
 <div id="sheet" hidden role="dialog" aria-label="Nachricht">
+<div id="mmain">
 <div id="reacts"><button type="button" data-react="👍">👍</button><button type="button" data-react="❤️">❤️</button><button type="button" data-react="😂">😂</button><button type="button" data-react="😮">😮</button><button type="button" data-react="😢">😢</button><button type="button" data-react="🙏">🙏</button></div>
-<div id="msginfo"></div>
-<div class="group acts"><button id="copymsg" type="button"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></i><span>Kopieren</span></button><button id="replybtn" type="button"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg></i><span>Antworten</span></button><button id="delme" type="button"><i class="ai gray"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Nur bei mir löschen</span></button><button id="delall" type="button" class="dz"><i class="ai red"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></i><span>Für alle löschen</span></button></div>
-<button id="delcancel" type="button">Abbrechen</button>
+<div class="group mgrp"><button id="replybtn" type="button"><span>Antworten</span><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg></button><button id="copymsg" type="button"><span>Kopieren</span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+<div class="group mgrp"><button id="mstat" type="button" class="mrow"><span>Status</span><b id="mstatv"></b><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button><button id="menc" type="button" class="mrow"><span>Verschlüsselung</span><b id="mencv">Ende-zu-Ende</b><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button><button id="mcode" type="button" class="mrow"><span>Sicherheitscode</span><b id="mcodev"></b><svg class="ic chev" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+<div class="group mgrp"><button id="delme" type="button" class="dz"><span>Nur bei mir löschen</span><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button><button id="delall" type="button" class="dz"><span>Für alle löschen</span><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+</div>
+<div id="msub" hidden><header><button id="msubback" type="button" aria-label="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b id="msubtitle"></b><span></span></header><div id="msginfo"></div></div>
+<button id="delcancel" type="button">Schließen</button>
 </div>
 </main>
 <script>
@@ -4233,7 +4283,7 @@ async function handle(f,r,addRc){
   return true;
 }
 let selected=null;
-const closeSheet=()=>{selected=null;$("sheet").hidden=true};
+const closeSheet=()=>{selected=null;$("sheet").hidden=true;$("mmain").hidden=false;$("msub").hidden=true;$("msginfo").replaceChildren()};
 const chatPeers=c=>c.gid?((me.groups[c.gid]||{}).members||[]).filter(x=>x!==me.id):[c.id];
 $("msgs").onclick=e=>{
   if(e.target.tagName==="AUDIO"||e.target.closest(".vp"))return;
@@ -4244,7 +4294,7 @@ $("msgs").onclick=e=>{
   for(const b of document.querySelectorAll("[data-react]"))b.classList.toggle("on",b.dataset.react===mineR);
   const fmt=d=>new Date(d).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   let t="";const rec=el.rec;
-  timeline(rec).catch(()=>{});
+  mmFill(rec).catch(()=>{});
   if(false){
     const ps=chatPeers(open),st=rec.st||{},n=ps.length,dv=ps.filter(p=>(st[p]||{}).dv),rd=ps.filter(p=>(st[p]||{}).rd);
     t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
@@ -4255,6 +4305,69 @@ $("msgs").onclick=e=>{
   }else if(rec)t="Gesendet "+fmt(rec.at)+(rec.pq===true?" · Quantensicher":rec.pq===false?" · Ohne Quantenschutz":"");
 };
 $("delcancel").onclick=closeSheet;
+// ---------- Nachrichten-Menü (Version 1.7) ----------
+// Hauptseite: Reaktionen, Antworten/Kopieren, Status / Verschlüsselung / Sicherheitscode, Löschen.
+// Jede der drei Zeilen öffnet eine eigene Seite im selben Fenster.
+function mmStatus(rec){
+  if(!rec)return "";
+  const hm=d=>new Date(d).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  if(!rec.mine)return "Empfangen "+hm(rec.rx||rec.at);
+  if(rec.fail)return "Fehlgeschlagen";
+  const ps=chatPeers(open),st=rec.st||{},n=ps.length,has=k=>ps.filter(p=>(st[p]||{})[k]).length;
+  if(n>1){const r=has("rd"),d=has("dv");return r?"Gelesen "+r+"/"+n:d?"Angekommen "+d+"/"+n:has("srv")?"Beim Server":"Wird gesendet"}
+  const x=st[ps[0]]||{};
+  return x.rd?"Gelesen "+hm(x.rd):x.dv?"Angekommen "+hm(x.dv):x.srv||!rec.v5?"Beim Server":"Wird gesendet";
+}
+async function mmFill(rec){
+  $("mmain").hidden=false;$("msub").hidden=true;$("delcancel").textContent="Schließen";
+  $("mstatv").textContent=mmStatus(rec);
+  $("mencv").textContent="Ende-zu-Ende";
+  const code=rec?await msgCode(rec):"";
+  $("mcode").hidden=!code;$("mcodev").textContent=code?code.split(" ").slice(0,2).join(" ")+" …":"";
+}
+function mmPage(title,fill){
+  $("mmain").hidden=true;$("msub").hidden=false;$("msubtitle").textContent=title;
+  const box=$("msginfo");box.replaceChildren();box.className="mpage-"+title.toLowerCase().replace(/[^a-zäöü]/g,"");
+  return Promise.resolve(fill(box)).catch(()=>{});
+}
+const el_=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
+function kvRow(label,value,good){const r=el_("div","mkv");r.append(el_("span","",label),el_("b",good===true?"good":good===false?"bad":"",value));return r}
+$("msubback").onclick=()=>{$("mmain").hidden=false;$("msub").hidden=true;$("msginfo").replaceChildren()};
+$("mstat").onclick=()=>{const rec=selected&&selected.rec;mmPage("Status",()=>timeline(rec))};
+$("menc").onclick=()=>{
+  const rec=selected&&selected.rec;if(!rec||!open)return;
+  mmPage("Verschlüsselung",box=>{
+    const c=open,grp=!!c.gid,name=grp?"die Gruppe":who(c.id);
+    const hero=el_("div","mhero");const ico=el_("span","mico");ico.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>';
+    const t=el_("div");t.append(el_("b","","Ende-zu-Ende verschlüsselt"),el_("p","",grp
+      ?"Diese Nachricht wurde für jedes Mitglied einzeln verschlüsselt. Nur die Mitglieder können sie lesen."
+      :"Nur du und "+name+" könnt diese Nachricht lesen. Sie wurde auf "+(rec.mine?"deinem":"dem anderen")+" Handy verschlüsselt und erst auf "+(rec.mine?"dem anderen":"deinem")+" Handy wieder entschlüsselt."));
+    hero.append(ico,t);box.append(hero);
+    const g=el_("div","group mkvs");
+    g.append(kvRow("Verfahren","Signal-Prinzip"),kvRow("Eigener Schlüssel für diese Nachricht",rec.olm===false?"Nein":"Ja",rec.olm!==false));
+    g.append(kvRow("Quantenschutz",rec.pq===true?"Aktiv":rec.pq===false?"Nein":"Unbekannt",rec.pq===true?true:rec.pq===false?false:undefined));
+    if(!grp&&c.keys&&c.keys[c.id]){
+      const ok=both(c,c.id)&&!keyMoved(c,c.id),t2=!ok&&bothT(c,c.id);
+      g.append(kvRow("Kontakt",ok?"Gegenseitig geprüft":t2?"Im Chat bestätigt":"Nicht geprüft",ok?true:t2?undefined:false));
+    }else if(grp)g.append(kvRow("Mitglieder",String(chatPeers(c).length+1)));
+    g.append(kvRow("Was der Server sieht","Nur Zeichensalat"));
+    box.append(g);
+    box.append(el_("p","mnote","Auch wir als Betreiber können nicht mitlesen. Die Schlüssel liegen nur auf euren Handys."));
+  });
+};
+$("mcode").onclick=()=>{
+  const rec=selected&&selected.rec;if(!rec||!open)return;
+  mmPage("Sicherheitscode",async box=>{
+    const code=await msgCode(rec);if(!code)return;
+    const big=el_("div","mbig");for(const g of code.split(" "))big.append(el_("span","",g));box.append(big);
+    const name=open.gid?"den anderen":who(open.id);
+    box.append(el_("p","mnote","Dieser Code gehört nur zu dieser einen Nachricht. Tippt beide auf die Nachricht und öffnet „Sicherheitscode“. Steht bei "+name+" derselbe Code, ist die Nachricht genau so angekommen, wie sie geschrieben wurde."));
+    const b=el_("button","pillbtn soft mcopy");b.type="button";b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>';b.append(el_("span","","Code kopieren"));
+    b.onclick=()=>navigator.clipboard.writeText(code).then(()=>{b.lastChild.textContent="Kopiert ✓"},()=>{});
+    box.append(b);
+  });
+};
+
 // ---------- Suche (Version 1.5) ----------
 // Alles nur auf diesem Gerät. Die Nachrichten werden dafür kurz entschlüsselt, nichts geht an den Server.
 let findHits=[],findAt=-1;
@@ -4411,9 +4524,6 @@ async function timeline(rec){
     row("Gesendet",tm(rec.at),true);
     row("Entschlüsselt",rec.rx?tm(rec.rx):"",true,"Ende-zu-Ende");
   }
-  const code=await msgCode(rec);
-  if(code){const c=document.createElement("span");c.className="mcode";const l=document.createElement("small");l.textContent="Sicherheitscode dieser Nachricht";
-    const v=document.createElement("code");v.textContent=code;const h=document.createElement("small");h.textContent="Auf beiden Handys gleich = unverändert angekommen.";c.append(l,v,h);box.append(c)}
 }
 
 // Sicherheitscode einer Nachricht: aus Absender, Nachrichten-Nummer und Inhalt. Auf beiden Handys gleich,
