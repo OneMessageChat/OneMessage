@@ -1,8 +1,10 @@
 BESTANDEN  S1.1  Nutzer-Tabelle hat keine Telefonnummer, E-Mail, Name oder sichtbare ID
 BESTANDEN  S1.2  Briefkasten speichert keinen Absender: nur Empfänger-Code, Umschlag, Zeitpunkt
-BESTANDEN  S1.3  Server hat genau diese 16 Tabellen, keine versteckten (Liste in README.md erklärt)
-BESTANDEN  S1.4  IP-Adressen nur im Zähler gegen Missbrauch (rate_log), keine andere Spalte
+BESTANDEN  S1.3  Server hat genau diese 17 Tabellen, keine versteckten (Liste in README.md erklärt)
+BESTANDEN  S1.4  Keine Spalte für IP-Adressen außer dem Prüfwert im Zähler gegen Missbrauch (rate_log.ip_hash)
 BESTANDEN  S1.5  IP-Einträge älter als 1 Stunde werden gelöscht
+BESTANDEN  S1.6  Die echte IP-Adresse wird nicht gespeichert, nur ein 64-stelliger Prüfwert
+BESTANDEN  S1.7  Der Schlüssel für die Prüfwerte wechselt täglich, der alte wird gelöscht: gleiche Adresse, neuer Tag, anderer Prüfwert
 BESTANDEN  S2.1  Keine Tabelle ist von außen direkt lesbar
 BESTANDEN  S2.2  Keine Tabelle ist von außen direkt beschreibbar
 BESTANDEN  S2.3  Interne Funktionen (Push-Schlüssel, Klingeln, Löschen, Anmelde-Prüfung) sind von außen nicht aufrufbar
@@ -46,4 +48,4 @@ BESTANDEN  S9.2  Nach dem Löschen sind auch alle Sitzungen der ID ungültig
 BESTANDEN  S9.3  Eine gelöschte ID kann nicht neu angemeldet (übernommen) werden
 BESTANDEN  S9.4  Unbenutzte IDs werden nach der gewählten Zeit automatisch gelöscht
 
-Ergebnis: 47 von 47 bestanden
+Ergebnis: 49 von 49 bestanden

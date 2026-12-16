@@ -32,6 +32,7 @@ erwartet(art, name, code, einst, anon) as (values
   ('Funktion','inbox_put(p_box text, p_env text)','a2c5eb20cc61b756abb3cb371e59f962','7faab1deb7e4b50fed1da1a73918c256','false'),
   ('Funktion','inbox_put2(p_box text, p_env text, p_pow text)','1f6a31eed5386c47c4eacc23dba4689a','7faab1deb7e4b50fed1da1a73918c256','true'),
   ('Funktion','inbox_take(p_id text, p_token text)','75e24eee8d588dd11018b2275360246d','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','ip_tag()','e5fb226e29ab8dd7766d725a7984b9c2','7faab1deb7e4b50fed1da1a73918c256','false'),
   ('Funktion','login(p_id text, p_otp text)','819684e8272e12b3ddfc95da6c483e84','7faab1deb7e4b50fed1da1a73918c256','true'),
   ('Funktion','logout(p_id text, p_token text)','54ffcfe1742810c52f9c54a1fef780e6','7faab1deb7e4b50fed1da1a73918c256','true'),
   ('Funktion','olm_claim(p_id text, p_token text, p_peer text)','af634762e32cda306bb5f7f52a10a9cd','7faab1deb7e4b50fed1da1a73918c256','true'),
@@ -50,7 +51,7 @@ erwartet(art, name, code, einst, anon) as (values
   ('Funktion','purge_one(p_id text)','b1198e12839723a9b1e30655956bd210','7faab1deb7e4b50fed1da1a73918c256','false'),
   ('Funktion','push_ring(p_box text)','119fd86078d83f2aaa07e8b62e74d683','7faab1deb7e4b50fed1da1a73918c256','false'),
   ('Funktion','push_test(p_id text, p_token text)','749c485f2c552b1f884960006359a84c','7faab1deb7e4b50fed1da1a73918c256','false'),
-  ('Funktion','rate_check(p_kind text, p_max integer, p_window interval)','da45ffafd3882e9e471d3981ad664c88','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','rate_check(p_kind text, p_max integer, p_window interval)','cab37e6b54fd879500e0203835fa2658','7faab1deb7e4b50fed1da1a73918c256','false'),
   ('Funktion','register(p_id text, p_key text, p_token text)','413993586ddfec4c88be53b6822cb967','7faab1deb7e4b50fed1da1a73918c256','true'),
   ('Funktion','remove_sub(p_id text, p_token text, p_endpoint text)','0f89f3e9e95585da8fef5e21be2ce11f','7faab1deb7e4b50fed1da1a73918c256','true'),
   ('Funktion','report_bug(p_id text, p_token text, p_text text, p_info text)','07d3762aa5690ab7a6ce3d5faf84b704','7faab1deb7e4b50fed1da1a73918c256','true'),
@@ -69,13 +70,14 @@ erwartet(art, name, code, einst, anon) as (values
   ('Tabelle','claim_log','0c50fae5716a136c43cc9995d220abe6','-','true'),
   ('Tabelle','deleted_ids','4f0b0f5ecb69947b0dedf31bf8331572','-','true'),
   ('Tabelle','inbox','b8f6589c8dfffba36703b38bf27397e8','-','true'),
+  ('Tabelle','ip_salt','5a7929cfa674272e8e7991dd97bccbe0','-','true'),
   ('Tabelle','olm_ids','85301018a550ca195e44a437d352b1ad','-','true'),
   ('Tabelle','olm_otks','ef22e437bd13bdc0036f0d88f3e87db4','-','true'),
   ('Tabelle','pin_vault','5077c6401fa2149ca7b563f2f8707111','-','true'),
   ('Tabelle','pq_keys','e8e264d762cc5c03948279e3e2d93d35','-','true'),
   ('Tabelle','push_config','610419dfe70e17f0f171c86da2813b53','-','true'),
   ('Tabelle','push_subs','2eeddbacc01beb12ffa7ab356382c338','-','true'),
-  ('Tabelle','rate_log','dc812101fa5465f11824952fe674de98','-','true'),
+  ('Tabelle','rate_log','77eaa0f1f34d2b5ac88bedf7efe70b94','-','true'),
   ('Tabelle','sessions','85e6b3156145c104a29014a0bbecb576','-','true'),
   ('Tabelle','users','ba0f91c3107698e13e80aa60ce21df04','-','true'),
   ('Tabelle','verify_links','32474891010303cfc4e6c24c42a92dfa','-','true')
@@ -102,7 +104,7 @@ schutz as (
   select 'Schutz', 'Interne Funktionen für anon/authenticated gesperrt',
     case when not exists (
       select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace
-      and p.proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','users_cleanup','claim_budget_ok')
+      and p.proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','users_cleanup','claim_budget_ok','ip_tag')
       and (has_function_privilege('anon', p.oid, 'EXECUTE') or has_function_privilege('authenticated', p.oid, 'EXECUTE'))
     ) then 'ja' else 'NEIN' end
 )

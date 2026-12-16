@@ -11,14 +11,14 @@ durch eine Fachfirma ist vor dem Start in den App-Stores geplant.
 | `pruefsummen.md` | Prüfsumme (SHA-256) jeder veröffentlichten Version zum Vergleichen |
 | `signatur_pruefen.py` | Ob `index.html` wirklich vom Entwickler unterschrieben ist |
 | `schema.sql` | Der komplette Server: alle Tabellen, Funktionen und Rechte, ohne Daten |
-| `pruefungen.sql`, `pruefen.sh` | 47 Prüfungen am Server-Code (S1 bis S9) |
+| `pruefungen.sql`, `pruefen.sh` | 49 Prüfungen am Server-Code (S1 bis S9) |
 | `kontrolle_echter_server.sql` | Abgleich: läuft auf dem echten Server genau dieser Code? |
 | `notify.ts` | Die Funktion für Benachrichtigungen (ohne Inhalt, ohne Absender) |
 | `app_nachweis.py` | Prüfungen an der echten App gegen den echten Server-Code (N1 bis N10) |
 | `update_nachweis.py` | 10 Prüfungen am Update-Schutz (U1 bis U10) und seine bekannte Lücke (Austausch von `sw.js`) |
 | `bericht_*.md`, `bericht_server.txt` | Ergebnisse des letzten Laufs |
 
-## Was der Server speichert (alle 16 Tabellen)
+## Was der Server speichert (alle 17 Tabellen)
 
 | Tabelle | Inhalt |
 |---|---|
@@ -30,7 +30,8 @@ durch eine Fachfirma ist vor dem Start in den App-Stores geplant.
 | `push_subs` | Benachrichtigungs-Adresse des Geräts, Code, Zeit der letzten Benachrichtigung |
 | `push_config` | Schlüssel des Servers für Benachrichtigungen, nur für den Server lesbar |
 | `verify_links` | Verschlüsselte Prüf-Links mit Ablaufzeit, nach einmal Abholen gelöscht |
-| `rate_log` | IP-Adresse, Art und Zeit einer Anfrage, nach 1 Stunde gelöscht (Schutz gegen Missbrauch) |
+| `rate_log` | Prüfwert der IP-Adresse (nicht die IP selbst), Art und Zeit einer Anfrage, nach 1 Stunde gelöscht (Schutz gegen Missbrauch) |
+| `ip_salt` | Zufälliger Tagesschlüssel für diese Prüfwerte, nur für den Server lesbar, wird täglich ersetzt |
 | `claim_count` | Ziel-Code und volle Stunde eines Schlüssel-Abrufs (für die Grenze 10 pro Stunde / 30 pro Tag), nach 24 Stunden gelöscht |
 | `claim_log` | Alt, wird nicht mehr beschrieben (S6.3) |
 | `deleted_ids` | Codes gelöschter IDs, damit niemand sie übernimmt |
@@ -61,7 +62,7 @@ sh pruefen.sh
 ```
 
 Was geprüft wird, unter anderem: Der Server speichert keine Telefonnummer, E-Mail, Namen oder
-sichtbare ID (S1). Keine Tabelle ist von außen direkt lesbar (S2). Umschläge enthalten keinen
+sichtbare ID und keine echte IP-Adresse, nur einen täglich wechselnden Prüfwert (S1). Keine Tabelle ist von außen direkt lesbar (S2). Umschläge enthalten keinen
 Absender und sind nach dem Abholen gelöscht (S3). Anmeldung mit Einmal-Codes, abgehörte Codes
 sind wertlos (S4). PIN-Tresor ans Gerät gebunden (S5). Schlüssel-Abruf ohne eigene ID, Einmal-Schlüssel können nicht leergeräumt werden (S6).
 Prüf-Links nur einmal (S7). Grenzen gegen Missbrauch (S8). Löschen entfernt alles (S9).
@@ -101,7 +102,7 @@ erst danach die neue `sw.js` hochladen.
 
 - Keine unabhängige Prüfung von One Message: alle Tests stammen vom Entwickler.
 - Die Server-Tests laufen auf einer Kopie aus `schema.sql`. Ob der echte Server genau diesen Code ausführt, zeigt nur `kontrolle_echter_server.sql`.
-- Metadaten: Der Server sieht, an welchen Empfänger-Code wann ein Umschlag welcher Größenstufe geht. IP-Adressen speichert One Message höchstens 1 Stunde; was der Anbieter Supabase selbst protokolliert, lässt sich hier nicht belegen. Benachrichtigungen laufen über Apple und Google, ohne Inhalt und Absender.
+- Metadaten: Der Server sieht, an welchen Empfänger-Code wann ein Umschlag welcher Größenstufe geht. IP-Adressen speichert One Message nicht, nur einen Prüfwert mit täglich wechselndem Schlüssel für höchstens 1 Stunde (gegen Missbrauch). Die Verbindung zum Server zeigt die IP aber trotzdem; ein Relay (Oblivious HTTP), das sie verbirgt, gibt es noch nicht; was der Anbieter Supabase selbst protokolliert, lässt sich hier nicht belegen. Benachrichtigungen laufen über Apple und Google, ohne Inhalt und Absender.
 - Ein entsperrtes Handy, Schadsoftware oder Browser-Erweiterungen können mitlesen. Bildschirmfotos lassen sich nicht verhindern, auch nicht bei Einmal-Fotos.
 - Auf dem Handy stehen die IDs der Kontakte lesbar in der Nachrichten-Datenbank; die Nachrichten selbst sind verschlüsselt.
 - Der Update-Schutz prüft nur `index.html`, nicht `sw.js` selbst. Wer das GitHub-Konto übernimmt und `sw.js` ohne Schlüssel hochlädt, bringt eine veränderte App beim zweiten Neuladen zum Laufen (nachgestellt, Hinweis in `bericht_update.md`). Ab Version 1.14.2 warnt die geprüfte App vorher groß davor (U10), verhindern kann sie es nicht. Beim allerersten Öffnen vertraut man außerdem einmal der Datei auf GitHub. Ganz schließen lässt sich das erst mit der Store-App.

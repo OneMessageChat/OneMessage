@@ -1,7 +1,7 @@
 -- One Message: vollständiger Server-Aufbau (Tabellen, Funktionen, Rechte)
--- Stand: Server-Update 13 (15.12.2026, fix_einmalschluessel.sql), passend zu App 1.13 und neuer.
--- Enthält KEINE Daten und keine Geheimnisse. Der Push-Schlüssel (Tabelle push_config)
--- wird auf dem echten Server einmalig erzeugt und liegt nur dort.
+-- Stand: Server-Update 14 (16.12.2026, IP nur als Prüfwert), passend zu App 1.13 und neuer.
+-- Enthält KEINE Daten und keine Geheimnisse. Der Push-Schlüssel (Tabelle push_config) und der
+-- Tagesschlüssel für IP-Prüfwerte (Tabelle ip_salt) entstehen auf dem echten Server und liegen nur dort.
 -- Die Rollen anon / authenticated / service_role sind die Standard-Rollen von Supabase:
 --   anon          = jeder im Internet (die App), nur über die freigegebenen Funktionen
 --   service_role  = nur die Edge Function "notify" (Benachrichtigungen)
@@ -41,6 +41,21 @@ begin
   if exists (select 1 from public.sessions where token_hash = h and user_id = p_id and expires > now()) then return; end if;
   if exists (select 1 from public.users where id = p_id and chain_tip is null and token_hash = h) then return; end if;
   raise exception 'Anmeldung fehlgeschlagen';
+end $$;
+
+-- Name: claim_budget_ok(text); Type: FUNCTION; Schema: public; Owner: -
+
+CREATE FUNCTION public.claim_budget_ok(p_peer text) RETURNS boolean
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $$
+declare h int; d int;
+begin
+  delete from public.claim_count where at < now() - interval '24 hours';
+  insert into public.claim_count (target, at) values (p_peer, date_trunc('hour', now()));
+  select count(*) filter (where at >= date_trunc('hour', now())), count(*)
+    into h, d from public.claim_count where target = p_peer;
+  return h <= 10 and d <= 30;
 end $$;
 
 -- Name: delete_account(text, text); Type: FUNCTION; Schema: public; Owner: -
@@ -143,6 +158,26 @@ begin
   return query select i.id, i.env from public.inbox i where i.box = p_id order by i.id limit 20;
 end $$;
 
+-- Name: ip_tag(); Type: FUNCTION; Schema: public; Owner: -
+
+CREATE FUNCTION public.ip_tag() RETURNS text
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $$
+declare v_ip text := public.req_ip(); s text;
+begin
+  if v_ip = 'unbekannt' then return v_ip; end if;
+  delete from public.ip_salt where day < current_date;
+  select salt into s from public.ip_salt where day = current_date;
+  if s is null then
+    insert into public.ip_salt (day, salt)
+      values (current_date, encode(sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')), 'hex'))
+      on conflict (day) do nothing;
+    select salt into s from public.ip_salt where day = current_date;
+  end if;
+  return encode(sha256(convert_to(s || '|' || v_ip, 'UTF8')), 'hex');
+end $$;
+
 -- Name: login(text, text); Type: FUNCTION; Schema: public; Owner: -
 
 CREATE FUNCTION public.login(p_id text, p_otp text) RETURNS text
@@ -181,24 +216,12 @@ begin
   delete from public.sessions where user_id = p_id and token_hash = encode(sha256(convert_to(coalesce(p_token, ''), 'UTF8')), 'hex');
 end $$;
 
--- Name: claim_budget_ok(text); Type: FUNCTION; Schema: public; Owner: -
--- Intern: höchstens 10 Einmal-Schlüssel pro Empfänger und Stunde, 30 pro Tag (Server-Update 13)
-
-create or replace function public.claim_budget_ok(p_peer text)
-returns boolean language plpgsql security definer set search_path = '' as $$
-declare h int; d int;
-begin
-  delete from public.claim_count where at < now() - interval '24 hours';
-  insert into public.claim_count (target, at) values (p_peer, date_trunc('hour', now()));
-  select count(*) filter (where at >= date_trunc('hour', now())), count(*)
-    into h, d from public.claim_count where target = p_peer;
-  return h <= 10 and d <= 30;
-end $$;
-
 -- Name: olm_claim(text, text, text); Type: FUNCTION; Schema: public; Owner: -
 
-create or replace function public.olm_claim(p_id text, p_token text, p_peer text)
-returns jsonb language plpgsql security definer set search_path = '' as $$
+CREATE FUNCTION public.olm_claim(p_id text, p_token text, p_peer text) RETURNS jsonb
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $_$
 declare r record;
 begin
   perform public.check_login(p_id, p_token);
@@ -219,12 +242,14 @@ begin
   end if;
   if r is null then return null; end if;
   return (select jsonb_build_object('ik', ik, 'sk', sk, 'k', r.k, 's', r.sig) from public.olm_ids where user_id = p_peer);
-end $$;
+end $_$;
 
 -- Name: olm_claim2(text); Type: FUNCTION; Schema: public; Owner: -
 
-create or replace function public.olm_claim2(p_peer text)
-returns jsonb language plpgsql security definer set search_path = '' as $$
+CREATE FUNCTION public.olm_claim2(p_peer text) RETURNS jsonb
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $_$
 declare r record;
 begin
   perform public.rate_check('claim', 30, interval '1 hour');
@@ -239,7 +264,7 @@ begin
   end if;
   if r is null then return null; end if;
   return (select jsonb_build_object('ik', ik, 'sk', sk, 'k', r.k, 's', r.sig) from public.olm_ids where user_id = p_peer);
-end $$;
+end $_$;
 
 -- Name: olm_count(text, text); Type: FUNCTION; Schema: public; Owner: -
 
@@ -483,14 +508,14 @@ CREATE FUNCTION public.rate_check(p_kind text, p_max integer, p_window interval)
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO ''
     AS $$
-declare v_ip text := public.req_ip();
+declare v_tag text := public.ip_tag();
 begin
-  if v_ip = 'unbekannt' then return; end if; -- ohne IP-Angabe nicht alle zusammen sperren
+  if v_tag = 'unbekannt' then return; end if; -- ohne IP-Angabe nicht alle zusammen sperren
   delete from public.rate_log where at < now() - interval '1 hour';
-  if (select count(*) from public.rate_log where ip = v_ip and kind = p_kind and at > now() - p_window) >= p_max then
+  if (select count(*) from public.rate_log where ip_hash = v_tag and kind = p_kind and at > now() - p_window) >= p_max then
     raise exception 'Zu viele Anfragen, bitte später nochmal';
   end if;
-  insert into public.rate_log (ip, kind) values (v_ip, p_kind);
+  insert into public.rate_log (ip_hash, kind) values (v_tag, p_kind);
 end $$;
 
 -- Name: register(text, text, text); Type: FUNCTION; Schema: public; Owner: -
@@ -746,6 +771,13 @@ CREATE SEQUENCE public.inbox_id_seq
 
 ALTER SEQUENCE public.inbox_id_seq OWNED BY public.inbox.id;
 
+-- Name: ip_salt; Type: TABLE; Schema: public; Owner: -
+
+CREATE TABLE public.ip_salt (
+    day date NOT NULL,
+    salt text NOT NULL
+);
+
 -- Name: olm_ids; Type: TABLE; Schema: public; Owner: -
 
 CREATE TABLE public.olm_ids (
@@ -805,7 +837,7 @@ CREATE TABLE public.push_subs (
 -- Name: rate_log; Type: TABLE; Schema: public; Owner: -
 
 CREATE TABLE public.rate_log (
-    ip text,
+    ip_hash text,
     kind text,
     at timestamp with time zone DEFAULT now()
 );
@@ -871,6 +903,11 @@ ALTER TABLE ONLY public.deleted_ids
 
 ALTER TABLE ONLY public.inbox
     ADD CONSTRAINT inbox_pkey PRIMARY KEY (id);
+
+-- Name: ip_salt ip_salt_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.ip_salt
+    ADD CONSTRAINT ip_salt_pkey PRIMARY KEY (day);
 
 -- Name: olm_ids olm_ids_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 
@@ -938,6 +975,10 @@ ALTER TABLE ONLY public.sessions
 
 ALTER TABLE public.claim_count ENABLE ROW LEVEL SECURITY;
 
+-- Name: ip_salt; Type: ROW SECURITY; Schema: public; Owner: -
+
+ALTER TABLE public.ip_salt ENABLE ROW LEVEL SECURITY;
+
 -- Name: sessions; Type: ROW SECURITY; Schema: public; Owner: -
 
 ALTER TABLE public.sessions ENABLE ROW LEVEL SECURITY;
@@ -951,6 +992,10 @@ GRANT ALL ON FUNCTION public.chain_setup(p_id text, p_token text, p_tip text) TO
 -- Name: FUNCTION check_login(p_id text, p_token text); Type: ACL; Schema: public; Owner: -
 
 REVOKE ALL ON FUNCTION public.check_login(p_id text, p_token text) FROM PUBLIC;
+
+-- Name: FUNCTION claim_budget_ok(p_peer text); Type: ACL; Schema: public; Owner: -
+
+REVOKE ALL ON FUNCTION public.claim_budget_ok(p_peer text) FROM PUBLIC;
 
 -- Name: FUNCTION delete_account(p_id text, p_token text); Type: ACL; Schema: public; Owner: -
 
@@ -981,6 +1026,10 @@ GRANT ALL ON FUNCTION public.inbox_put2(p_box text, p_env text, p_pow text) TO a
 
 GRANT ALL ON FUNCTION public.inbox_take(p_id text, p_token text) TO anon;
 
+-- Name: FUNCTION ip_tag(); Type: ACL; Schema: public; Owner: -
+
+REVOKE ALL ON FUNCTION public.ip_tag() FROM PUBLIC;
+
 -- Name: FUNCTION login(p_id text, p_otp text); Type: ACL; Schema: public; Owner: -
 
 REVOKE ALL ON FUNCTION public.login(p_id text, p_otp text) FROM PUBLIC;
@@ -997,10 +1046,6 @@ GRANT ALL ON FUNCTION public.logout(p_id text, p_token text) TO authenticated;
 
 REVOKE ALL ON FUNCTION public.olm_claim(p_id text, p_token text, p_peer text) FROM PUBLIC;
 GRANT ALL ON FUNCTION public.olm_claim(p_id text, p_token text, p_peer text) TO anon;
-
--- Name: FUNCTION claim_budget_ok(p_peer text); Type: ACL; Schema: public; Owner: -
-
-REVOKE ALL ON FUNCTION public.claim_budget_ok(p_peer text) FROM PUBLIC;
 
 -- Name: FUNCTION olm_claim2(p_peer text); Type: ACL; Schema: public; Owner: -
 

@@ -41,18 +41,26 @@ select pg_temp.pruef('S1.1','Nutzer-Tabelle hat keine Telefonnummer, E-Mail, Nam
 select pg_temp.pruef('S1.2','Briefkasten speichert keinen Absender: nur Empfänger-Code, Umschlag, Zeitpunkt',
   (select array_agg(column_name::text order by column_name) from information_schema.columns where table_schema='public' and table_name='inbox')
   = array['box','created_at','env','id']);
-select pg_temp.pruef('S1.3','Server hat genau diese 16 Tabellen, keine versteckten (Liste in README.md erklärt)',
+select pg_temp.pruef('S1.3','Server hat genau diese 17 Tabellen, keine versteckten (Liste in README.md erklärt)',
   (select array_agg(tablename::text order by tablename) from pg_tables where schemaname='public')
-  = array['abuse_reports','bug_reports','claim_count','claim_log','deleted_ids','inbox','olm_ids','olm_otks','pin_vault','pq_keys','push_config','push_subs','rate_log','sessions','users','verify_links'],
+  = array['abuse_reports','bug_reports','claim_count','claim_log','deleted_ids','inbox','ip_salt','olm_ids','olm_otks','pin_vault','pq_keys','push_config','push_subs','rate_log','sessions','users','verify_links'],
   (select string_agg(tablename, ', ' order by tablename) from pg_tables where schemaname='public'));
-select pg_temp.pruef('S1.4','IP-Adressen nur im Zähler gegen Missbrauch (rate_log), keine andere Spalte',
-  (select array_agg(table_name||'.'||column_name) from information_schema.columns where table_schema='public' and column_name ~* '(^ip$|_ip$|^ip_|addr)') = array['rate_log.ip']);
+select pg_temp.pruef('S1.4','Keine Spalte für IP-Adressen außer dem Prüfwert im Zähler gegen Missbrauch (rate_log.ip_hash)',
+  (select array_agg(table_name||'.'||column_name) from information_schema.columns where table_schema='public' and column_name ~* '(^ip$|_ip$|^ip_|addr)') = array['rate_log.ip_hash']);
 select set_config('request.headers','{"x-forwarded-for":"203.0.113.7"}', true);
-insert into public.rate_log(ip,kind,at) values ('198.51.100.1','put', now() - interval '2 hours');
+insert into public.rate_log(ip_hash,kind,at) values ('alt','put', now() - interval '2 hours');
 select public.get_key(:A);
 select public.register('cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc','K','T');
 select pg_temp.pruef('S1.5','IP-Einträge älter als 1 Stunde werden gelöscht',
   not exists (select 1 from public.rate_log where at < now() - interval '1 hour'));
+select pg_temp.pruef('S1.6','Die echte IP-Adresse wird nicht gespeichert, nur ein 64-stelliger Prüfwert',
+  exists (select 1 from public.rate_log) and not exists (select 1 from public.rate_log where ip_hash like '%203.0.113.7%' or ip_hash !~ '^[0-9a-f]{64}$'));
+update public.ip_salt set day = current_date - 1;
+select public.get_key('x'); select public.register('ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0001','K','T');
+select pg_temp.pruef('S1.7','Der Schlüssel für die Prüfwerte wechselt täglich, der alte wird gelöscht: gleiche Adresse, neuer Tag, anderer Prüfwert',
+  (select count(*) from public.ip_salt) = 1 and (select day from public.ip_salt) = current_date
+  and (select count(*) from public.rate_log where kind = 'register') = 2
+  and (select count(distinct ip_hash) from public.rate_log where kind = 'register') = 2);
 -- Für die folgenden Prüfungen ohne IP-Angabe (die Grenzen pro Adresse prüft S8)
 select set_config('request.headers','{}', true);
 
@@ -75,10 +83,10 @@ select pg_temp.pruef('S2.2','Keine Tabelle ist von außen direkt beschreibbar',
          and (p.roles && array['anon','public']::name[]) and p.cmd <> 'SELECT'))));
 select pg_temp.pruef('S2.3','Interne Funktionen (Push-Schlüssel, Klingeln, Löschen, Anmelde-Prüfung) sind von außen nicht aufrufbar',
   not exists (select 1 from pg_proc where pronamespace='public'::regnamespace
-    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put')
+    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','ip_tag')
     and has_function_privilege('anon', oid, 'EXECUTE')),
   coalesce((select string_agg(proname, ', ') from pg_proc where pronamespace='public'::regnamespace
-    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put')
+    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','ip_tag')
     and has_function_privilege('anon', oid, 'EXECUTE')),''));
 select pg_temp.pruef('S2.4','Alle Server-Funktionen laufen mit festem Suchpfad (kein Unterschieben fremder Tabellen)',
   not exists (select 1 from pg_proc where pronamespace='public'::regnamespace and prosecdef
