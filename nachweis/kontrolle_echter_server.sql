@@ -1,85 +1,92 @@
--- One Message: Kontrolle, ob der ECHTE Server genau den offengelegten Code ausführt.
+-- One Message: Kontrolle, ob der ECHTE Server genau den offengelegten Code ausführt (Version 2).
 -- Nur lesen, ändert nichts. Im Supabase SQL Editor einfügen und "Run" drücken.
--- Jede Zeile vergleicht den Fingerabdruck (MD5 über Code, Rechte und Spalten) mit schema.sql.
--- Erwartet: alles "gleich" und alle Schutz-Prüfungen "ja".
--- Die erwarteten Werte wurden aus schema.sql erzeugt (siehe README.md, Abschnitt Server).
+-- Vergleicht pro Funktion getrennt: Code, Einstellungen (Rechte des Erstellers, Suchpfad) und
+-- ob jeder im Internet sie aufrufen darf; pro Tabelle die Spalten und den Schutz.
+-- Unterschiede nur bei Zeilenenden (Windows/Mac) oder Leerzeichen am Zeilenende zählen nicht.
+-- Erwartet: "alles gleich" und bei beiden Schutz-Zeilen "ja". Erwartete Werte aus schema.sql.
 
 with f as (
   select 'Funktion' as art, p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as name,
-    md5(p.prosrc || '|' || p.prosecdef::text || '|' || coalesce(array_to_string(p.proconfig, ','), '') || '|'
-        || has_function_privilege('anon', p.oid, 'EXECUTE')::text) as fp
+    md5(btrim(regexp_replace(replace(p.prosrc, chr(13), ''), '[ \t]+$', '', 'gn'), E' \n\t')) as code,
+    md5(p.prosecdef::text || '|' || coalesce(array_to_string(p.proconfig, ','), '')) as einst,
+    has_function_privilege('anon', p.oid, 'EXECUTE')::text as anon
   from pg_proc p where p.pronamespace = 'public'::regnamespace
   union all
   select 'Tabelle', c.relname,
     md5(coalesce((select string_agg(a.attname || ':' || format_type(a.atttypid, a.atttypmod), ',' order by a.attnum)
-                  from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped), '') || '|'
-        || (not has_table_privilege('anon', c.oid, 'SELECT') or (c.relrowsecurity and not exists (
+                  from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped), '')),
+    '-',
+    (not has_table_privilege('anon', c.oid, 'SELECT') or (c.relrowsecurity and not exists (
               select 1 from pg_policies po where po.schemaname = 'public' and po.tablename = c.relname
-              and po.roles && array['anon','public']::name[])))::text)
+              and po.roles && array['anon','public']::name[])))::text
   from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'
 ),
-erwartet(art, name, fp) as (values
-('Funktion','chain_setup(p_id text, p_token text, p_tip text)','f7ad5f910d4392861dd8172eea63cead'),
-  ('Funktion','claim_budget_ok(p_peer text)','6d2b128801431a4ca896ba0ea4f7f1cf'),
-  ('Funktion','check_login(p_id text, p_token text)','a0c2ad991e764155169ee539b6d83bbc'),
-  ('Funktion','delete_account(p_id text, p_token text)','abb01b8a86ae2350af8e982cb014fd32'),
-  ('Funktion','drop_sub(p_endpoint text)','6a3845978057ff4c8ee3e00dcd0373c9'),
-  ('Funktion','get_key(p_id text)','e82c5bb84e42079d820a5f966f09ad58'),
-  ('Funktion','inbox_ack(p_id text, p_token text, p_ids bigint[])','ce997a304f24687c671f3fc650393c12'),
-  ('Funktion','inbox_put(p_box text, p_env text)','a6ed9760e2d82e72b26d4e4da56d6e1e'),
-  ('Funktion','inbox_put2(p_box text, p_env text, p_pow text)','eaf1e4eef7a3ea9ffa8580b08cddec40'),
-  ('Funktion','inbox_take(p_id text, p_token text)','48bb47602c89e6e87a3766f73e13eb22'),
-  ('Funktion','login(p_id text, p_otp text)','6cd48e0a00c3d396fadab84dc50e0f25'),
-  ('Funktion','logout(p_id text, p_token text)','60695d4fb9453969ac4586811f4d6850'),
-  ('Funktion','olm_claim(p_id text, p_token text, p_peer text)','03d8dea453707be76674f4035aa89e99'),
-  ('Funktion','olm_claim2(p_peer text)','65a1670d0fdcd6325cd73836e29d23dd'),
-  ('Funktion','olm_count(p_id text, p_token text)','faae291903f6d1704c542fd5e2528c5c'),
-  ('Funktion','olm_identity(p_id text)','8e513e73985ab9aefc589f849c9802fc'),
-  ('Funktion','olm_publish(p_id text, p_token text, p_ik text, p_sk text, p_otks jsonb, p_fallback jsonb)','945cd0eb9c22c3140bd79610a7315e94'),
-  ('Funktion','pin_clear(p_id text, p_token text)','9dff9a3e88542bb89f771eb0737f862e'),
-  ('Funktion','pin_setup(p_id text, p_token text, p_verifier text, p_secret text)','69e6881122fcbca9b5286d2a5509179b'),
-  ('Funktion','pin_setup2(p_id text, p_token text, p_verifier text, p_secret text, p_device text)','dfcd5a1970700c2990f00611d1d007b9'),
-  ('Funktion','pin_unlock(p_id text, p_verifier text)','d91cdd933595af5a0eed382898905562'),
-  ('Funktion','pin_unlock2(p_id text, p_device text, p_verifier text)','169c82f0150a4bfdea24e78c13b2756a'),
-  ('Funktion','pq_get(p_id text)','45f297f6b38d547277858eaf01f2dd8f'),
-  ('Funktion','pq_publish(p_id text, p_token text, p_pk text, p_sig text)','7bcbe1ac16e9d64c77dff021d32aa552'),
-  ('Funktion','purge_idle()','045fd9e1a183a8dcc99bacf45eadac10'),
-  ('Funktion','purge_one(p_id text)','807027af6281a8db6235ad1e2f1fd7d8'),
-  ('Funktion','push_ring(p_box text)','dcbf59b9f9bbc1301193983c9c9fabb6'),
-  ('Funktion','push_test(p_id text, p_token text)','586f083636425bc929ca54251546fdf1'),
-  ('Funktion','rate_check(p_kind text, p_max integer, p_window interval)','88e67d4a750593db8fa249152d10d838'),
-  ('Funktion','register(p_id text, p_key text, p_token text)','3f176bdbb6f391439bd37caed5adecc9'),
-  ('Funktion','remove_sub(p_id text, p_token text, p_endpoint text)','e77117f7ae701509752bde5a72512c51'),
-  ('Funktion','report_bug(p_id text, p_token text, p_text text, p_info text)','94c6f28ae5d3de0cca9a65a4a2909b69'),
-  ('Funktion','report_user(p_id text, p_token text, p_target text, p_target_id text, p_reason text, p_text text, p_evidence text)','ddd0ed9727f27bc19faf94f586bc996c'),
-  ('Funktion','req_ip()','60b2c2d49342e3dd2294d54acaa9af5d'),
-  ('Funktion','save_sub(p_id text, p_token text, p_endpoint text)','e77eca00723f820b3f62bd358047258c'),
-  ('Funktion','touch(p_id text, p_token text, p_days integer)','33232869a017a265449c22a4e783bd01'),
-  ('Funktion','users_cleanup()','9e6fbc2b04177a8ba321e1fc222156f3'),
-  ('Funktion','vapid(p_public text, p_private jsonb)','30e2416b5cd1ac97b92f462209839967'),
-  ('Funktion','verify_cancel(p_id text, p_token text, p_tok text)','6ea456ccce102de52e1f5b52f78b4837'),
-  ('Funktion','verify_put(p_id text, p_token text, p_tok text, p_box text, p_hours integer)','02de2a600e4b0c44c24c92a38d030d90'),
-  ('Funktion','verify_take(p_tok text)','70efd69f141ff8b6c6e0035f9ce9ac47'),
-  ('Tabelle','abuse_reports','100a56f017f1b4738090eafd7b135048'),
-  ('Tabelle','bug_reports','c295438d7e9d35b8a213f4826be632c8'),
-  ('Tabelle','claim_count','93014c2695bdf37e1a00937df8994897'),
-  ('Tabelle','claim_log','ca2b09d8e7f9767ef10e07debf86d74a'),
-  ('Tabelle','deleted_ids','6cfbd09c17c3543dba926887a911603f'),
-  ('Tabelle','inbox','8a470de85d1c52aa22b1f51d8f9df9d9'),
-  ('Tabelle','olm_ids','09f4d14d6c765a3dff206126fecdeb54'),
-  ('Tabelle','olm_otks','86868220a8a372df3242282da07244cf'),
-  ('Tabelle','pin_vault','cfd5451d7eea82f9ff7ba852569c7a2d'),
-  ('Tabelle','pq_keys','f601368d932ca751c2847d3dc9930417'),
-  ('Tabelle','push_config','ecfbb65ffa518fe2f00c26d2f4aef0d2'),
-  ('Tabelle','push_subs','4b395a0d9f69bcd98a577d9912e0559f'),
-  ('Tabelle','rate_log','695872e603173faf8763eb23cfddc6d5'),
-  ('Tabelle','sessions','4c41cd62d83ea09dfc60189ba0b8ba40'),
-  ('Tabelle','users','e557bf153f30f7030df30a9683b53214'),
-  ('Tabelle','verify_links','4e1c2cdb0920f85f83a6863ac012b2be')
+erwartet(art, name, code, einst, anon) as (values
+('Funktion','chain_setup(p_id text, p_token text, p_tip text)','d3b437573261c9e6d67dc63f689a69bc','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','check_login(p_id text, p_token text)','c4526706d2eb58f2223a17d24608368e','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','claim_budget_ok(p_peer text)','f3c23958287b57de3ceb75d197152221','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','delete_account(p_id text, p_token text)','ab64c5519d33580f1ea9a9a51195907d','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','drop_sub(p_endpoint text)','f159b3a42408f4b69834b99004a066c8','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','get_key(p_id text)','53de6c32d7ecb6af8e07a675172a9ea0','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','inbox_ack(p_id text, p_token text, p_ids bigint[])','8c90be3c63e186d8f3d60c7aa2c58372','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','inbox_put(p_box text, p_env text)','a2c5eb20cc61b756abb3cb371e59f962','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','inbox_put2(p_box text, p_env text, p_pow text)','1f6a31eed5386c47c4eacc23dba4689a','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','inbox_take(p_id text, p_token text)','75e24eee8d588dd11018b2275360246d','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','login(p_id text, p_otp text)','819684e8272e12b3ddfc95da6c483e84','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','logout(p_id text, p_token text)','54ffcfe1742810c52f9c54a1fef780e6','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','olm_claim(p_id text, p_token text, p_peer text)','af634762e32cda306bb5f7f52a10a9cd','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','olm_claim2(p_peer text)','5680cbf4566e17eafd578929e7d4e4c7','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','olm_count(p_id text, p_token text)','79a0dfe61ea08d700f5acaa9e6b4be4e','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','olm_identity(p_id text)','932f28752d01204966fc5891dd602529','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','olm_publish(p_id text, p_token text, p_ik text, p_sk text, p_otks jsonb, p_fallback jsonb)','07ee7384196c2a885d302ea2955a4a8d','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','pin_clear(p_id text, p_token text)','2109a1b196a0ddf5f8310a99658c838a','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','pin_setup(p_id text, p_token text, p_verifier text, p_secret text)','4d893f8d349be3ad596f2f0562f6b3e2','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','pin_setup2(p_id text, p_token text, p_verifier text, p_secret text, p_device text)','464675cf32659932efb224c1c28b9284','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','pin_unlock(p_id text, p_verifier text)','bf1cbef7af58386d41e4f937c843bbe0','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','pin_unlock2(p_id text, p_device text, p_verifier text)','649ac631776f9e35f8aa914e8c17d087','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','pq_get(p_id text)','df73eac102dc5f5a36fd18f9d811b59a','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','pq_publish(p_id text, p_token text, p_pk text, p_sig text)','16d08ba9abb0cc9a76bbb1d0981a00fa','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','purge_idle()','853013027230506f6e63fe66558cd499','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','purge_one(p_id text)','b1198e12839723a9b1e30655956bd210','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','push_ring(p_box text)','119fd86078d83f2aaa07e8b62e74d683','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','push_test(p_id text, p_token text)','749c485f2c552b1f884960006359a84c','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','rate_check(p_kind text, p_max integer, p_window interval)','da45ffafd3882e9e471d3981ad664c88','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','register(p_id text, p_key text, p_token text)','413993586ddfec4c88be53b6822cb967','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','remove_sub(p_id text, p_token text, p_endpoint text)','0f89f3e9e95585da8fef5e21be2ce11f','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','report_bug(p_id text, p_token text, p_text text, p_info text)','07d3762aa5690ab7a6ce3d5faf84b704','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','report_user(p_id text, p_token text, p_target text, p_target_id text, p_reason text, p_text text, p_evidence text)','72a644dcf4534ead7b21adf201d96af4','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','req_ip()','ede0e38ff6c10ae181b1366162f3e9bb','a2be2934f9488caf53044c45a8e7d997','true'),
+  ('Funktion','save_sub(p_id text, p_token text, p_endpoint text)','73be1c6fe35ba8e6ab0e8e1df6de59a1','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','touch(p_id text, p_token text, p_days integer)','dbcb3a17928d4d65c48ecfacbbf8fc93','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','users_cleanup()','bf74b3fca6db0d4ac3b07023a5769215','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','vapid(p_public text, p_private jsonb)','7db27b1e9f8dee9caf1dd10bc1ec6bf0','7faab1deb7e4b50fed1da1a73918c256','false'),
+  ('Funktion','verify_cancel(p_id text, p_token text, p_tok text)','df4cd8b664848929253a65239ffc1cab','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','verify_put(p_id text, p_token text, p_tok text, p_box text, p_hours integer)','ae79f342e848cd4349919eb209b69c23','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Funktion','verify_take(p_tok text)','ffccbfea28d710cbdcc87e513918acef','7faab1deb7e4b50fed1da1a73918c256','true'),
+  ('Tabelle','abuse_reports','78405cb13e1960198421ff3ea657e0e5','-','true'),
+  ('Tabelle','bug_reports','4eee36b427784ec4c7118b459ae9b931','-','true'),
+  ('Tabelle','claim_count','ea87e877f895bdcc818bc0abf7aa7edd','-','true'),
+  ('Tabelle','claim_log','0c50fae5716a136c43cc9995d220abe6','-','true'),
+  ('Tabelle','deleted_ids','4f0b0f5ecb69947b0dedf31bf8331572','-','true'),
+  ('Tabelle','inbox','b8f6589c8dfffba36703b38bf27397e8','-','true'),
+  ('Tabelle','olm_ids','85301018a550ca195e44a437d352b1ad','-','true'),
+  ('Tabelle','olm_otks','ef22e437bd13bdc0036f0d88f3e87db4','-','true'),
+  ('Tabelle','pin_vault','5077c6401fa2149ca7b563f2f8707111','-','true'),
+  ('Tabelle','pq_keys','e8e264d762cc5c03948279e3e2d93d35','-','true'),
+  ('Tabelle','push_config','610419dfe70e17f0f171c86da2813b53','-','true'),
+  ('Tabelle','push_subs','2eeddbacc01beb12ffa7ab356382c338','-','true'),
+  ('Tabelle','rate_log','dc812101fa5465f11824952fe674de98','-','true'),
+  ('Tabelle','sessions','85e6b3156145c104a29014a0bbecb576','-','true'),
+  ('Tabelle','users','ba0f91c3107698e13e80aa60ce21df04','-','true'),
+  ('Tabelle','verify_links','32474891010303cfc4e6c24c42a92dfa','-','true')
 ),
 vergleich as (
   select coalesce(e.art, f.art) as art, coalesce(e.name, f.name) as name,
-    case when f.fp is null then 'fehlt' when e.fp is null then 'zusätzlich' when e.fp = f.fp then 'gleich' else 'ANDERS' end as ergebnis
+    case when f.name is null then 'fehlt' when e.name is null then 'zusätzlich'
+         when e.code = f.code and e.einst = f.einst and e.anon = f.anon then 'gleich'
+         else 'ANDERS:' || case when e.code <> f.code then ' Code' else '' end
+                        || case when e.einst <> f.einst then ' Einstellung' else '' end
+                        || case when e.anon <> f.anon then ' Zugriff' else '' end end as ergebnis
   from erwartet e full join f on f.art = e.art and f.name = e.name
 ),
 schutz as (
@@ -102,7 +109,7 @@ schutz as (
 select art, name, ergebnis from (
   select 0 as o, art, name, ergebnis from schutz
   union all
-  select 1, 'Gesamt', count(*) filter (where ergebnis = 'gleich') || ' von ' || (select count(*) from erwartet) || ' gleich', 
+  select 1, 'Gesamt', count(*) filter (where ergebnis = 'gleich') || ' von ' || (select count(*) from erwartet) || ' gleich',
     case when count(*) filter (where ergebnis <> 'gleich') = 0 then 'alles gleich' else count(*) filter (where ergebnis <> 'gleich') || ' Abweichungen' end
   from vergleich
   union all
