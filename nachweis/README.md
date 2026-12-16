@@ -15,6 +15,7 @@ durch eine Fachfirma ist vor dem Start in den App-Stores geplant.
 | `kontrolle_echter_server.sql` | Abgleich: läuft auf dem echten Server genau dieser Code? |
 | `notify.ts` | Die Funktion für Benachrichtigungen (ohne Inhalt, ohne Absender) |
 | `app_nachweis.py` | Prüfungen an der echten App gegen den echten Server-Code (N1 bis N11) |
+| `gleichzeitig_nachweis.py` | 6 Prüfungen: Die Grenzen am Server halten auch bei vielen gleichzeitigen Anfragen (G1 bis G6) |
 | `update_nachweis.py` | 13 Prüfungen am Update-Schutz (U1 bis U13) und seine bekannte Lücke (Austausch von `sw.js`) |
 | `bericht_*.md`, `bericht_server.txt` | Ergebnisse des letzten Laufs |
 
@@ -77,6 +78,7 @@ pip install playwright "psycopg[binary]" cryptography
 playwright install chromium
 python3 app_nachweis.py
 python3 update_nachweis.py
+python3 gleichzeitig_nachweis.py
 ```
 
 Was geprüft wird, unter anderem: Die sichtbare ID geht nie an den Server (N1). Fremde können nur
@@ -84,7 +86,7 @@ eine Nachricht schicken (N2). Tauscht der Server Schlüssel aus, fällt das bei 
 Kein Nachrichtentext im Netz oder auf dem Server, Umschläge mit vier festen Größen: Texte bis 500 Buchstaben sehen von außen gleich groß aus, bei längeren erkennt der Server die nächste Größe, nicht den Inhalt (N4). Ein bekannter
 Schlüssel wird nie ersetzt (N5). Selbstlöschen und Einmal-Fotos (N6). Nichts Lesbares auf dem
 Handy außer dem Nötigsten, auch nicht, mit wem man schreibt (N7). Einmal-Code-Anmeldung (N8). Keine Verbindung zu fremden
-Adressen (N9). Notfall-Code löscht alles (N10). Fremde mit veränderter App können niemanden in Gruppen stecken, sich nicht „Kundendienst“ nennen und nicht sehen, wann ihre Nachricht geöffnet wurde; Einladungs- und Prüf-Links gehen nur nach Rückfrage (N11). Bearbeiten nur durch den Absender und nur 15 Minuten lang, erneut Gesendetes kommt nie doppelt an, Links öffnen erst nach Rückfrage, Entwürfe bleiben in ihrem Chat (N12). Stumm auf Zeit, Archiv, Merken und mehrere Fotos (N13). Kontakt-Profil, Vorschau und Fotos ansehen (N14). Videos kommen vollständig an, ohne Ort und Gerät aus dem Original (N15). „Schreibt gerade“ nur, wenn beide es wollen (N16). Umfragen und Gruppen-Admins (N17). Update-Schutz gegen veränderte, fremd
+Adressen (N9). Notfall-Code löscht alles (N10). Fremde mit veränderter App können niemanden in Gruppen stecken, sich nicht „Kundendienst“ nennen und nicht sehen, wann ihre Nachricht geöffnet wurde; Einladungs- und Prüf-Links gehen nur nach Rückfrage (N11). Bearbeiten nur durch den Absender und nur 15 Minuten lang, erneut Gesendetes kommt nie doppelt an, Links öffnen erst nach Rückfrage, Entwürfe bleiben in ihrem Chat (N12). Stumm auf Zeit, Archiv, Merken und mehrere Fotos (N13). Kontakt-Profil, Vorschau und Fotos ansehen (N14). Videos kommen vollständig an, ohne Ort und Gerät aus dem Original (N15). „Schreibt gerade“ nur, wenn beide es wollen (N16). Umfragen und Gruppen-Admins (N17). Angriffe eines Kontakts oder Servers mit veränderter Software: eingeschleuster Code, gefälschte Uhrzeit, Bild-Bomben, falsche Antworten (N18). Update-Schutz gegen veränderte, fremd
 unterschriebene, unsignierte und ältere Versionen (U1 bis U6), auch auf einem neuen Gerät oder nach gelöschtem Speicher: dann Sperrseite statt App (U7 bis U9). Große Warnung, wenn `sw.js` ausgetauscht wird (U10). Nebenseiten wie `datenschutz.html` dürfen keine Skripte ausführen, und die gespeicherte App wird bei jedem Start mit der Unterschrift geprüft (U11 bis U13).
 
 ## 5. Für den Betreiber: echten Server abgleichen

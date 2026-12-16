@@ -1,9 +1,9 @@
 # One Message: Nachweis App
 
-Geprüfte Datei: index.html, SHA-256 d19f7b983951e788f1dae025539461b5228da2d16291ec30a5e25cb119b225e4
+Geprüfte Datei: index.html, SHA-256 2171cb385a26e3f2afee126ace127dc7b3bae239d5af4336a80f9778281fa374
 
-Zeit: 2026-12-16 12:55  
-Ergebnis: 61 von 61 bestanden
+Zeit: 2026-12-16 14:27  
+Ergebnis: 66 von 66 bestanden
 
 | Nr | Aussage | Ergebnis |
 |---|---|---|
@@ -63,6 +63,11 @@ Ergebnis: 61 von 61 bestanden
 | N16.1 | „Schreibt gerade“ ist von Anfang an aus, klappt nur, wenn es beide einschalten, und verschwindet von allein | bestanden |
 | N17.1 | Umfrage: Alle sehen dieselben Stimmen, umentscheiden geht, doppelt abstimmen nicht | bestanden |
 | N17.2 | Nur der Ersteller ernennt Admins; Admins dürfen ändern, andere und ehemalige Admins nicht | bestanden |
+| N18.1 | Eingeschleuster Code in Text, Name, Karte, Bild, Umfrage, Video, Gruppe läuft nie, und kaputte Nachrichten halten nichts auf | bestanden |
+| N18.2 | Mit gefälschter Uhrzeit lässt sich eine Nachricht nach Tagen nicht mehr ändern | bestanden |
+| N18.3 | Prüf-Links aus dem Chat werden immer abgelehnt, auch über den kurzen Link | bestanden |
+| N18.4 | Winziges Bild mit riesigen Maßen wird nicht gezeichnet, normale Bilder schon; überlange Texte werden gekürzt | bestanden |
+| N18.5 | Ein bösartiger Server kann die App nicht übernehmen, keine Schlüssel austauschen und nichts ohne Rückfrage löschen; danach geht alles normal weiter | bestanden |
 | N9.1 | Die App hat während des ganzen Tests keine andere Adresse kontaktiert (kein Tracking, keine Werbung) | bestanden |
 | N9.2 | Die Sicherheitsregel der Seite (CSP) blockiert Verbindungen zu fremden Adressen | bestanden |
 | N10.1 | Mit falschem Passwort bleibt die App gesperrt | bestanden |

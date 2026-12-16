@@ -523,6 +523,44 @@ with sync_playwright() as pw:
     pruef("N17.2", "Nur der Ersteller ernennt Admins; Admins dürfen ändern, andere und ehemalige Admins nicht",
           kein and admin and darf and entzogen and A.evaluate(ag + ".members.length===3") and G.evaluate("!!%s&&%s.members.length===3" % (ag, ag)), f"{kein} {admin} {darf} {entzogen}")
 
+    # ---------- N18 Kontakt oder Server mit veränderter App ----------
+    X1 = "<img src=x onerror=PWN=1><svg onload=PWN=1>"; J = json.dumps
+    A.evaluate("home()"); A.evaluate("chat(%r)" % idb); B.evaluate("home()"); B.evaluate("chat(%r)" % ida); A.wait_for_timeout(1500); A.evaluate("window.PWN=0;0")
+    roh = lambda f: B.evaluate("(f)=>send(open.peers[0],f,false,{u:randomId(),s:Date.now()})", f)
+    for f in (X1, "\x00card:" + J({"i": ida, "n": X1}), "\x00img:data:image/jpeg;base64,/9j/\" onerror=PWN=1 x=\"", "\x00img:javascript:PWN=1", "\x00voice:data:audio/wav;base64,\"><img src=x onerror=PWN=1>",
+              "\x00once:" + J({"p": "data:text/html," + X1}), "\x00reply:" + J({"id": "x", "t": X1, "w": ida}) + "\n" + X1, "\x00profile:" + J({"n": X1, "p": "data:image/svg+xml," + X1}),
+              "📊 Umfrage\n" + X1 + "\n• " + X1 + "\n• b", "\x00video:" + J({"t": "video/mp4", "d": 1, "x": "A" * 43 + "=", "p": X1}), "https://a.b/\"onclick=PWN=1// https://[::1 http://%zz",
+              "\x00react:" + J({"id": "__proto__", "e": "👍"}), "\x00react:null", "\x00rcpt:" + J({"k": "r", "u": ["__proto__", None, 5]}), "\x00group:null\nhallo", "\x00group:5\nhallo",
+              "\x00group:" + J({"g": "AAAAAAAAAAAAAAAA", "n": X1, "m": [idb, ida], "d": X1, "a": [X1, "__proto__"], "w": ["a", {}], "p": X1, "u": True}) + "\n" + X1, "\x00ttl:-1\nx", "\x00react:" + J({"id": "A" * 16, "e": "▶", "i": 0, "n": 12, "d": "!!", "m": X1}), "\x00unbekannt:" + X1, "\x00"): roh(f)
+    roh("ENDE-N18"); da = warte(A, "$('msgs').innerText.includes('ENDE-N18')", 90); A.evaluate("info(true)"); A.wait_for_timeout(500); A.evaluate("home()"); A.evaluate("tab('contacts')"); A.evaluate("tab('chats')"); A.wait_for_timeout(500)
+    pruef("N18.1", "Eingeschleuster Code in Text, Name, Karte, Bild, Umfrage, Video, Gruppe läuft nie, und kaputte Nachrichten halten nichts auf",
+          da and A.evaluate("window.PWN===0&&!document.querySelector('#msgs [onerror],#msgs [onload],#msgs [onclick]')&&Object.keys(Object.prototype).length===0"))
+    A.evaluate("chat(%r)" % idb); roh2 = "send(open.peers[0],%r,true,{u:randomId(),s:Date.now()-3*864e5+60000})"
+    B.evaluate("send(open.peers[0],'Wir treffen uns um 8',false,{u:'CCCCCCCCCCCCCCCC',s:Date.now()})"); warte(A, "$('msgs').innerText.includes('um 8')"); A.wait_for_timeout(6000)
+    A.evaluate("(async()=>{const r=await getMsg(%r);r.at=r.rx=Date.now()-3*864e5;await putMsg(r);me.drain=Date.now()-60000})()" % (idb + ":CCCCCCCCCCCCCCCC"))
+    B.evaluate("send(open.peers[0],REACT+JSON.stringify({id:'CCCCCCCCCCCCCCCC',e:EDIT,n:'Nie gesagt'}),true,{u:randomId(),s:Date.now()-3*864e5+60000})"); A.wait_for_timeout(8000)
+    pruef("N18.2", "Mit gefälschter Uhrzeit lässt sich eine Nachricht nach Tagen nicht mehr ändern", A.evaluate("getMsg(%r).then(r=>r.text==='Wir treffen uns um 8')" % (idb + ":CCCCCCCCCCCCCCCC")))
+    v = "#v=" + "A" * 22 + "." + "B" * 43
+    nein = A.evaluate("(async()=>{const o=[];for(const p of [location.origin+location.pathname,location.origin+'/x/',%r,%r])o.push(await openLink(p+%r).then(()=>'offen').catch(e=>/anderen Weg/.test(e.message)?'nein':e.message));return o})()" % ("https://onemessagechat.github.io/", "https://onemessagechat.github.io/OneMessage/?a=1", v))
+    pruef("N18.3", "Prüf-Links aus dem Chat werden immer abgelehnt, auch über den kurzen Link", nein == ["nein"] * 4, str(nein))
+    import struct
+    bild = bytearray(base64.b64decode(A.evaluate("(()=>{const c=document.createElement('canvas');c.width=c.height=64;return c.toDataURL('image/jpeg').split(',')[1]})()"))); i = bild.index(b"\xff\xc0"); gut = base64.b64encode(bytes(bild)).decode()
+    bild[i + 5:i + 9] = struct.pack(">HH", 16000, 16000); bombe = base64.b64encode(bytes(bild)).decode()
+    roh("\x00img:data:image/jpeg;base64," + bombe); roh("\x00img:data:image/jpeg;base64," + gut); roh("https://a.b/" + "." * 300000 + "a"); roh("ENDE-BILD"); da = warte(A, "$('msgs').innerText.includes('ENDE-BILD')", 60)
+    pruef("N18.4", "Winziges Bild mit riesigen Maßen wird nicht gezeichnet, normale Bilder schon; überlange Texte werden gekürzt",
+          da and A.evaluate("![...document.querySelectorAll('#msgs img')].some(x=>x.naturalWidth>4096)&&$('msgs').innerText.includes('Foto lässt sich nicht anzeigen')&&[...document.querySelectorAll('#msgs .msg.pic img')].some(x=>x.naturalWidth===64)&&[...open.bubbles.values()].every(e=>e.rec.text.startsWith('\\u0000')||e.rec.text.length<8100)"))
+    import random; random.seed(3); muell = [None, [], {}, "", X1, 0, -1, True, [None], [{}], [{"id": 1}], [{"id": "a", "env": X1}], [{"id": 1, "env": "A" * 2856}], {"ik": X1, "sk": X1, "k": X1, "s": X1}, {"pk": X1, "sig": X1}, [{"id": n, "env": None} for n in range(50)]]
+    def boese(r):
+        if random.random() < .35: return r.fulfill(status=random.choice([400, 401, 404, 500, 503]), content_type="application/json", body=J({"message": X1 + " Anmeldung fehlgeschlagen"}))
+        r.fulfill(status=200, content_type="application/json", body=J(random.choice(muell)))
+    A.context.route(SERVER + "/rest/v1/rpc/*", boese)
+    for _ in range(4):
+        for e in ("home()", "chat(%r).catch(()=>0)" % idb, "post(open,'Im Sturm').catch(()=>0)", "addContact('ABCD2345').catch(()=>0)", "poll()", "pqReady().catch(()=>0)", "keysUp().catch(()=>0)", "touch(true)"): A.evaluate("()=>{%s}" % e); A.wait_for_timeout(300)
+    A.wait_for_timeout(3000); heil = A.evaluate("window.PWN===0&&!!me.verified[%r]&&!!me.contacts[%r]&&me.id===%r" % (idb, idb, ida)); A.context.unroute(SERVER + "/rest/v1/rpc/*", boese)
+    A.evaluate("$('gone').hidden=true;home()"); A.evaluate("chat(%r)" % idb); A.wait_for_timeout(3000); sag(A, "Nach dem Sturm"); weiter = warte(B, "$('msgs').innerText.includes('Nach dem Sturm')", 40)
+    A.evaluate("$('gone').hidden=false;$('gonego').click()"); A.wait_for_timeout(400); fragt = A.is_visible("#cfin"); A.click("#cfno"); A.evaluate("$('gone').hidden=true")
+    pruef("N18.5", "Ein bösartiger Server kann die App nicht übernehmen, keine Schlüssel austauschen und nichts ohne Rückfrage löschen; danach geht alles normal weiter", heil and weiter and fragt and A.evaluate("!!localStorage.getItem(STORE)"), f"{heil} {weiter} {fragt}")
+
     # ---------- N9 Nur der eigene Server ----------
     fremd = [x[1] for x in NETZ if not (x[1].startswith(SERVER) or x[1].startswith(f"http://localhost:{PORT}") or x[1].startswith("data:") or x[1].startswith("blob:"))]
     pruef("N9.1", "Die App hat während des ganzen Tests keine andere Adresse kontaktiert (kein Tracking, keine Werbung)", not fremd, ", ".join(sorted(set(fremd)))[:200])
