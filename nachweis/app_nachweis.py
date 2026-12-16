@@ -221,6 +221,7 @@ with sync_playwright() as pw:
     geheim = "GEHEIM-" + secrets.token_hex(6)
     kurz_vorher = len(NETZ)
     sag(A, geheim + " kurz")
+    sag(A, "y" * 500)
     lang = geheim + "-LANG " + ("x" * 1500)
     sag(A, lang)
     angekommen = warte(B, "[...document.querySelectorAll('#msgs .msg')].some(m=>m.innerText.includes(%r))" % (geheim + "-LANG"), 40)
@@ -230,8 +231,8 @@ with sync_playwright() as pw:
     umschlaege = [json.loads(x[2]) for x in NETZ if x[1].endswith("/inbox_put2")]
     laengen = sorted({len(u["p_env"]) for u in umschlaege})
     neue = [len(json.loads(x[2])["p_env"]) for x in NETZ[kurz_vorher:] if x[1].endswith("/inbox_put2") and x[0] == "A"]
-    pruef("N4.4", "Alle Umschläge haben feste Größen; kurze und lange Nachricht sind gleich groß",
-          len(laengen) <= 4 and len(set(neue[:2])) == 1, f"Größen: {laengen}, die zwei Nachrichten: {neue[:2]}")
+    pruef("N4.4", "Alle Umschläge haben eine von vier festen Größen; Texte bis 500 Buchstaben sind von außen gleich groß, längere fallen in die nächste feste Größe",
+          set(laengen) <= {2856, 21972, 174888, 699176} and neue[:3] == [2856, 2856, 21972], f"Größen: {laengen}, die drei Nachrichten: {neue[:3]}")
     pruef("N4.5", "Umschläge nennen den Absender nicht (weder ID noch Server-Code von A im Umschlag)",
           not any(ida in u["p_env"] or sids[0] in u["p_env"] or sids[1] in u["p_env"] for u in umschlaege)
           and set(umschlaege[0].keys()) == {"p_box", "p_env", "p_pow"})
@@ -269,7 +270,8 @@ with sync_playwright() as pw:
     A.evaluate("onceNext=true")
     A.evaluate("""(async()=>{const c=document.createElement('canvas');c.width=300;c.height=200;const g=c.getContext('2d');g.fillStyle='#3a7';g.fillRect(0,0,300,200);
       const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));const f=new File([b],'x.jpg',{type:'image/jpeg'});const dt=new DataTransfer();dt.items.add(f);$('file').files=dt.files;await $('file').onchange()})()""")
-    A.wait_for_timeout(2000)
+    A.wait_for_timeout(500); A.click("#ppgo")  # erst Vorschau, dann senden
+    A.wait_for_timeout(2500)
     pruef("N6.2", "Einmal-Foto: Der Absender behält das Bild nicht",
           A.evaluate("chatMsgs(open.id).then(l=>l.filter(r=>r.text.startsWith(ONCE)).length>0&&l.filter(r=>r.text.startsWith(ONCE)).every(r=>!onceOf(r.text).p))"))
     warte(B, "!!document.querySelector('#msgs .msg.oncemsg .once.ready')", 30)
@@ -352,6 +354,68 @@ with sync_playwright() as pw:
     F.evaluate("(()=>{for(const v of Object.values(me.vlinks))if(v.qr)v.exp=Date.now()-60000;save()})()")
     W.evaluate("handleScan(%r)" % code); warte(W, "!!(me.verified||{})[%r]" % idf, 20); F.wait_for_timeout(8000)
     pruef("N11.9", "Ein abgelaufener Prüf-Code vom Treffen macht beim Zeigenden niemanden mehr grün", not F.evaluate("!!(me.verified||{})[%r]" % idw))
+
+    # ---------- N12 Alltag: Bearbeiten, erneut senden, Links, Entwürfe, Aufnahme, Foto-Vorschau ----------
+    A.evaluate("chat(%r)" % idb); B.evaluate("chat(%r)" % ida); A.wait_for_timeout(1500)
+    sag(A, "Treffen um 17 Uhr"); warte(B, "[...document.querySelectorAll('#msgs .msg')].some(m=>m.innerText.includes('Treffen um 17 Uhr'))")
+    hol = "(async()=>{const k=[...open.bubbles.values()].find(e=>e.rec.text.includes(%r));return k&&k.rec.u})()"
+    u1 = A.evaluate(hol % "Treffen um 17 Uhr")
+    A.evaluate("(()=>{selected=[...open.bubbles.values()].find(e=>e.rec.u===%r);$('editbtn').click()})()" % u1)
+    feld = A.input_value("#text"); sag(A, "Treffen um 18 Uhr")
+    neu = warte(B, "(()=>{const t=$('msgs').innerText;return t.includes('Treffen um 18 Uhr')&&t.includes('bearbeitet')&&!t.includes('Treffen um 17 Uhr')})()")
+    pruef("N12.1", "Bearbeiten: Der neue Text ersetzt den alten auf beiden Geräten und ist als „bearbeitet“ markiert",
+          feld == "Treffen um 17 Uhr" and neu and A.evaluate("$('msgs').innerText.includes('bearbeitet')"))
+    edit = "send(open.peers[0],REACT+JSON.stringify({id:%r,e:EDIT,n:%r}),true)"
+    B.evaluate("(async()=>{const r=await getMsg(%r);r.at=Date.now()-20*60000;await putMsg(r)})()" % (ida + ":" + u1))
+    A.evaluate(edit % (u1, "Zu spät geändert")); sag(B, "Nachricht von B"); warte(A, "$('msgs').innerText.includes('Nachricht von B')")
+    u2 = B.evaluate(hol % "Nachricht von B"); A.evaluate(edit % (u2, "Von A untergeschoben")); B.wait_for_timeout(7000)
+    alle = B.evaluate("(async()=>JSON.stringify(await chatMsgs(%r)))()" % ida)
+    pruef("N12.2", "Nach 15 Minuten lässt sich nichts mehr ändern, und niemand kann Nachrichten der anderen Person ändern",
+          "Zu spät geändert" not in alle and "untergeschoben" not in alle and "Nachricht von B" in alle)
+    _, G = browser(b, "G"); idg = anlegen(G); G.evaluate("addContact(%r)" % idb); G.evaluate("chat(%r)" % idb); G.wait_for_timeout(1500)
+    sag(G, "Erste Nachricht von G"); warte(B, "!!(me.pending||{})[%r]" % idg)
+    u3 = G.evaluate(hol % "Erste Nachricht")
+    G.evaluate("me.tofu={...me.tofu,[open.id]:open.keys[open.id].fp}")  # G hat die Sperre in seiner eigenen App ausgebaut
+    G.evaluate(edit % (u3, "Zweite Nachricht getarnt")); B.wait_for_timeout(7000)
+    alle = B.evaluate("(async()=>JSON.stringify(await chatMsgs(%r)))()" % idg)
+    pruef("N12.3", "Ein Fremder kann mit „Bearbeiten“ keine zweite Nachricht einschleusen", "Erste Nachricht" in alle and "getarnt" not in alle)
+
+    sperre = lambda r: r.abort()
+    A.context.route(SERVER + "/rest/v1/rpc/*", sperre); sag(A, "Im Funkloch geschrieben")
+    weg = warte(A, "$('msgs').innerText.includes('Nicht gesendet')"); A.context.unroute(SERVER + "/rest/v1/rpc/*", sperre)
+    u4 = A.evaluate(hol % "Im Funkloch")
+    wieder = "(()=>{selected=[...open.bubbles.values()].find(e=>e.rec.u===%r);return %s})()"
+    sichtbar = A.evaluate(wieder % (u4, "stuck(selected.rec)"))
+    A.evaluate(wieder % (u4, "$('retrybtn').onclick()")); an = warte(B, "$('msgs').innerText.includes('Im Funkloch')")
+    A.evaluate("(async()=>{const r=await getMsg('me:'+%r);r.st={};await resend(open,r)})()" % u4); B.wait_for_timeout(7000)
+    pruef("N12.4", "Nicht gesendete Nachrichten lassen sich erneut senden und kommen nie doppelt an",
+          weg and sichtbar and an and B.evaluate("[...document.querySelectorAll('#msgs .msg')].filter(m=>m.innerText.includes('Im Funkloch')).length") == 1
+          and not A.evaluate("$('msgs').innerText.includes('Nicht gesendet')"))
+
+    n0 = len(NETZ); sag(A, "Schau mal https://boese.example/@signal.org.html) und javascript:alert(1)"); warte(B, "!!document.querySelector('#msgs .lnk')")
+    B.evaluate("window.offen=[];window.open=(...x)=>{offen.push(x)};0"); links = B.evaluate("[...document.querySelectorAll('#msgs .lnk')].map(x=>x.textContent)")
+    B.evaluate("document.querySelector('#msgs .lnk').click()"); B.wait_for_timeout(400); text = B.inner_text("#cftitle"); B.click("#cfno"); B.wait_for_timeout(300)
+    vorher = B.evaluate("offen.length"); B.evaluate("document.querySelector('#msgs .lnk').click()"); B.wait_for_timeout(400); B.click("#cfok"); B.wait_for_timeout(300)
+    off = B.evaluate("offen")
+    pruef("N12.5", "Links öffnen erst nach Rückfrage mit der echten Adresse, ohne Vorschau und ohne Herkunft zu verraten",
+          links == ["https://boese.example/@signal.org.html"] and text == "boese.example öffnen?" and vorher == 0 and len(off) == 1 and "noreferrer" in off[0][2]
+          and not any("boese.example" in x[1] for x in NETZ[n0:]))
+
+    ANDERER = idg; A.evaluate("addContact(%r)" % idg)
+    A.evaluate("$('text').focus()"); A.fill("#text", "Nur für B gedacht"); A.evaluate("home()"); A.evaluate("tab('chats')"); A.wait_for_timeout(800); liste = A.inner_text("#home")
+    A.evaluate("chat(%r)" % ANDERER); A.wait_for_timeout(800); fremd_feld = A.input_value("#text"); A.evaluate("chat(%r)" % idb); A.wait_for_timeout(800)
+    zurueck = A.input_value("#text"); A.evaluate("flushSave()"); A.wait_for_timeout(500); roh = A.evaluate("JSON.stringify(localStorage)")
+    pruef("N12.6", "Ein angefangener Text bleibt in seinem Chat, landet nie in einem anderen und liegt nur verschlüsselt auf dem Handy",
+          zurueck == "Nur für B gedacht" and fremd_feld == "" and "Entwurf" in liste and "Nur für B" not in roh,
+          f"zurück: {zurueck!r}, anderer Chat: {fremd_feld!r}, Liste: {liste[:300]!r}, Klartext im Speicher: {'Nur für B' in roh}")
+    A.evaluate("$('text').value='Erste'"); A.evaluate("$('send').requestSubmit()"); A.fill("#text", "Schon die nächste"); A.wait_for_timeout(3000)
+    rest = A.input_value("#text"); A.fill("#text", "")
+    pruef("N12.7", "Was man während des Sendens weiterschreibt, geht nicht verloren", rest == "Schon die nächste")
+
+    n0 = A.evaluate("open.bubbles.size"); A.evaluate("""(async()=>{const c=document.createElement('canvas');c.width=400;c.height=300;c.getContext('2d').fillRect(0,0,400,300);
+      const bl=await new Promise(r=>c.toBlob(r,'image/png'));const d=new DataTransfer();d.items.add(new File([bl],'x.png',{type:'image/png'}));$('file').files=d.files;await $('file').onchange({target:$('file')})})()"""); A.wait_for_timeout(1500)
+    zeigt = A.is_visible("#photoprev"); n1 = A.evaluate("open.bubbles.size"); A.click("#ppx"); A.wait_for_timeout(1000)
+    pruef("N12.8", "Ein Foto wird erst gezeigt und geht nur nach dem Antippen von Senden raus", zeigt and n0 == n1 == A.evaluate("open.bubbles.size") and not A.evaluate("$('ppimg').src"))
 
     # ---------- N9 Nur der eigene Server ----------
     fremd = [x[1] for x in NETZ if not (x[1].startswith(SERVER) or x[1].startswith(f"http://localhost:{PORT}") or x[1].startswith("data:") or x[1].startswith("blob:"))]

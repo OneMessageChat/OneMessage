@@ -1,9 +1,9 @@
 # One Message: Nachweis App
 
-Geprüfte Datei: index.html, SHA-256 e47203aff061c80a5e0dd400a2c8804b48746d1eeed9ee6381229f935c34fdcf
+Geprüfte Datei: index.html, SHA-256 95ccbb3e6e1e8bc7b5a762b90ca7ad9215811e859692f62d2369d184c8385977
 
-Zeit: 2026-12-16 03:09  
-Ergebnis: 38 von 38 bestanden
+Zeit: 2026-12-16 11:31  
+Ergebnis: 46 von 46 bestanden
 
 | Nr | Aussage | Ergebnis |
 |---|---|---|
@@ -16,7 +16,7 @@ Ergebnis: 38 von 38 bestanden
 | N4.1 | Mit dem echten Code (QR beim Treffen) sind beide Seiten geprüft | bestanden |
 | N4.2 | Nachrichten kommen beim Empfänger lesbar an | bestanden |
 | N4.3 | Der Nachrichtentext geht nie im Klartext über das Netz (alle Anfragen mitgeschnitten) | bestanden |
-| N4.4 | Alle Umschläge haben feste Größen; kurze und lange Nachricht sind gleich groß | bestanden |
+| N4.4 | Alle Umschläge haben eine von vier festen Größen; Texte bis 500 Buchstaben sind von außen gleich groß, längere fallen in die nächste feste Größe | bestanden |
 | N4.5 | Umschläge nennen den Absender nicht (weder ID noch Server-Code von A im Umschlag) | bestanden |
 | N4.6 | Auf dem Server liegt nichts im Klartext (Briefkasten-Tabelle durchsucht) | bestanden |
 | N5.1 | Tauscht der Server später den Schlüssel eines geprüften Kontakts, benutzt die App weiter den alten | bestanden |
@@ -40,6 +40,14 @@ Ergebnis: 38 von 38 bestanden
 | N11.7 | Prüf-Link öffnen macht niemanden von allein grün: Rückfrage mit der ID, Abbruch ändert nichts | bestanden |
 | N11.8 | Nach der Zustimmung prüft der Link beide Seiten; erst jetzt geht die zurückgehaltene Quittung raus | bestanden |
 | N11.9 | Ein abgelaufener Prüf-Code vom Treffen macht beim Zeigenden niemanden mehr grün | bestanden |
+| N12.1 | Bearbeiten: Der neue Text ersetzt den alten auf beiden Geräten und ist als „bearbeitet“ markiert | bestanden |
+| N12.2 | Nach 15 Minuten lässt sich nichts mehr ändern, und niemand kann Nachrichten der anderen Person ändern | bestanden |
+| N12.3 | Ein Fremder kann mit „Bearbeiten“ keine zweite Nachricht einschleusen | bestanden |
+| N12.4 | Nicht gesendete Nachrichten lassen sich erneut senden und kommen nie doppelt an | bestanden |
+| N12.5 | Links öffnen erst nach Rückfrage mit der echten Adresse, ohne Vorschau und ohne Herkunft zu verraten | bestanden |
+| N12.6 | Ein angefangener Text bleibt in seinem Chat, landet nie in einem anderen und liegt nur verschlüsselt auf dem Handy | bestanden |
+| N12.7 | Was man während des Sendens weiterschreibt, geht nicht verloren | bestanden |
+| N12.8 | Ein Foto wird erst gezeigt und geht nur nach dem Antippen von Senden raus | bestanden |
 | N9.1 | Die App hat während des ganzen Tests keine andere Adresse kontaktiert (kein Tracking, keine Werbung) | bestanden |
 | N9.2 | Die Sicherheitsregel der Seite (CSP) blockiert Verbindungen zu fremden Adressen | bestanden |
 | N10.1 | Mit falschem Passwort bleibt die App gesperrt | bestanden |
