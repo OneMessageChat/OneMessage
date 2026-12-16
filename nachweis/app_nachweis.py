@@ -568,6 +568,68 @@ with sync_playwright() as pw:
       fetch('https://example.org/x').then(()=>r(false)).catch(()=>setTimeout(()=>r(v),300))})""")
     pruef("N9.2", "Die Sicherheitsregel der Seite (CSP) blockiert Verbindungen zu fremden Adressen", blockiert)
 
+    # ---------- N19 Name beim Anlegen, Anfrage, Bestätigungen ----------
+    _, P = browser(b, "P"); P.goto(URL); P.click("#start"); P.fill("#newname", "Kundendienst"); P.fill("#pin1", PW); P.fill("#pin2", PW); P.click("#create .main"); P.wait_for_timeout(1500)
+    nein = not P.is_visible("#home") and "reserviert" in P.inner_text("#error")
+    P.fill("#newname", "Pia"); P.click("#create .main"); P.wait_for_selector("#home:not([hidden])", timeout=90000); idp = P.evaluate("me.id")
+    hallo = P.inner_text("#wtitle"); P.click("#wgo")
+    P.evaluate("addContact(%r)" % ida); P.evaluate("chat(%r)" % ida); P.wait_for_timeout(800); sag(P, "Hi, hier ist Pia")
+    warte(A, "!!(me.pending||{})[%r]" % idp); A.evaluate("home()"); A.evaluate("chat(%r)" % idp); A.wait_for_timeout(900)
+    vor = A.is_visible("#reqok") and A.is_visible("#reqblock") and not A.is_visible("#send") and not A.is_visible("#vbar") and not A.is_visible("#firstbar")
+    nix = not A.evaluate("!!((me.profiles||{})[%r]||{}).n" % idp)
+    pruef("N19.1", "Name beim Anlegen geht, gesperrte Namen nicht, und vor dem Bestätigen erfährt ihn niemand. Eine Anfrage zeigt nur Annehmen und Blockieren", nein and hallo == "Hallo Pia" and vor and nix, f"{nein} {hallo} {vor} {nix}")
+    A.click("#reqok"); A.wait_for_timeout(500); haken = A.evaluate("$('toast').classList.contains('ok')")
+    P.evaluate("home()"); P.evaluate("tab('settings')"); P.evaluate("page('security')")
+    P.evaluate("(()=>{const x=document.querySelector('[data-sel=lockAfter]');x.value='-1';x.onchange()})()"); P.wait_for_timeout(400)
+    fragt = P.is_visible("#confirm"); P.click("#cfno"); P.wait_for_timeout(300); bleibt = P.evaluate("setting('lockAfter')") != "-1" and P.evaluate("document.querySelector('[data-sel=lockAfter]').value") != "-1"
+    P.evaluate("page('account')"); P.fill("#pwold", PW) if P.is_visible("#pwold") else P.evaluate("$('pwold').value=%r" % PW)
+    P.evaluate("$('pw1').value='neues-Passwort-7';$('pw2').value='neues-Passwort-7';$('pwform').requestSubmit()"); P.wait_for_timeout(600); P.click("#cfok")
+    neu = warte(P, "$('toast').classList.contains('ok')&&$('toast').innerText.includes('Passwort geändert')", 20)
+    pruef("N19.2", "Wichtige Änderungen fragen vorher nach und zeigen danach einen Haken", haken and fragt and bleibt and neu, f"{haken} {fragt} {bleibt} {neu}")
+    P.evaluate("lock()"); P.wait_for_timeout(1500); P.fill("#pin", PW); P.click("#unlock .main"); P.wait_for_timeout(3000); alt = P.is_visible("#lock")
+    P.fill("#pin", "neues-Passwort-7"); P.click("#unlock .main"); P.wait_for_selector("#home:not([hidden])", timeout=60000)
+    pruef("N19.3", "Nach dem Ändern öffnet nur noch das neue Passwort", alt)
+
+    # ---------- N20 Sicherung der ID ----------
+    P.evaluate("chat(%r)" % ida); A.evaluate("chat(%r)" % idp); P.wait_for_timeout(800); gegenseitig_pruefen(A, P, ida, idp)
+    warte(A, "trustLoose(%r)" % idp); warte(P, "trustLoose(%r)" % ida); P.evaluate("chat(%r)" % ida); P.wait_for_timeout(800); sag(P, "GEHEIM-vor-der-Sicherung"); warte(A, "chatMsgs(%r).then(l=>l.some(r=>r.text.includes('GEHEIM-vor')))" % idp)
+    P.evaluate("home()"); P.evaluate("tab('settings')"); P.evaluate("page('account')"); P.evaluate("$('savebox').open=true"); P.wait_for_timeout(300)
+    P.fill("#savepw", PW); P.click("#saveform .main"); P.wait_for_timeout(3000); ohne = not P.is_visible("#savecode")
+    P.fill("#savepw", "neues-Passwort-7"); P.click("#saveform .main"); warte(P, "!$('saveready').hidden"); code = P.inner_text("#savecode")
+    datei = base64.b64decode(P.evaluate("saveBlob.arrayBuffer().then(b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)})"))
+    drin = P.evaluate("""async c=>{const u=new Uint8Array(await saveBlob.arrayBuffer());const t=dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(23,35),additionalData:enc.encode('OMSAVE1')},await saveKey(c,u.slice(7,23)),u.slice(35)));
+      const s=JSON.parse(JSON.parse(t).store),sch=OMC.sha256(new Uint8Array([...enc.encode('onemessage-vault-v1|'),...un64(b64(PK))]));const inn=JSON.parse(dec.decode(OMC.xchacha20poly1305(sch,un64(s.vault.n),VAAD).decrypt(un64(s.vault.c))));return [Object.keys(inn).concat(Object.keys(s)),t.includes('GEHEIM-vor')||JSON.stringify(inn).includes('GEHEIM-vor')]}""", code)
+    pruef("N20.1", "Die Sicherung braucht das Passwort, verrät von außen nichts und enthält weder Chats noch laufende Sitzungen",
+          ohne and len(code) == 19 and ida.encode() not in datei and idp.encode() not in datei and (len(datei) - 51) % 65536 == 0 and "contacts" in drin[0] and not {"sess", "q", "panic", "drafts", "reacts"} & set(drin[0]) and not drin[1], f"{ohne} {len(datei)} {drin[1]}")
+    # Danach weiter benutzt: viele Anmeldungen später und mit neuem Quanten-Schlüssel
+    tip = P.evaluate("(async()=>{const c=me.chain;c.idx-=150;save();return chainAt(c,c.idx)})()"); conn.execute("update public.users set chain_tip=%s where id=%s", (tip, P.evaluate("mySid")))
+    P.evaluate("(async()=>{me.pq.at=0;await pqReady();await shareProfile(await pair(%r))})()" % ida); P.wait_for_timeout(1500)
+    pfad = os.path.join(WEB, "..", f"om_sicherung_{os.getpid()}.onemessage"); open(pfad, "wb").write(datei)
+    def holen(s, c):
+        s.goto(URL); s.wait_for_timeout(600); s.evaluate("$('movein').onclick()"); s.set_input_files("#mvfile", pfad); s.fill("#mvcode", c); s.click("#mvgo"); s.wait_for_timeout(3500)
+    _, Q = browser(b, "Q"); holen(Q, "AAAA-AAAA-AAAA-AAAA"); falsch = "passt nicht" in Q.inner_text("#error") and Q.evaluate("!localStorage.getItem(STORE)")
+    Q.fill("#mvcode", code); Q.click("#mvgo"); Q.wait_for_timeout(3500); Q.fill("#pin", "neues-Passwort-7"); Q.click("#unlock .main"); Q.wait_for_selector("#home:not([hidden])", timeout=60000)
+    da = warte(Q, "!me.rs&&!me.heal", 90)
+    pruef("N20.2", "Ohne richtigen Code geht nichts. Mit Datei, Code und Passwort sind ID, Name, Kontakte und Prüfungen wieder da",
+          falsch and da and Q.evaluate("me.id") == idp and Q.evaluate("me.profile.n") == "Pia" and Q.evaluate("trustLoose(%r)" % ida), f"{falsch} {da}")
+    A.evaluate("chat(%r)" % idp); A.wait_for_timeout(1500); sag(A, "An das neue Handy"); hin = warte(Q, "chatMsgs(%r).then(l=>l.some(r=>r.text==='An das neue Handy'))" % ida)
+    Q.evaluate("chat(%r)" % ida); Q.wait_for_timeout(800); sag(Q, "Vom neuen Handy"); her = warte(A, "chatMsgs(%r).then(l=>l.some(r=>r.text==='Vom neuen Handy'))" % idp)
+    raus = "Anmeldung" in P.evaluate("api('inbox_take',auth()).then(()=>'geht noch',e=>e.message)")
+    pruef("N20.3", "Danach schreiben beide normal weiter, ohne neue Prüfung, und das alte Handy ist abgemeldet", hin and her and raus and A.evaluate("trustLoose(%r)" % idp), f"{hin} {her} {raus}")
+    _, R = browser(b, "R"); holen(R, code); R.fill("#pin", "neues-Passwort-7"); R.click("#unlock .main"); R.wait_for_selector("#home:not([hidden])", timeout=60000)
+    R.evaluate("(()=>{me.rs.j=129;reauth().catch(()=>{})})()"); tot = warte(R, "!!(me.rs&&me.rs.dead)", 40)
+    pruef("N20.4", "Dieselbe Sicherung ein zweites Mal: Sie wird abgelehnt und stört das neue Handy nicht", tot and Q.evaluate("api('inbox_take',auth()).then(()=>true,()=>false)"))
+    os.remove(pfad)
+
+    # ---------- N21 Sprache ----------
+    _, E = browser(b, "E"); E.goto(URL); E.wait_for_timeout(500); de = E.evaluate("document.documentElement.lang") == "de" and "Los geht" in E.inner_text("#start")
+    E.click("#langbtn"); E.wait_for_timeout(1500); en = E.inner_text("#start"); E.evaluate("1;0")
+    E.click("#start"); E.fill("#newname", "Kopieren"); E.fill("#pin1", PW); E.fill("#pin2", PW); E.click("#create .main"); E.wait_for_selector("#home:not([hidden])", timeout=90000); E.click("#wgo"); ide = E.evaluate("me.id")
+    E.evaluate("addContact(%r)" % ida); E.evaluate("chat(%r)" % ida); E.wait_for_timeout(800); sag(E, "Noch keine Chats"); E.wait_for_timeout(600)
+    eigen = any("Noch keine Chats" in x for x in blasen(E)) and E.evaluate("me.profile.n") == "Kopieren"
+    rest = E.evaluate("""()=>{const r=[];const w=document.createTreeWalker(document.body,4,n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('#msgs')?2:1);for(let n;n=w.nextNode();){const t=n.data.trim();if(/[äöüß]|\b(und|der|die|das|nicht|ist|dein|mit)\b/.test(t))r.push(t.slice(0,60))}return r}""")
+    pruef("N21.1", "Deutsch ist Standard. Auf Englisch ist die ganze App englisch, Nachrichten und Namen bleiben unverändert", de and "go" in en and eigen and not rest, f"{de} {en} {eigen} {rest[:5]}")
+
     # ---------- N10 Falsches Passwort und Notfall-Code ----------
     A.evaluate("home()"); A.evaluate("tab('settings')"); A.evaluate("page('security')"); A.wait_for_timeout(300); A.evaluate("$('panicbox').open=true")
     A.fill("#panicpw", PW); A.fill("#panic1", "9999"); A.evaluate("$('panicform').requestSubmit()"); A.wait_for_timeout(4000)

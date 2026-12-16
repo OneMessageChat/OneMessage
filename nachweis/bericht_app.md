@@ -1,9 +1,9 @@
 # One Message: Nachweis App
 
-Geprüfte Datei: index.html, SHA-256 2171cb385a26e3f2afee126ace127dc7b3bae239d5af4336a80f9778281fa374
+Geprüfte Datei: index.html, SHA-256 1ac2b57c37c984cfa56abde9238a23bf09cfea1ef2a872802c2771a3a409a00d
 
-Zeit: 2026-12-16 14:27  
-Ergebnis: 66 von 66 bestanden
+Zeit: 2026-12-16 17:23  
+Ergebnis: 74 von 74 bestanden
 
 | Nr | Aussage | Ergebnis |
 |---|---|---|
@@ -70,6 +70,14 @@ Ergebnis: 66 von 66 bestanden
 | N18.5 | Ein bösartiger Server kann die App nicht übernehmen, keine Schlüssel austauschen und nichts ohne Rückfrage löschen; danach geht alles normal weiter | bestanden |
 | N9.1 | Die App hat während des ganzen Tests keine andere Adresse kontaktiert (kein Tracking, keine Werbung) | bestanden |
 | N9.2 | Die Sicherheitsregel der Seite (CSP) blockiert Verbindungen zu fremden Adressen | bestanden |
+| N19.1 | Name beim Anlegen geht, gesperrte Namen nicht, und vor dem Bestätigen erfährt ihn niemand. Eine Anfrage zeigt nur Annehmen und Blockieren | bestanden |
+| N19.2 | Wichtige Änderungen fragen vorher nach und zeigen danach einen Haken | bestanden |
+| N19.3 | Nach dem Ändern öffnet nur noch das neue Passwort | bestanden |
+| N20.1 | Die Sicherung braucht das Passwort, verrät von außen nichts und enthält weder Chats noch laufende Sitzungen | bestanden |
+| N20.2 | Ohne richtigen Code geht nichts. Mit Datei, Code und Passwort sind ID, Name, Kontakte und Prüfungen wieder da | bestanden |
+| N20.3 | Danach schreiben beide normal weiter, ohne neue Prüfung, und das alte Handy ist abgemeldet | bestanden |
+| N20.4 | Dieselbe Sicherung ein zweites Mal: Sie wird abgelehnt und stört das neue Handy nicht | bestanden |
+| N21.1 | Deutsch ist Standard. Auf Englisch ist die ganze App englisch, Nachrichten und Namen bleiben unverändert | bestanden |
 | N10.1 | Mit falschem Passwort bleibt die App gesperrt | bestanden |
 | N10.2 | Der Notfall-Code löscht alles auf dem Handy (Speicher und Nachrichten-Datenbank) | bestanden |
 | N0.1 | Keine Programmfehler im Browser während des Tests | bestanden |
