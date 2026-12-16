@@ -292,8 +292,8 @@ with sync_playwright() as pw:
     pruef("N7.4", "Kein privater Schlüssel im Klartext auf dem Handy (kein JWK-Feld d)", '"d":"' not in dump_a and '"d":"' not in dump_b)
     pruef("N7.5", "Passwort-Schlüssel mit Argon2id (64 MiB, 3 Durchgänge)",
           A.evaluate("me.kdf==='a2'&&/argon2id\\(\\{[^}]*iterations:3,memorySize:65536/.test(pwKey.toString())"))
-    HINWEISE.append("Kontakt-IDs stehen lesbar in der Nachrichten-Datenbank des Handys: " + ("ja (bekannte Grenze)" if ida in dump_b else "nein"))
-    print("HINWEIS  ", HINWEISE[-1])
+    pruef("N7.6", "Auf dem Handy steht nirgends lesbar, mit wem man schreibt (keine Kontakt-ID in Speicher oder Nachrichten-Datenbank)",
+          idb not in dump_a and ida not in dump_b and A.evaluate("tx('msgs','readonly',o=>o.getAllKeys()).then(k=>k.length>0&&k.every(x=>x.startsWith('#')))"))
 
     # ---------- N8 Anmeldung ----------
     otps = [json.loads(x[2]).get("p_otp") for x in NETZ if x[1].endswith("/login")]
@@ -416,6 +416,112 @@ with sync_playwright() as pw:
       const bl=await new Promise(r=>c.toBlob(r,'image/png'));const d=new DataTransfer();d.items.add(new File([bl],'x.png',{type:'image/png'}));$('file').files=d.files;await $('file').onchange({target:$('file')})})()"""); A.wait_for_timeout(1500)
     zeigt = A.is_visible("#photoprev"); n1 = A.evaluate("open.bubbles.size"); A.click("#ppx"); A.wait_for_timeout(1000)
     pruef("N12.8", "Ein Foto wird erst gezeigt und geht nur nach dem Antippen von Senden raus", zeigt and n0 == n1 == A.evaluate("open.bubbles.size") and not A.evaluate("$('ppimg').src"))
+
+    # ---------- N13 Ordnung: Stumm auf Zeit, Archiv, Merken, mehrere Fotos ----------
+    A.evaluate("home()"); A.evaluate("tab('contacts')"); A.evaluate("window.kopie='';navigator.clipboard.writeText=async t=>{window.kopie=t};0"); A.click("#mecon"); A.wait_for_timeout(300)
+    oben = A.evaluate("$('mecon').getBoundingClientRect().top<$('q2').getBoundingClientRect().top&&$('meconid').textContent===me.id"); A.evaluate("tab('chats')"); A.click("#homeset"); A.wait_for_timeout(500)
+    pruef("N13.1", "Eigene ID steht oben bei den Kontakten und lässt sich kopieren, das Zahnrad öffnet die Einstellungen",
+          oben and A.evaluate("kopie===me.id") and A.is_visible("#guard"))
+    A.evaluate("home()"); A.evaluate("tab('chats')"); A.evaluate("muteAsk(%r,list)" % idb); A.click("#cplist .optrow:first-child")
+    stumm = A.evaluate("isMuted(%r)" % idb); A.evaluate("(()=>{me.muted={...me.muted,[%r]:Date.now()-1000}})()" % idb)
+    pruef("N13.2", "Stumm auf Zeit: gilt sofort und endet von allein", stumm and not A.evaluate("isMuted(%r)" % idb))
+    A.evaluate("setArch(%r,true)" % idb); A.wait_for_timeout(300); n_vor = A.evaluate("document.querySelectorAll('#chats .swipe').length")
+    B.evaluate("home()"); B.evaluate("chat(%r)" % ida); B.wait_for_timeout(1200); sag(B, "Ins Archiv geschrieben")
+    neu_da = warte(A, "((me.unread||{})[%r]||0)>0&&$('archrow').innerText.includes('neu')" % idb); A.click("#archrow"); A.wait_for_timeout(300)
+    im_archiv = A.evaluate("document.querySelectorAll('#chats .swipe').length"); A.evaluate("setArch(%r,false)" % idb); A.wait_for_timeout(300)
+    pruef("N13.3", "Archiv: Der Chat ist aus der Liste, Nachrichten kommen trotzdem an und werden angezeigt, zurückholen geht",
+          neu_da and im_archiv == 1 and A.evaluate("document.querySelectorAll('#chats .swipe').length") == n_vor + 1)
+    A.evaluate("chat(%r)" % idb); warte(A, "$('msgs').innerText.includes('Ins Archiv geschrieben')"); A.wait_for_timeout(9000); n0 = len(NETZ)  # erst die Lesebestätigung abwarten
+    A.evaluate("selected=[...open.bubbles.values()].find(e=>e.rec.text==='Ins Archiv geschrieben');$('starbtn').onclick()"); A.wait_for_timeout(800)
+    stern = A.evaluate("!!document.querySelector('#msgs .star')"); senden = [x for x in NETZ[n0:] if x[0] == "A" and x[1].endswith("/inbox_put2")]
+    A.evaluate("home()"); A.evaluate("tab('settings')"); A.evaluate("page('stars')"); warte(A, "$('starlist').children.length===1"); liste = A.inner_text("#starlist"); A.click("#starlist .hitrow"); A.wait_for_timeout(1200)
+    pruef("N13.4", "Merken bleibt auf dem Handy: nichts geht an den Kontakt, die Nachricht ist unter „Gemerkt“ und lässt sich öffnen",
+          stern and not senden and "Ins Archiv" in liste and A.evaluate("!!open&&open.id===%r" % idb), f"Stern {stern}, gesendet {len(senden)}, Liste {liste!r}")
+    B.evaluate("home()"); B.evaluate("chat(%r)" % ida); B.wait_for_timeout(1200); b0 = B.evaluate("document.querySelectorAll('#msgs .msg.pic').length")
+    A.evaluate("""(async()=>{const d=new DataTransfer();for(const f of ['#c33','#3c3','#33c']){const c=document.createElement('canvas');c.width=400;c.height=300;const g=c.getContext('2d');g.fillStyle=f;g.fillRect(0,0,400,300);
+      d.items.add(new File([await new Promise(r=>c.toBlob(r,'image/png'))],'x.png',{type:'image/png'}))}$('file').files=d.files;await $('file').onchange()})()"""); A.wait_for_timeout(500)
+    drei = A.evaluate("document.querySelectorAll('#pps button').length"); A.click("#ppdel"); A.click("#ppgo")
+    pruef("N13.5", "Mehrere Fotos auf einmal: erst ansehen, einzelne weglassen, der Rest kommt an",
+          drei == 3 and warte(B, "document.querySelectorAll('#msgs .msg.pic').length===%d" % (b0 + 2)))
+
+    # ---------- N14 Kontakt-Profil, Vorschau der Darstellung, Fotos ansehen ----------
+    A.evaluate("home()"); A.evaluate("chat(%r)" % idb); A.wait_for_timeout(1200); A.evaluate("info(true)"); A.wait_for_timeout(600)
+    zu = not A.is_visible("#secbox"); A.click("#kvtrust"); A.wait_for_timeout(300); auf = A.is_visible("#secsum") and "Geprüft" in A.inner_text("#kvtrust")
+    A.evaluate("addContact(%r)" % idg); A.evaluate("chat(%r)" % idg); A.wait_for_timeout(1500); A.evaluate("info(true)"); A.wait_for_timeout(600)
+    pruef("N14.1", "Kontakt-Profil: Geprüfte Kontakte zeigen eine ruhige Zeile, bei ungeprüften sind die Prüf-Schritte sofort offen",
+          zu and auf and A.is_visible("#vqrshow") and "Nicht geprüft" in A.inner_text("#kvtrust"))
+    A.evaluate("home()"); A.evaluate("tab('settings')"); A.evaluate("page('look')"); A.wait_for_timeout(400); f1 = A.evaluate("getComputedStyle(document.querySelector('#lpb .r')).backgroundImage+getComputedStyle(document.querySelector('#lpb .r')).backgroundColor")
+    A.evaluate("me.accent='violet';save();look()"); A.wait_for_timeout(300); f2 = A.evaluate("getComputedStyle(document.querySelector('#lpb .r')).backgroundImage+getComputedStyle(document.querySelector('#lpb .r')).backgroundColor")
+    A.evaluate("me.accent='green';save();look()"); pruef("N14.2", "Die Vorschau in Darstellung ändert sich sofort mit", f1 != f2)
+    A.evaluate("home()"); A.evaluate("chat(%r)" % idb); A.wait_for_timeout(1500); n = A.evaluate("document.querySelectorAll('#msgs .msg.pic').length")
+    A.evaluate("[...document.querySelectorAll('#msgs .msg.pic img')].at(-1).click()"); A.wait_for_timeout(600); s1 = A.evaluate("galImg.src"); z1 = A.inner_text("#galn")
+    def ziehen(x1, y1, x2, y2):
+        A.mouse.move(x1, y1); A.mouse.down(); A.mouse.move((x1 + x2) / 2, (y1 + y2) / 2, steps=4); A.mouse.move(x2, y2, steps=4); A.mouse.up(); A.wait_for_timeout(400)
+    ziehen(80, 420, 330, 430); s2 = A.evaluate("galImg.src"); A.mouse.dblclick(200, 420); A.wait_for_timeout(500); gross = A.evaluate("gal.z"); A.mouse.dblclick(200, 420); A.wait_for_timeout(500)
+    n0 = len(NETZ); A.click("#galsave"); A.wait_for_timeout(300); warnt = "unverschlüsselt" in A.inner_text("#cftext")
+    with A.expect_download() as dl: A.click("#cfok")
+    name = dl.value.suggested_filename; ziehen(200, 300, 205, 560)
+    pruef("N14.3", "Fotos: wischen, zoomen und durch Ziehen schließen geht; Speichern warnt vorher, und der Dateiname verrät nichts",
+          n >= 2 and s1 != s2 and z1 == f"{n} von {n}" and gross > 2 and warnt and re.fullmatch(r"Foto-[A-Za-z0-9]{1,6}\.jpg", name) and not A.is_visible("#viewer"),
+          f"{n} Fotos, {z1}, Zoom {gross}, {name}")
+
+    # ---------- N15 Videos ----------
+    A.evaluate("home()"); A.evaluate("chat(%r)" % idb); B.evaluate("home()"); B.evaluate("chat(%r)" % ida); A.wait_for_timeout(1500); n0 = len(NETZ)
+    A.evaluate("""(async()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const g=c.getContext('2d'),ac=new AudioContext(),o=ac.createOscillator(),d=ac.createMediaStreamDestination();o.connect(d);o.start();
+      const st=c.captureStream(30);st.addTrack(d.stream.getAudioTracks()[0]);const r=new MediaRecorder(st,{mimeType:'video/webm;codecs=vp8,opus',videoBitsPerSecond:6e6}),p=[];r.ondataavailable=e=>p.push(e.data);r.start();
+      const t0=Date.now();await new Promise(ok=>{const f=()=>{for(let i=0;i<300;i++){g.fillStyle='rgb('+[0,0,0].map(()=>Math.random()*255|0)+')';g.fillRect(Math.random()*1280,Math.random()*720,90,90)}if(Date.now()-t0<4000)requestAnimationFrame(f);else ok()};f()});
+      const s=new Promise(ok=>r.onstop=ok);r.stop();await s;o.stop();window.VORLAGE=new File([...p,'GPSGEHEIM52.5200N13.4050E'],'IMG_2026.webm',{type:'video/webm'});
+      const dt=new DataTransfer();dt.items.add(VORLAGE);$('vfile').files=dt.files;$('vfile').onchange()})()"""); A.wait_for_timeout(1500)
+    zeigt = A.is_visible("#vidprev"); A.fill("#vpt", "Mein Video"); A.click("#vpgo")
+    da = warte(B, "!!document.querySelector('#msgs .msg.vid')", 90); fertig = warte(A, "[...open.bubbles.values()].some(e=>isVid(e.rec)&&Object.values(e.rec.st||{}).some(x=>x.srv))", 60)
+    gleich = da and fertig and B.evaluate("(async()=>{const r=[...open.bubbles.values()].find(e=>isVid(e.rec)).rec;return await sha64(await bigGet('v',r.mid))===vidInfo(r).x})()")
+    B.evaluate("document.querySelector('#msgs .msg.vid img').click()"); spielt = warte(B, "$('vyv').videoWidth>0&&$('vyv').currentTime>0.2", 20); B.evaluate("vidClose()")
+    groessen = {len(json.loads(x[2])["p_env"]) for x in NETZ[n0:] if x[1].endswith("/inbox_put2")}
+    ohne = A.evaluate("(async()=>{const r=[...open.bubbles.values()].find(e=>isVid(e.rec)).rec;return !atob(await bigGet('v',r.mid)).includes('GPSGEHEIM')&&!r.text.includes('IMG_')})()")
+    pruef("N15.1", "Ein Video kommt vollständig an und lässt sich abspielen; unterwegs sieht es aus wie andere große Umschläge",
+          zeigt and gleich and spielt and groessen <= {2856, 21972, 174888, 699176}, f"Vorschau {zeigt}, da {da}, gleich {gleich}, spielt {spielt}, {groessen}")
+    pruef("N15.2", "Das Video wird neu gezeichnet: Ort, Gerät und Dateiname aus dem Original gehen nicht mit", ohne)
+    vmid = B.evaluate("[...open.bubbles.values()].find(e=>isVid(e.rec)).rec.mid"); B.evaluate("delMsgs([%r])" % vmid)
+    weg = B.evaluate("bigGet('v',%r).then(x=>x===null)" % vmid); B.evaluate("flushSave()"); B.wait_for_timeout(300); reste = B.evaluate("tx('out','readonly',o=>o.count())")
+    fremd = B.evaluate("partIn('FREMD234',{id:'AAAAAAAAAAAAAAAA',i:0,n:2,d:'AAAA',m:'{}'}).then(()=>!Object.keys(me.vin||{}).length)")
+    kaputt = B.evaluate("""(async()=>{const f=%r,id='BBBBBBBBBBBBBBBB',m=JSON.stringify({t:'video/mp4',d:3,x:'A'.repeat(43)+'=',p:'data:image/jpeg;base64,/9j/AAAA'});
+      await partIn(f,{id,i:0,n:1,d:'QUJD',m});const a=await vidJoin(f,id);return a===null&&!Object.keys(me.vin||{}).length&&await tx('out','readonly',o=>o.count())===%d})()""" % (ida, reste))
+    pruef("N15.3", "Gelöschte Videos sind ganz weg, Fremde können keine Teile ablegen, veränderte Videos werden verworfen", weg and reste == 0 and fremd and kaputt, f"{weg} {reste} {fremd} {kaputt}")
+
+    # ---------- N16 „schreibt gerade …“ ----------
+    tipp = "(()=>{$('text').value='Hallo';open.typAt=0;$('text').dispatchEvent(new Event('input',{bubbles:true}))})()"
+    sag(B, "Bin da"); warte(A, "$('msgs').innerText.includes('Bin da')"); A.wait_for_timeout(6000); n0 = len(NETZ); A.evaluate(tipp); A.wait_for_timeout(2500)
+    aus = not [x for x in NETZ[n0:] if x[0] == "A" and x[1].endswith("/inbox_put2")]
+    A.evaluate("me.typing=true;save()"); sag(B, "Noch da"); warte(A, "$('msgs').innerText.includes('Noch da')"); A.evaluate(tipp); B.wait_for_timeout(7000); einseitig = not B.is_visible("#ptyp")
+    B.evaluate("me.typing=true;save()"); A.evaluate(tipp); beide = warte(B, "!$('ptyp').hidden", 12); endet = warte(B, "$('ptyp').hidden", 20)
+    pruef("N16.1", "„Schreibt gerade“ ist von Anfang an aus, klappt nur, wenn es beide einschalten, und verschwindet von allein", aus and einseitig and beide and endet, f"{aus} {einseitig} {beide} {endet}")
+    A.fill("#text", "")
+
+    # ---------- N17 Umfragen und Admins ----------
+    for X, ix in ((A, ida), (B, idb)):
+        X.evaluate("home()"); X.evaluate("addContact(%r)" % idg); G.evaluate("home()"); G.evaluate("addContact(%r)" % ix); gegenseitig_pruefen(X, G, ix, idg)
+        warte(X, "!!(me.vby||{})[%r]" % idg); warte(G, "!!(me.vby||{})[%r]" % ix)
+    A.evaluate("home()"); gid = A.evaluate("""(async()=>{const g=randomId();me.groups={...me.groups,[g]:{name:'Verein',members:[me.id,%r,%r]}};save();await chat(g);await post(open,'Gruppe „Verein“ erstellt');return g})()""" % (idb, idg))
+    for X in (B, G): warte(X, "!!(me.groups||{})[%r]" % gid); X.evaluate("home()"); X.evaluate("chat(%r)" % gid); X.wait_for_timeout(1200)
+    A.evaluate("$('pmpoll').onclick()"); A.fill("#pollq", "Wann treffen wir uns?"); A.fill("#pollopts input:nth-child(1)", "Freitag"); A.fill("#pollopts input:nth-child(2)", "Samstag"); A.click("#pollform .main")
+    for X in (B, G): warte(X, "!!document.querySelector('#msgs .pollb')")
+    B.evaluate("document.querySelectorAll('#msgs .pollopt')[1].click()"); G.evaluate("document.querySelectorAll('#msgs .pollopt')[1].click()"); B.wait_for_timeout(3000); B.evaluate("document.querySelectorAll('#msgs .pollopt')[0].click()")
+    stimmen = "(()=>{const r=[...open.bubbles.values()].find(e=>pollOf(e.rec.text)).rec;return [0,1].map(n=>Object.entries(r.votes||{}).filter(([,x])=>x.v.includes(n)).map(([i])=>i).sort().join()).join('|')})()"
+    soll = idb + "|" + idg; alle = all(warte(X, "%s===%r" % (stimmen, soll), 30) for X in (A, B, G))
+    pu = A.evaluate("[...open.bubbles.values()].find(e=>pollOf(e.rec.text)).rec.u")
+    G.evaluate("send(open.peers[0],groupHead(%r,randomId())+REACT+JSON.stringify({id:%r,e:VOTE,w:%r,v:[0,1]}),true)" % (gid, pu, ida)); A.wait_for_timeout(7000)
+    pruef("N17.1", "Umfrage: Alle sehen dieselben Stimmen, umentscheiden geht, doppelt abstimmen nicht", alle and A.evaluate("%s===%r" % (stimmen, soll)), A.evaluate(stimmen))
+
+    ag = "(me.groups||{})[%r]" % gid
+    G.evaluate("(async()=>{const g=me.groups[%r];gChange(%r,{d:'Gekapert'});await announce(%r,g.members,'Beschreibung geändert')})()" % (gid, gid, gid)); A.wait_for_timeout(8000)
+    kein = A.evaluate(ag + ".d!=='Gekapert'") and B.evaluate(ag + ".d!=='Gekapert'")
+    A.evaluate("setAdmin(%r,true)" % idb); admin = all(warte(X, "isAdm(%s,%r)" % (ag, idb)) for X in (B, G))
+    B.evaluate("(async()=>{const g=me.groups[%r];gChange(%r,{d:'Treff am See'});await announce(%r,g.members,'Beschreibung geändert')})()" % (gid, gid, gid)); darf = all(warte(X, ag + ".d==='Treff am See'") for X in (A, G))
+    B.evaluate("window.ALT=JSON.stringify(%s)" % ag); A.evaluate("setAdmin(%r,false)" % idb); entzogen = all(warte(X, "!isAdm(%s,%r)" % (ag, idb)) for X in (B, G))
+    # B hat seine App verändert, hält sich weiter für Admin und will G rauswerfen
+    B.evaluate("(async()=>{const g=JSON.parse(ALT);me.groups={...me.groups,[%r]:{...g,members:g.members.filter(x=>x!==%r),w:[g.w[0],g.w[1]+9]}};await announce(%r,[%r,%r],'Mitglieder geändert')})()" % (gid, idg, gid, ida, idg)); A.wait_for_timeout(9000)
+    pruef("N17.2", "Nur der Ersteller ernennt Admins; Admins dürfen ändern, andere und ehemalige Admins nicht",
+          kein and admin and darf and entzogen and A.evaluate(ag + ".members.length===3") and G.evaluate("!!%s&&%s.members.length===3" % (ag, ag)), f"{kein} {admin} {darf} {entzogen}")
 
     # ---------- N9 Nur der eigene Server ----------
     fremd = [x[1] for x in NETZ if not (x[1].startswith(SERVER) or x[1].startswith(f"http://localhost:{PORT}") or x[1].startswith("data:") or x[1].startswith("blob:"))]

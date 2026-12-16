@@ -9,6 +9,9 @@ Selbst nachrechnen: `sha256sum index.html` (Linux), `shasum -a 256 index.html` (
 
 | Version | Build | SHA-256 von index.html | Veröffentlicht |
 |---|---|---|---|
+| 1.22 | 82 | `d19f7b983951e788f1dae025539461b5228da2d16291ec30a5e25cb119b225e4` | 12/2026 |
+| 1.21 | 81 | `6b923fd64befe3bb7e12eb3269a8dd3fbd196af164f8ab8e0e0680ff1e671785` | 12/2026 |
+| 1.20 | 80 | `b24aa0473693a47a4a47bd5b2cdc10648cceff25e19b325b39be821010152154` | 12/2026 |
 | 1.19 | 79 | `95ccbb3e6e1e8bc7b5a762b90ca7ad9215811e859692f62d2369d184c8385977` | 12/2026 |
 | 1.18 | 78 | `26ac251794633b295a38a8b8fa8be5b8c67340b9af7e99811d9afe9c1d5d32e5` | 12/2026 |
 | 1.17 | 77 | `e47203aff061c80a5e0dd400a2c8804b48746d1eeed9ee6381229f935c34fdcf` | 12/2026 |

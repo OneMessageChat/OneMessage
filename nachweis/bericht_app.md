@@ -1,9 +1,9 @@
 # One Message: Nachweis App
 
-Geprüfte Datei: index.html, SHA-256 95ccbb3e6e1e8bc7b5a762b90ca7ad9215811e859692f62d2369d184c8385977
+Geprüfte Datei: index.html, SHA-256 d19f7b983951e788f1dae025539461b5228da2d16291ec30a5e25cb119b225e4
 
-Zeit: 2026-12-16 11:31  
-Ergebnis: 46 von 46 bestanden
+Zeit: 2026-12-16 12:55  
+Ergebnis: 61 von 61 bestanden
 
 | Nr | Aussage | Ergebnis |
 |---|---|---|
@@ -29,6 +29,7 @@ Ergebnis: 46 von 46 bestanden
 | N7.3 | Unverschlüsselt sind nur Felder für Sperrbildschirm und Aussehen, alles andere im Tresor | bestanden |
 | N7.4 | Kein privater Schlüssel im Klartext auf dem Handy (kein JWK-Feld d) | bestanden |
 | N7.5 | Passwort-Schlüssel mit Argon2id (64 MiB, 3 Durchgänge) | bestanden |
+| N7.6 | Auf dem Handy steht nirgends lesbar, mit wem man schreibt (keine Kontakt-ID in Speicher oder Nachrichten-Datenbank) | bestanden |
 | N8.1 | Die App meldet sich mit Einmal-Codes an, jeder Code nur einmal | bestanden |
 | N8.2 | Auf dem Server ist für alle Nutzer die Einmal-Code-Kette eingerichtet | bestanden |
 | N11.1 | Ein Fremder erfährt nicht, dass oder wann seine erste Nachricht geöffnet wurde (auch nicht mit Selbstlösch-Uhr) | bestanden |
@@ -48,12 +49,22 @@ Ergebnis: 46 von 46 bestanden
 | N12.6 | Ein angefangener Text bleibt in seinem Chat, landet nie in einem anderen und liegt nur verschlüsselt auf dem Handy | bestanden |
 | N12.7 | Was man während des Sendens weiterschreibt, geht nicht verloren | bestanden |
 | N12.8 | Ein Foto wird erst gezeigt und geht nur nach dem Antippen von Senden raus | bestanden |
+| N13.1 | Eigene ID steht oben bei den Kontakten und lässt sich kopieren, das Zahnrad öffnet die Einstellungen | bestanden |
+| N13.2 | Stumm auf Zeit: gilt sofort und endet von allein | bestanden |
+| N13.3 | Archiv: Der Chat ist aus der Liste, Nachrichten kommen trotzdem an und werden angezeigt, zurückholen geht | bestanden |
+| N13.4 | Merken bleibt auf dem Handy: nichts geht an den Kontakt, die Nachricht ist unter „Gemerkt“ und lässt sich öffnen | bestanden |
+| N13.5 | Mehrere Fotos auf einmal: erst ansehen, einzelne weglassen, der Rest kommt an | bestanden |
+| N14.1 | Kontakt-Profil: Geprüfte Kontakte zeigen eine ruhige Zeile, bei ungeprüften sind die Prüf-Schritte sofort offen | bestanden |
+| N14.2 | Die Vorschau in Darstellung ändert sich sofort mit | bestanden |
+| N14.3 | Fotos: wischen, zoomen und durch Ziehen schließen geht; Speichern warnt vorher, und der Dateiname verrät nichts | bestanden |
+| N15.1 | Ein Video kommt vollständig an und lässt sich abspielen; unterwegs sieht es aus wie andere große Umschläge | bestanden |
+| N15.2 | Das Video wird neu gezeichnet: Ort, Gerät und Dateiname aus dem Original gehen nicht mit | bestanden |
+| N15.3 | Gelöschte Videos sind ganz weg, Fremde können keine Teile ablegen, veränderte Videos werden verworfen | bestanden |
+| N16.1 | „Schreibt gerade“ ist von Anfang an aus, klappt nur, wenn es beide einschalten, und verschwindet von allein | bestanden |
+| N17.1 | Umfrage: Alle sehen dieselben Stimmen, umentscheiden geht, doppelt abstimmen nicht | bestanden |
+| N17.2 | Nur der Ersteller ernennt Admins; Admins dürfen ändern, andere und ehemalige Admins nicht | bestanden |
 | N9.1 | Die App hat während des ganzen Tests keine andere Adresse kontaktiert (kein Tracking, keine Werbung) | bestanden |
 | N9.2 | Die Sicherheitsregel der Seite (CSP) blockiert Verbindungen zu fremden Adressen | bestanden |
 | N10.1 | Mit falschem Passwort bleibt die App gesperrt | bestanden |
 | N10.2 | Der Notfall-Code löscht alles auf dem Handy (Speicher und Nachrichten-Datenbank) | bestanden |
 | N0.1 | Keine Programmfehler im Browser während des Tests | bestanden |
-
-Hinweise (keine Prüfung):
-
-- Kontakt-IDs stehen lesbar in der Nachrichten-Datenbank des Handys: ja (bekannte Grenze)
