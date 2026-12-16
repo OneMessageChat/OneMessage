@@ -51,6 +51,7 @@ CREATE FUNCTION public.claim_budget_ok(p_peer text) RETURNS boolean
     AS $$
 declare h int; d int;
 begin
+  perform pg_advisory_xact_lock(hashtextextended('claim|' || p_peer, 0));
   delete from public.claim_count where at < now() - interval '24 hours';
   insert into public.claim_count (target, at) values (p_peer, date_trunc('hour', now()));
   select count(*) filter (where at >= date_trunc('hour', now())), count(*)
@@ -122,6 +123,8 @@ begin
   perform public.rate_check('put', 300, interval '1 minute');
   if n > 21972 then perform public.rate_check('gross', 300, interval '1 hour'); end if;
   if not exists (select 1 from public.users where id = p_box) then raise exception 'Unbekannter Empfänger'; end if;
+  -- Pro Briefkasten nacheinander, damit die Grenzen auch bei gleichzeitigem Einwerfen halten.
+  perform pg_advisory_xact_lock(hashtextextended('box|' || p_box, 0));
   if (select count(*) from public.inbox where box = p_box) >= 500
      or (select coalesce(sum(octet_length(env)), 0) from public.inbox where box = p_box) + n > 20000000 then
     raise exception 'Der Briefkasten ist voll';
@@ -522,6 +525,8 @@ CREATE FUNCTION public.rate_check(p_kind text, p_max integer, p_window interval)
 declare v_tag text := public.ip_tag();
 begin
   if v_tag = 'unbekannt' then return; end if; -- ohne IP-Angabe nicht alle zusammen sperren
+  -- Gleichzeitige Anfragen derselben Adresse nacheinander zählen, sonst rutschen viele auf einmal durch.
+  perform pg_advisory_xact_lock(hashtextextended('rate|' || p_kind || '|' || v_tag, 0));
   delete from public.rate_log where at < now() - interval '1 hour';
   if (select count(*) from public.rate_log where ip_hash = v_tag and kind = p_kind and at > now() - p_window) >= p_max then
     raise exception 'Zu viele Anfragen, bitte später nochmal';
