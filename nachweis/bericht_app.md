@@ -1,9 +1,9 @@
 # One Message: Nachweis App
 
-Geprüfte Datei: index.html, SHA-256 b7bbcf28eff7187ccdc80af7a1ba77b9382fe6fbb79831eaf561d1d405e4f071
+Geprüfte Datei: index.html, SHA-256 e47203aff061c80a5e0dd400a2c8804b48746d1eeed9ee6381229f935c34fdcf
 
-Zeit: 2026-12-16 01:14  
-Ergebnis: 29 von 29 bestanden
+Zeit: 2026-12-16 03:09  
+Ergebnis: 38 von 38 bestanden
 
 | Nr | Aussage | Ergebnis |
 |---|---|---|
@@ -31,6 +31,15 @@ Ergebnis: 29 von 29 bestanden
 | N7.5 | Passwort-Schlüssel mit Argon2id (64 MiB, 3 Durchgänge) | bestanden |
 | N8.1 | Die App meldet sich mit Einmal-Codes an, jeder Code nur einmal | bestanden |
 | N8.2 | Auf dem Server ist für alle Nutzer die Einmal-Code-Kette eingerichtet | bestanden |
+| N11.1 | Ein Fremder erfährt nicht, dass oder wann seine erste Nachricht geöffnet wurde (auch nicht mit Selbstlösch-Uhr) | bestanden |
+| N11.2 | Ein Fremder kann niemanden in eine Gruppe stecken und so die Grenze von einer Nachricht umgehen | bestanden |
+| N11.3 | Ein Fremder kann sich nicht „Kundendienst“ nennen, auch nicht mit ähnlichen Zeichen; normale Namen gehen | bestanden |
+| N11.4 | Quantenschutz gilt erst als bestätigt, wenn der Kontakt geprüft ist | bestanden |
+| N11.5 | Einladungslink öffnen verrät die eigene ID nicht: erst Rückfrage, bei Abbruch geht nichts raus | bestanden |
+| N11.6 | Nach der Zustimmung klappt der Beitritt: Anfrage kommt an, Aufnahme geht, Gruppe erscheint | bestanden |
+| N11.7 | Prüf-Link öffnen macht niemanden von allein grün: Rückfrage mit der ID, Abbruch ändert nichts | bestanden |
+| N11.8 | Nach der Zustimmung prüft der Link beide Seiten; erst jetzt geht die zurückgehaltene Quittung raus | bestanden |
+| N11.9 | Ein abgelaufener Prüf-Code vom Treffen macht beim Zeigenden niemanden mehr grün | bestanden |
 | N9.1 | Die App hat während des ganzen Tests keine andere Adresse kontaktiert (kein Tracking, keine Werbung) | bestanden |
 | N9.2 | Die Sicherheitsregel der Seite (CSP) blockiert Verbindungen zu fremden Adressen | bestanden |
 | N10.1 | Mit falschem Passwort bleibt die App gesperrt | bestanden |

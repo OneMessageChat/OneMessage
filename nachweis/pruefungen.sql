@@ -83,10 +83,10 @@ select pg_temp.pruef('S2.2','Keine Tabelle ist von außen direkt beschreibbar',
          and (p.roles && array['anon','public']::name[]) and p.cmd <> 'SELECT'))));
 select pg_temp.pruef('S2.3','Interne Funktionen (Push-Schlüssel, Klingeln, Löschen, Anmelde-Prüfung) sind von außen nicht aufrufbar',
   not exists (select 1 from pg_proc where pronamespace='public'::regnamespace
-    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','ip_tag')
+    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','ip_tag','req_ip')
     and has_function_privilege('anon', oid, 'EXECUTE')),
   coalesce((select string_agg(proname, ', ') from pg_proc where pronamespace='public'::regnamespace
-    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','ip_tag')
+    and proname in ('vapid','push_ring','push_test','drop_sub','purge_one','purge_idle','rate_check','check_login','inbox_put','ip_tag','req_ip')
     and has_function_privilege('anon', oid, 'EXECUTE')),''));
 select pg_temp.pruef('S2.4','Alle Server-Funktionen laufen mit festem Suchpfad (kein Unterschieben fremder Tabellen)',
   not exists (select 1 from pg_proc where pronamespace='public'::regnamespace and prosecdef
@@ -102,8 +102,8 @@ select pg_temp.pruef('S3.1','Einwerfen ohne Rechenaufgabe wird abgelehnt',
 select pg_temp.pruef('S3.2','Einwerfen mit falscher Lösung wird abgelehnt',
   pg_temp.abgelehnt($$select public.inbox_put2('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb','UMSCHLAG','zzzz')$$)
   and pg_temp.pow(:B,'UMSCHLAG') <> 'zzzz');
-select public.inbox_put2(:B, 'UMSCHLAG-1', pg_temp.pow(:B,'UMSCHLAG-1'));
-select public.inbox_put2(:B, 'UMSCHLAG-2', pg_temp.pow(:B,'UMSCHLAG-2'));
+select public.inbox_put2(:B, rpad('UMSCHLAG1',2856,'A'), pg_temp.pow(:B,rpad('UMSCHLAG1',2856,'A')));
+select public.inbox_put2(:B, rpad('UMSCHLAG2',2856,'A'), pg_temp.pow(:B,rpad('UMSCHLAG2',2856,'A')));
 select pg_temp.pruef('S3.3','Einwerfen mit richtiger Lösung geht, gespeichert wird nur Empfänger-Code und Umschlag',
   (select count(*) from public.inbox where box=:B) = 2);
 select pg_temp.pruef('S3.4','Abholen ohne Anmeldung wird abgelehnt',
@@ -121,10 +121,24 @@ select pg_temp.pruef('S3.8','Nicht abgeholte Umschläge werden nach 30 Tagen gel
   not exists (select 1 from public.inbox where env='ALT'));
 insert into public.inbox(box,env) select :A, 'X' from generate_series(1,500);
 select pg_temp.pruef('S3.9','Briefkasten nimmt höchstens 500 Umschläge an (Schutz gegen Zumüllen)',
-  pg_temp.abgelehnt($$select public.inbox_put('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','Y')$$));
+  pg_temp.abgelehnt($$select public.inbox_put('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',repeat('Y',2856))$$));
 delete from public.inbox where box=:A;
 select pg_temp.pruef('S3.10','Einwerfen an unbekannte Empfänger wird abgelehnt',
-  pg_temp.abgelehnt($$select public.inbox_put2('dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd','U', pg_temp.pow('dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd','U'))$$));
+  pg_temp.abgelehnt($$select public.inbox_put2('dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd',repeat('U',2856), pg_temp.pow('dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd',repeat('U',2856)))$$));
+create function pg_temp.geht(p_box text, n int) returns boolean language plpgsql as $$
+begin perform public.inbox_put(p_box, repeat('A', n)); return true; exception when others then return false; end $$;
+select pg_temp.pruef('S3.11','Briefkasten nimmt nur die 4 festen Größen der App an, alles andere (zu klein, zu groß, 61 MB) nicht',
+  pg_temp.geht(:A,2856) and pg_temp.geht(:A,21972) and pg_temp.geht(:A,174888) and pg_temp.geht(:A,699176)
+  and not pg_temp.geht(:A,10) and not pg_temp.geht(:A,2857) and not pg_temp.geht(:A,699177) and not pg_temp.geht(:A,61000000)
+  and pg_temp.abgelehnt($$select public.inbox_put('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',repeat('<',2856))$$));
+do $$ declare i int; begin for i in 1..60 loop perform pg_temp.geht(repeat('a',64), 699176); end loop; end $$;
+select pg_temp.pruef('S3.12','Ein Briefkasten fasst höchstens 20 MB',
+  (select sum(octet_length(env)) from public.inbox where box=:A) between 15000000 and 20000000);
+delete from public.inbox where box=:A;
+insert into public.inbox(box,env) select 'angreifer', repeat('A',1000000) from generate_series(1,200);
+select pg_temp.pruef('S3.13','Füllt jemand den Server mit großen Umschlägen, gehen Textnachrichten trotzdem weiter',
+  pg_temp.geht(:A,2856) and not pg_temp.geht(:A,699176));
+delete from public.inbox;
 
 ------------------------------------------------------------------
 -- S4 Anmeldung mit Einmal-Codes (Hash-Kette)
@@ -235,11 +249,20 @@ do $$ declare i int; begin for i in 1..30 loop perform public.pin_unlock('ffffff
 select pg_temp.pruef('S8.2','Höchstens 30 PIN-Versuche pro 10 Minuten von einer Adresse',
   pg_temp.abgelehnt($$select public.pin_unlock('ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff','x')$$));
 select set_config('request.headers','{}', true);
+create temp table s7 as select public.login(:A, pg_temp.kette(repeat('ab',32),94)) as tok;
+select pg_temp.pruef('S8.3','Alle Textfelder haben Längen-Grenzen: Fehlerbericht, Meldung, Prüf-Link, Schlüssel, Push-Adresse',
+  pg_temp.abgelehnt(format('select public.report_bug(%L,%L,repeat(''x'',20000000),'''')', :A, (select tok from s7)))
+  and pg_temp.abgelehnt(format('select public.report_user(%L,%L,''z'',''z'',''z'',repeat(''x'',5000),'''')', :A, (select tok from s7)))
+  and pg_temp.abgelehnt(format('select public.verify_put(%L,%L,''t'',repeat(''x'',5000),1)', :A, (select tok from s7)))
+  and pg_temp.abgelehnt(format('select public.pq_publish(%L,%L,repeat(''x'',5000),''s'')', :A, (select tok from s7)))
+  and pg_temp.abgelehnt(format('select public.save_sub(%L,%L,''https://''||repeat(''x'',5000))', :A, (select tok from s7)))
+  and pg_temp.abgelehnt(format('select public.olm_publish(%L,%L,''IK'',''SK'',jsonb_build_array(jsonb_build_object(''k'',repeat(''x'',5000),''s'',''s'')),null)', :A, (select tok from s7)))
+  and pg_temp.abgelehnt($$select public.register(repeat('9',64), repeat('x',5000), 'T')$$));
 
 ------------------------------------------------------------------
 -- S9 Löschen
 ------------------------------------------------------------------
-create temp table s6 as select public.login(:A, pg_temp.kette(repeat('ab',32),94)) as tok;
+create temp table s6 as select public.login(:A, pg_temp.kette(repeat('ab',32),93)) as tok;
 select public.pin_setup2(:A, (select tok from s6), 'P', 'G', repeat('D',40));
 select public.pq_publish(:A, (select tok from s6), 'PK', 'SIG');
 select public.save_sub(:A, (select tok from s6), 'https://push.example/abc');

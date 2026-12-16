@@ -19,6 +19,9 @@ BESTANDEN  S3.7  Nach dem Bestätigen sind die Umschläge vom Server gelöscht
 BESTANDEN  S3.8  Nicht abgeholte Umschläge werden nach 30 Tagen gelöscht
 BESTANDEN  S3.9  Briefkasten nimmt höchstens 500 Umschläge an (Schutz gegen Zumüllen)
 BESTANDEN  S3.10  Einwerfen an unbekannte Empfänger wird abgelehnt
+BESTANDEN  S3.11  Briefkasten nimmt nur die 4 festen Größen der App an, alles andere (zu klein, zu groß, 61 MB) nicht
+BESTANDEN  S3.12  Ein Briefkasten fasst höchstens 20 MB
+BESTANDEN  S3.13  Füllt jemand den Server mit großen Umschlägen, gehen Textnachrichten trotzdem weiter
 BESTANDEN  S4.1  Nach dem Einrichten der Kette gilt der feste Token nicht mehr
 BESTANDEN  S4.2  Server speichert vom Code nur das obere Kettenende, keinen Startwert
 BESTANDEN  S4.3  Richtiger Einmal-Code ergibt eine Sitzung (64 Zeichen)
@@ -43,9 +46,10 @@ BESTANDEN  S7.1  Prüf-Link kann genau einmal abgeholt werden
 BESTANDEN  S7.2  Abgelaufener Prüf-Link wird nicht herausgegeben
 BESTANDEN  S8.1  Höchstens 5 neue IDs pro Stunde von einer Adresse
 BESTANDEN  S8.2  Höchstens 30 PIN-Versuche pro 10 Minuten von einer Adresse
+BESTANDEN  S8.3  Alle Textfelder haben Längen-Grenzen: Fehlerbericht, Meldung, Prüf-Link, Schlüssel, Push-Adresse
 BESTANDEN  S9.1  ID löschen entfernt alles zu dieser ID vom Server
 BESTANDEN  S9.2  Nach dem Löschen sind auch alle Sitzungen der ID ungültig
 BESTANDEN  S9.3  Eine gelöschte ID kann nicht neu angemeldet (übernommen) werden
 BESTANDEN  S9.4  Unbenutzte IDs werden nach der gewählten Zeit automatisch gelöscht
 
-Ergebnis: 49 von 49 bestanden
+Ergebnis: 53 von 53 bestanden

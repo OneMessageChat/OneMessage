@@ -11,11 +11,11 @@ durch eine Fachfirma ist vor dem Start in den App-Stores geplant.
 | `pruefsummen.md` | Prüfsumme (SHA-256) jeder veröffentlichten Version zum Vergleichen |
 | `signatur_pruefen.py` | Ob `index.html` wirklich vom Entwickler unterschrieben ist |
 | `schema.sql` | Der komplette Server: alle Tabellen, Funktionen und Rechte, ohne Daten |
-| `pruefungen.sql`, `pruefen.sh` | 49 Prüfungen am Server-Code (S1 bis S9) |
+| `pruefungen.sql`, `pruefen.sh` | 53 Prüfungen am Server-Code (S1 bis S9) |
 | `kontrolle_echter_server.sql` | Abgleich: läuft auf dem echten Server genau dieser Code? |
 | `notify.ts` | Die Funktion für Benachrichtigungen (ohne Inhalt, ohne Absender) |
-| `app_nachweis.py` | Prüfungen an der echten App gegen den echten Server-Code (N1 bis N10) |
-| `update_nachweis.py` | 10 Prüfungen am Update-Schutz (U1 bis U10) und seine bekannte Lücke (Austausch von `sw.js`) |
+| `app_nachweis.py` | Prüfungen an der echten App gegen den echten Server-Code (N1 bis N11) |
+| `update_nachweis.py` | 13 Prüfungen am Update-Schutz (U1 bis U13) und seine bekannte Lücke (Austausch von `sw.js`) |
 | `bericht_*.md`, `bericht_server.txt` | Ergebnisse des letzten Laufs |
 
 ## Was der Server speichert (alle 17 Tabellen)
@@ -84,8 +84,8 @@ eine Nachricht schicken (N2). Tauscht der Server Schlüssel aus, fällt das bei 
 Kein Nachrichtentext im Netz oder auf dem Server, Umschläge mit festen Größen (N4). Ein bekannter
 Schlüssel wird nie ersetzt (N5). Selbstlöschen und Einmal-Fotos (N6). Nichts Lesbares auf dem
 Handy außer dem Nötigsten (N7). Einmal-Code-Anmeldung (N8). Keine Verbindung zu fremden
-Adressen (N9). Notfall-Code löscht alles (N10). Update-Schutz gegen veränderte, fremd
-unterschriebene, unsignierte und ältere Versionen (U1 bis U6), auch auf einem neuen Gerät oder nach gelöschtem Speicher: dann Sperrseite statt App (U7 bis U9). Große Warnung, wenn `sw.js` ausgetauscht wird (U10).
+Adressen (N9). Notfall-Code löscht alles (N10). Fremde mit veränderter App können niemanden in Gruppen stecken, sich nicht „Kundendienst“ nennen und nicht sehen, wann ihre Nachricht geöffnet wurde; Einladungs- und Prüf-Links gehen nur nach Rückfrage (N11). Update-Schutz gegen veränderte, fremd
+unterschriebene, unsignierte und ältere Versionen (U1 bis U6), auch auf einem neuen Gerät oder nach gelöschtem Speicher: dann Sperrseite statt App (U7 bis U9). Große Warnung, wenn `sw.js` ausgetauscht wird (U10). Nebenseiten wie `datenschutz.html` dürfen keine Skripte ausführen, und die gespeicherte App wird bei jedem Start mit der Unterschrift geprüft (U11 bis U13).
 
 ## 5. Für den Betreiber: echten Server abgleichen
 
@@ -105,6 +105,8 @@ erst danach die neue `sw.js` hochladen.
 - Metadaten: Der Server sieht, an welchen Empfänger-Code wann ein Umschlag welcher Größenstufe geht. IP-Adressen speichert One Message nicht, nur einen Prüfwert mit täglich wechselndem Schlüssel für höchstens 1 Stunde (gegen Missbrauch). Die Verbindung zum Server zeigt die IP aber trotzdem; ein Relay (Oblivious HTTP), das sie verbirgt, gibt es noch nicht; was der Anbieter Supabase selbst protokolliert, lässt sich hier nicht belegen. Benachrichtigungen laufen über Apple und Google, ohne Inhalt und Absender.
 - Ein entsperrtes Handy, Schadsoftware oder Browser-Erweiterungen können mitlesen. Bildschirmfotos lassen sich nicht verhindern, auch nicht bei Einmal-Fotos.
 - Auf dem Handy stehen die IDs der Kontakte lesbar in der Nachrichten-Datenbank; die Nachrichten selbst sind verschlüsselt.
+- Wer das GitHub-Konto übernimmt, kann unter derselben Adresse ein zweites Repository anlegen. Dessen Seiten liegen außerhalb des Schutzes und könnten den Speicher der App stören, wenn jemand sie öffnet.
+- Große Umschläge (Fotos) können weiter blockiert werden, wenn jemand den Server über viele Adressen füllt. Textnachrichten gehen dann trotzdem bis zur Gesamtgrenze.
 - Der Update-Schutz prüft nur `index.html`, nicht `sw.js` selbst. Wer das GitHub-Konto übernimmt und `sw.js` ohne Schlüssel hochlädt, bringt eine veränderte App beim zweiten Neuladen zum Laufen (nachgestellt, Hinweis in `bericht_update.md`). Ab Version 1.14.2 warnt die geprüfte App vorher groß davor (U10), verhindern kann sie es nicht. Beim allerersten Öffnen vertraut man außerdem einmal der Datei auf GitHub. Ganz schließen lässt sich das erst mit der Store-App.
 - Was man beim Melden eines Nutzers freiwillig anhängt und Fehlerberichte gehen unverschlüsselt an den Server.
 - Die geprüften Bibliotheken (vodozemac, noble) wurden von Fachfirmen in früheren Versionen geprüft, nicht in der Version in dieser App. Für ML-KEM (noble-post-quantum) und Argon2id (hash-wasm) ist keine fremde Prüfung bekannt.

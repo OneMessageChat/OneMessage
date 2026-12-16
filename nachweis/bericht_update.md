@@ -1,8 +1,8 @@
 # One Message: Nachweis Update-Schutz
 
-Geprüfte sw.js: SHA-256 258602c7b8e8c6db7b8bd145788d70f9f60fb53591e95fa35b3a4e48090adb4f (mit eingesetzten Test-Schlüsseln)
+Geprüfte sw.js: SHA-256 a9c9f4b5e311f0ce0dbba6a9b3c0af49856b95dbec1e106729e00038ca48cdcb (mit eingesetzten Test-Schlüsseln)
 
-Ergebnis: 10 von 10 bestanden
+Ergebnis: 13 von 13 bestanden
 
 | Nr | Aussage | Ergebnis |
 |---|---|---|
@@ -15,6 +15,9 @@ Ergebnis: 10 von 10 bestanden
 | U7 | Neues Handy, Server liefert App ohne Unterschrift: ab dem Schutz wird sie NICHT ausgeführt, Sperrseite | bestanden |
 | U8 | Danach wieder richtig unterschrieben: App startet normal | bestanden |
 | U9 | Gespeicherte Version gelöscht, veränderte App mit alter Unterschrift: NICHT ausgeführt, Sperrseite | bestanden |
+| U11 | Veränderte Nebenseite (Datenschutz) kann die App nicht austauschen: Text sichtbar, aber Skripte laufen dort nicht | bestanden |
+| U12 | Wird der Zwischenspeicher direkt verändert, fällt das beim Start auf: geprüfte App statt veränderter | bestanden |
+| U13 | Umstieg von der alten sw.js (gespeicherte App noch ohne Unterschrift): wird neu geholt und geprüft, App startet normal | bestanden |
 | U10 | Wird sw.js ausgetauscht, warnt die geprüfte App sofort (bevor die veränderte App läuft) | bestanden |
 
 Hinweise (keine Prüfung):

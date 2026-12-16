@@ -1,5 +1,5 @@
 -- One Message: vollständiger Server-Aufbau (Tabellen, Funktionen, Rechte)
--- Stand: Server-Update 14 (16.12.2026, IP nur als Prüfwert), passend zu App 1.13 und neuer.
+-- Stand: Server-Update 15 (16.12.2026, server_version15.sql), passend zu App 1.13 und neuer.
 -- Enthält KEINE Daten und keine Geheimnisse. Der Push-Schlüssel (Tabelle push_config) und der
 -- Tagesschlüssel für IP-Prüfwerte (Tabelle ip_salt) entstehen auf dem echten Server und liegen nur dort.
 -- Die Rollen anon / authenticated / service_role sind die Standard-Rollen von Supabase:
@@ -114,14 +114,21 @@ CREATE FUNCTION public.inbox_put(p_box text, p_env text) RETURNS void
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO ''
     AS $$
+declare n int; total bigint;
 begin
+  n := octet_length(p_env);
+  -- Nur die vier festen Größen der App (2, 16, 128 und 512 KB, als Base64 mit Hülle).
+  if n is null or n not in (2856, 21972, 174888, 699176) or p_env !~ '^[A-Za-z0-9+/]+={0,2}$' then raise exception 'Ungültiger Umschlag'; end if;
   perform public.rate_check('put', 300, interval '1 minute');
+  if n > 21972 then perform public.rate_check('gross', 300, interval '1 hour'); end if;
   if not exists (select 1 from public.users where id = p_box) then raise exception 'Unbekannter Empfänger'; end if;
   if (select count(*) from public.inbox where box = p_box) >= 500
-     or (select coalesce(sum(length(env)), 0) from public.inbox where box = p_box) > 50000000 then
+     or (select coalesce(sum(octet_length(env)), 0) from public.inbox where box = p_box) + n > 20000000 then
     raise exception 'Der Briefkasten ist voll';
   end if;
-  if (select coalesce(sum(length(env)), 0) from public.inbox) > 300000000 then
+  -- Ab 200 MB nur noch kleine Umschläge (Text), damit niemand mit großen den ganzen Server sperrt.
+  select coalesce(sum(octet_length(env)), 0) into total from public.inbox;
+  if total + n > 300000000 or (n > 21972 and total + n > 200000000) then
     raise exception 'Der Server ist gerade voll';
   end if;
   insert into public.inbox (box, env) values (p_box, p_env);
@@ -296,6 +303,7 @@ CREATE FUNCTION public.olm_publish(p_id text, p_token text, p_ik text, p_sk text
 declare o jsonb;
 begin
   perform public.check_login(p_id, p_token);
+  if octet_length(p_ik) > 100 or octet_length(p_sk) > 100 then raise exception 'Ungültig'; end if;
   insert into public.olm_ids (user_id, ik, sk) values (p_id, p_ik, p_sk) on conflict (user_id) do nothing;
   if not exists (select 1 from public.olm_ids where user_id = p_id and ik = p_ik and sk = p_sk) then
     raise exception 'Schlüssel passt nicht zu diesem Konto';
@@ -303,10 +311,12 @@ begin
   if jsonb_typeof(p_otks) = 'array' then
     if jsonb_array_length(p_otks) > 100 then raise exception 'Zu viele Schlüssel'; end if;
     for o in select * from jsonb_array_elements(p_otks) loop
+      if octet_length(o->>'k') > 100 or octet_length(o->>'s') > 200 then raise exception 'Ungültig'; end if;
       insert into public.olm_otks (user_id, k, sig) values (p_id, o->>'k', o->>'s') on conflict do nothing;
     end loop;
   end if;
   if jsonb_typeof(p_fallback) = 'object' then
+    if octet_length(p_fallback->>'k') > 100 or octet_length(p_fallback->>'s') > 200 then raise exception 'Ungültig'; end if;
     delete from public.olm_otks where user_id = p_id and fallback;
     insert into public.olm_otks (user_id, k, sig, fallback) values (p_id, p_fallback->>'k', p_fallback->>'s', true)
       on conflict (user_id, k) do update set fallback = true;
@@ -412,6 +422,7 @@ CREATE FUNCTION public.pq_publish(p_id text, p_token text, p_pk text, p_sig text
     AS $$
 begin
   perform public.check_login(p_id, p_token);
+  if octet_length(p_pk) > 2000 or octet_length(p_sig) > 200 then raise exception 'Ungültig'; end if;
   if exists (select 1 from public.pq_keys where user_id = p_id and updated_at > now() - interval '1 hour') then
     raise exception 'Quanten-Schlüssel höchstens einmal pro Stunde ändern.';
   end if;
@@ -525,6 +536,7 @@ CREATE FUNCTION public.register(p_id text, p_key text, p_token text) RETURNS voi
     SET search_path TO ''
     AS $$
 begin
+  if p_id is null or p_id !~ '^[0-9a-f]{64}$' or p_key is null or octet_length(p_key) > 200 then raise exception 'Ungültig'; end if;
   perform public.rate_check('register', 5, interval '1 hour');
   if exists (select 1 from public.deleted_ids where id = p_id) then raise exception 'Diese ID ist gesperrt'; end if;
   insert into public.users values (p_id, p_key, encode(sha256(convert_to(p_token, 'UTF8')), 'hex'));
@@ -549,6 +561,7 @@ CREATE FUNCTION public.report_bug(p_id text, p_token text, p_text text, p_info t
     AS $$
 begin
   perform public.check_login(p_id, p_token);
+  if length(p_text) > 2500 or length(p_info) > 1000 then raise exception 'Die Meldung ist zu lang.'; end if;
   if (select count(*) from public.bug_reports where user_id = p_id and created_at > now() - interval '1 day') >= 5 then
     raise exception 'Höchstens 5 Meldungen pro Tag';
   end if;
@@ -563,6 +576,7 @@ CREATE FUNCTION public.report_user(p_id text, p_token text, p_target text, p_tar
     AS $$
 begin
   perform public.check_login(p_id, p_token);
+  if length(p_target) > 64 or length(p_target_id) > 20 or length(p_reason) > 200 or length(p_text) > 2500 or length(p_evidence) > 10000 then raise exception 'Die Meldung ist zu lang.'; end if;
   if p_target = p_id then raise exception 'Du kannst dich nicht selbst melden.'; end if;
   if (select count(*) from public.abuse_reports
       where reporter = p_id and created_at > now() - interval '1 day') >= 10 then
@@ -592,6 +606,7 @@ CREATE FUNCTION public.save_sub(p_id text, p_token text, p_endpoint text) RETURN
     AS $$
 begin
   perform public.check_login(p_id, p_token);
+  if p_endpoint is null or p_endpoint !~ '^https://' or octet_length(p_endpoint) > 1000 then raise exception 'Ungültig'; end if;
   insert into public.push_subs (endpoint, user_id) values (p_endpoint, p_id)
   on conflict (endpoint) do update set created_at = now() where public.push_subs.user_id = p_id;
   delete from public.push_subs where user_id = p_id and endpoint not in
@@ -656,6 +671,7 @@ CREATE FUNCTION public.verify_put(p_id text, p_token text, p_tok text, p_box tex
     AS $$
 begin
   perform public.check_login(p_id, p_token);
+  if p_tok is null or octet_length(p_tok) > 64 or p_box is null or octet_length(p_box) > 2000 then raise exception 'Ungültig'; end if;
   delete from public.verify_links where expires_at < now();
   if (select count(*) from public.verify_links
       where owner = p_id and created_at > now() - interval '1 day') >= 20 then
@@ -1137,7 +1153,7 @@ GRANT ALL ON FUNCTION public.report_user(p_id text, p_token text, p_target text,
 
 -- Name: FUNCTION req_ip(); Type: ACL; Schema: public; Owner: -
 
-GRANT ALL ON FUNCTION public.req_ip() TO anon;
+REVOKE ALL ON FUNCTION public.req_ip() FROM PUBLIC;
 
 -- Name: FUNCTION save_sub(p_id text, p_token text, p_endpoint text); Type: ACL; Schema: public; Owner: -
 

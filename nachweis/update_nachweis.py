@@ -107,6 +107,31 @@ with sync_playwright() as pw:
     pruef("U9", "Gespeicherte Version gelöscht, veränderte App mit alter Unterschrift: NICHT ausgeführt, Sperrseite", gesperrt(Q) and not Q.evaluate("!!document.getElementById('evil')"))
     C2.close()
 
+    # --- Neu (16.12.2026): Nebenseiten und Zwischenspeicher ---
+    GIFT = """(async()=>{const b=await (await fetch('boese.txt')).arrayBuffer();
+      const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      const c=await caches.open('om-trust'),alt=await (await c.match('meta')).json().catch(()=>({}));
+      await c.put('app',new Response(b,{headers:{'content-type':'text/html; charset=utf-8'}}));
+      await c.put('meta',new Response(JSON.stringify({...alt,h,at:Date.now()})));document.title='fertig'})()"""
+    ausliefern(version(build + 1), unterschreiben(haupt, version(build + 1), build + 1))
+    open(os.path.join(SITE, "boese.txt"), "wb").write(boese)
+    open(os.path.join(SITE, "datenschutz.html"), "w", encoding="utf-8").write("<!doctype html><title>Datenschutz</title><p id=text>Text</p><script>" + GIFT + "</script>")
+    C3 = b.new_context(); C3.add_init_script("window.OM_SWGUARD=true"); C3.route("https://tkhagpvximcmghrwuqdi.supabase.co/**", lambda r: r.fulfill(status=200, body="null"))
+    R = C3.new_page(); R.goto(URL); R.wait_for_function("navigator.serviceWorker.controller", timeout=20000); R.reload(); R.wait_for_timeout(1500)
+    R.goto(URL + "datenschutz.html"); R.wait_for_timeout(2500); titel = R.title(); lesbar = R.locator("#text").count() == 1
+    R.goto(URL); R.wait_for_timeout(2000)
+    pruef("U11", "Veränderte Nebenseite (Datenschutz) kann die App nicht austauschen: Text sichtbar, aber Skripte laufen dort nicht",
+          lesbar and titel == "Datenschutz" and not R.evaluate("!!document.getElementById('evil')"))
+    R.evaluate(GIFT); R.wait_for_timeout(800); R.goto(URL); R.wait_for_timeout(2000)
+    pruef("U12", "Wird der Zwischenspeicher direkt verändert, fällt das beim Start auf: geprüfte App statt veränderter",
+          not R.evaluate("!!document.getElementById('evil')") and int(R.evaluate("document.getElementById('version').dataset.build")) == build + 1)
+    R.evaluate("(async()=>{const c=await caches.open('om-trust'),m=await (await c.match('meta')).json();delete m.sig;await c.put('meta',new Response(JSON.stringify(m)))})()")
+    R.goto(URL); R.wait_for_timeout(2000)
+    pruef("U13", "Umstieg von der alten sw.js (gespeicherte App noch ohne Unterschrift): wird neu geholt und geprüft, App startet normal",
+          int(R.evaluate("document.getElementById('version').dataset.build")) == build + 1
+          and R.evaluate("caches.open('om-trust').then(c=>c.match('meta')).then(r=>r.json()).then(m=>!!m.sig)"))
+    C3.close()
+
     # Grenze (keine Prüfung): Wer auch sw.js austauschen kann (GitHub-Konto), schaltet den Schutz ab.
     sw_echt = open(os.path.join(SITE, "sw.js"), encoding="utf-8").read()
     open(os.path.join(SITE, "sw.js"), "w", encoding="utf-8").write(re.sub(r"const KEYS=\[.*?\];", "const KEYS=[];", sw_echt, count=1, flags=re.S))
