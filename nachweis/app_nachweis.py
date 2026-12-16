@@ -630,6 +630,35 @@ with sync_playwright() as pw:
     rest = E.evaluate("""()=>{const r=[];const w=document.createTreeWalker(document.body,4,n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('#msgs')?2:1);for(let n;n=w.nextNode();){const t=n.data.trim();if(/[äöüß]|\b(und|der|die|das|nicht|ist|dein|mit)\b/.test(t))r.push(t.slice(0,60))}return r}""")
     pruef("N21.1", "Deutsch ist Standard. Auf Englisch ist die ganze App englisch, Nachrichten und Namen bleiben unverändert", de and "go" in en and eigen and not rest, f"{de} {en} {eigen} {rest[:5]}")
 
+    # ---------- N22 Face ID, Touch ID, Fingerabdruck ----------
+    cF, F = browser(b, "F"); cdp = cF.new_cdp_session(F); cdp.send("WebAuthn.enable")
+    au = cdp.send("WebAuthn.addVirtualAuthenticator", {"options": {"protocol": "ctap2", "ctap2Version": "ctap2_1", "transport": "internal", "hasResidentKey": True, "hasUserVerification": True, "hasPrf": True, "isUserVerified": True, "automaticPresenceSimulation": True}})["authenticatorId"]
+    idf = anlegen(F); F.evaluate("tab('settings')"); F.evaluate("page('security')"); F.wait_for_timeout(800); F.click("#biorow")
+    F.fill("#biopw", "falsch-falsch"); F.click("#bioform .main"); F.wait_for_timeout(3000); ohne = F.evaluate("!me.bio") and not F.is_visible("#confirm")
+    F.fill("#biopw", PW); F.click("#bioform .main"); F.wait_for_selector("#confirm:not([hidden])", timeout=20000); F.click("#cfok"); F.wait_for_timeout(1500)
+    if F.is_visible("#confirm"): F.click("#cfok")
+    an = warte(F, "!!me.bio", 10) and F.evaluate("picking===0"); roh_f = F.evaluate("localStorage.getItem(STORE)")
+    F.evaluate("lock()"); F.wait_for_timeout(1500); F.click("#biobtn"); F.wait_for_selector("#home:not([hidden])", timeout=20000); auf = F.evaluate("me.id") == idf
+    pruef("N22.1", "Einschalten braucht das Passwort. Danach öffnet die Gesichts- oder Fingerprüfung die App, gespeichert ist nur ein verschlüsselter Umschlag", ohne and an and auf and '"jwk"' not in roh_f, f"{ohne} {an} {auf}")
+    F.evaluate("lock()"); F.wait_for_timeout(1500); cdp.send("WebAuthn.setUserVerified", {"authenticatorId": au, "isUserVerified": False}); F.click("#biobtn"); F.wait_for_timeout(2500); zu1 = F.is_visible("#lock")
+    cdp.send("WebAuthn.setUserVerified", {"authenticatorId": au, "isUserVerified": True})
+    F.evaluate("me.bio={...me.bio,box:me.bio.box.replace(/^.{6}/,'AAAAAA')};save()"); F.reload(); F.wait_for_timeout(1200); F.click("#biobtn"); F.wait_for_timeout(2500); zu2 = F.is_visible("#lock")
+    F.fill("#pin", PW); F.click("#unlock .main"); F.wait_for_selector("#home:not([hidden])", timeout=60000)
+    weg = F.evaluate("(async()=>{const c=newCode(16);await makeBackup(c);return SAVE_OFF.has('bio')})()")
+    pruef("N22.2", "Abgelehnte Prüfung oder veränderter Umschlag: Die App bleibt zu, das Passwort geht weiter. In die Sicherung kommt der Umschlag nicht", zu1 and zu2 and weg, f"{zu1} {zu2} {weg}")
+
+    # ---------- N23 Sprachnachricht mit Gedrückthalten ----------
+    A.evaluate("home()"); A.evaluate("chat(%r)" % idb); A.wait_for_timeout(1200); A.evaluate("$('text').value=''"); A.wait_for_timeout(300)
+    A.evaluate("""()=>{const x=new AudioContext();navigator.mediaDevices.getUserMedia=async()=>{const o=x.createOscillator(),d=x.createMediaStreamDestination();o.connect(d);o.start();return d.stream}}""")
+    q = A.locator("#mic").bounding_box(); mx, my = q["x"] + q["width"] / 2, q["y"] + q["height"] / 2; zahl = lambda: A.evaluate("chatMsgs(%r).then(l=>l.length)" % idb)
+    def halten(ms): A.mouse.move(mx, my); A.mouse.down(); A.wait_for_timeout(ms)
+    n0 = zahl(); halten(1500); A.mouse.up(); A.wait_for_timeout(3000); n1 = zahl()
+    halten(1000); A.mouse.move(mx - 130, my, steps=6); A.wait_for_timeout(300); A.mouse.up(); A.wait_for_timeout(1500); n2 = zahl(); leer = A.evaluate("!recNow")
+    halten(1000); A.mouse.move(mx, my - 90, steps=6); A.mouse.up(); A.wait_for_timeout(1500); n3 = zahl(); frei = A.is_visible("#recgo"); A.click("#recx"); A.wait_for_timeout(300)
+    A.click("#mic"); A.wait_for_timeout(1200); n4 = zahl(); kurz = A.is_visible("#recgo"); A.click("#recx"); A.wait_for_timeout(300)
+    pruef("N23.1", "Halten und Loslassen schickt genau eine Sprachnachricht, Wischen nach links verwirft sie, nach oben oder kurzes Tippen schickt nichts von allein",
+          n1 == n0 + 1 and n2 == n3 == n4 == n1 and leer and frei and kurz and A.evaluate("!recNow"), f"{n0} {n1} {n2} {n3} {n4} {leer} {frei} {kurz}")
+
     # ---------- N10 Falsches Passwort und Notfall-Code ----------
     A.evaluate("home()"); A.evaluate("tab('settings')"); A.evaluate("page('security')"); A.wait_for_timeout(300); A.evaluate("$('panicbox').open=true")
     A.fill("#panicpw", PW); A.fill("#panic1", "9999"); A.evaluate("$('panicform').requestSubmit()"); A.wait_for_timeout(4000)

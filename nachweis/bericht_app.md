@@ -1,9 +1,9 @@
 # One Message: Nachweis App
 
-Geprüfte Datei: index.html, SHA-256 1ac2b57c37c984cfa56abde9238a23bf09cfea1ef2a872802c2771a3a409a00d
+Geprüfte Datei: index.html, SHA-256 aaa37b099ae9a271798a30660fdeda7e10d6ec7ac3d7af0580c13adb68fcbdd8
 
-Zeit: 2026-12-16 17:23  
-Ergebnis: 74 von 74 bestanden
+Zeit: 2026-12-16 18:23  
+Ergebnis: 77 von 77 bestanden
 
 | Nr | Aussage | Ergebnis |
 |---|---|---|
@@ -78,6 +78,9 @@ Ergebnis: 74 von 74 bestanden
 | N20.3 | Danach schreiben beide normal weiter, ohne neue Prüfung, und das alte Handy ist abgemeldet | bestanden |
 | N20.4 | Dieselbe Sicherung ein zweites Mal: Sie wird abgelehnt und stört das neue Handy nicht | bestanden |
 | N21.1 | Deutsch ist Standard. Auf Englisch ist die ganze App englisch, Nachrichten und Namen bleiben unverändert | bestanden |
+| N22.1 | Einschalten braucht das Passwort. Danach öffnet die Gesichts- oder Fingerprüfung die App, gespeichert ist nur ein verschlüsselter Umschlag | bestanden |
+| N22.2 | Abgelehnte Prüfung oder veränderter Umschlag: Die App bleibt zu, das Passwort geht weiter. In die Sicherung kommt der Umschlag nicht | bestanden |
+| N23.1 | Halten und Loslassen schickt genau eine Sprachnachricht, Wischen nach links verwirft sie, nach oben oder kurzes Tippen schickt nichts von allein | bestanden |
 | N10.1 | Mit falschem Passwort bleibt die App gesperrt | bestanden |
 | N10.2 | Der Notfall-Code löscht alles auf dem Handy (Speicher und Nachrichten-Datenbank) | bestanden |
 | N0.1 | Keine Programmfehler im Browser während des Tests | bestanden |
