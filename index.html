@@ -1409,6 +1409,23 @@ html[data-theme=light] #msgs .msg.me{background:color-mix(in srgb,var(--accent) 
 #send #text::placeholder{color:var(--muted)}
 #send #text:focus{padding:9px 16px!important}
 /* Anfrage-Leiste */
+
+
+/* Version 1.15: Einstellungen aufgeräumt */
+[data-page] .row small.sub{display:none!important}
+.gfoot{margin:8px 16px 4px;font-size:.78rem;line-height:1.45;color:var(--muted)}
+.gfoot b{font-weight:600;color:var(--muted)}
+.navbar{position:sticky;top:0;z-index:30;display:flex;min-height:44px;align-items:center;gap:10px;margin:0 -20px;padding:calc(6px + env(safe-area-inset-top)) 20px 6px;background:transparent;border-bottom:.5px solid transparent;transition:background .2s,border-color .2s}
+.navbar .up{margin:0!important;flex:none}
+.navt{position:absolute;left:50%;top:calc(6px + env(safe-area-inset-top));line-height:44px;max-width:52%;translate:-50% 0;text-align:center;font-weight:650;font-size:1rem;color:var(--text);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navbar.solid{background:var(--bg);border-bottom-color:var(--line)}
+.navbar.solid .up{font-size:0!important;gap:0!important}
+.navbar.solid .navt{opacity:1;transform:none}
+[data-page]>.navbar+h1{margin-top:4px}
+#firstbar{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 -20px;background:var(--card);border-top:1px solid var(--line)}
+#firstbar[hidden]{display:none}
+#firstbar .fico{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--accent)}#firstbar .fico .ic{width:17px;height:17px}
+#firstbar p{margin:0;font-size:.83rem;color:var(--muted);line-height:1.4}#firstbar b{display:block;color:var(--text);font-size:.92rem;margin-bottom:2px}
 #reqbar{display:flex;flex-direction:column;gap:10px;padding:12px 14px;margin:0 -20px;background:var(--card);border-top:1px solid var(--line)}
 #reqbar[hidden]{display:none}
 #reqbar p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.4}#reqbar b{display:block;color:var(--text);font-size:.95rem;margin-bottom:2px}
@@ -1689,7 +1706,7 @@ html body :is(#_y,.edgedrag){box-shadow:-14px 0 30px rgba(0,0,0,.55)!important;w
 <button class="row nav" type="button" data-open="legal"><i class="tile t-gray"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><span>Rechtliches<small>Impressum, Datenschutz, Regeln</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <button id="locknow" class="wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Jetzt sperren</button>
-<p class="foot">One Message · Version 1.14.2<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
+<p class="foot">One Message · Version 1.15<br>Keine Telefonnummer. Kein Backup. Nur ihr zwei.</p></div>
 <div data-page="account" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Profil und Konto</h1>
 <div class="mehero2"><div class="profile"><button id="mypic" type="button" aria-label="Profilbild ändern"><span class="avatar big" id="myavatar"></span><span class="edit"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></button><input id="picfile" type="file" accept="image/*" hidden><h1 id="mename"></h1><button id="copy" type="button" class="pid" aria-label="ID kopieren"><span id="myid"></span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><div class="mechips"><span class="good">Ende-zu-Ende</span><span id="mecount"></span></div></div></div>
 <div class="quick mequick"><button type="button" id="myqr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span>QR-Code</span></button><button type="button" id="myshare"><svg class="ic" aria-hidden="true"><use href="#i-send2"/></svg><span>ID teilen</span></button></div>
@@ -1835,7 +1852,7 @@ html body :is(#_y,.edgedrag){box-shadow:-14px 0 30px rgba(0,0,0,.55)!important;w
 </div>
 <div data-page="about" hidden><button class="up" type="button" data-open="main"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Einstellungen</button><h1>Über One Message</h1>
 
-<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.14.2 · Nur ihr zwei lest mit</span></div>
+<div class="hero"><img class="logo" alt=""><b>One Message</b><span>Version 1.15 · Nur ihr zwei lest mit</span></div>
 <div class="feats"><div class="feat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><div><b>Ende-zu-Ende verschlüsselt</b><p>Nur du und dein Gegenüber haben den Schlüssel. Der Server speichert bloß Zeichensalat.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></i><div><b>Neuer Schlüssel für jede Nachricht</b><p>Wie bei Signal (Double Ratchet, vodozemac). Ein gestohlener Schlüssel öffnet keine alten Nachrichten.</p></div></div><div class="feat"><i class="ai violet"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><div><b>Geprüft oder bestätigt</b><p>Kennt ihr euch, prüft ihr eure Schlüssel beim Treffen (grün). Sonst bestätigt ihr euch im Chat (orange). Ändert sich ein Schlüssel, wird der Chat gesperrt.</p></div></div><div class="feat"><i class="ai blue"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div><b>Kein Absender auf dem Server</b><p>Keine Nummer, keine E-Mail. Der Server sieht nicht, wer wem schreibt.</p></div></div></div>
 <div class="callout warn"><i class="ai amber"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></i><span><b>Testversion</b>Noch nicht von einer Fachfirma geprüft.</span></div>
 <div class="group"><button class="row nav" type="button" data-open="secstat"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><span>Sicherheitsstatus<small>Was geschützt ist und was noch fehlt</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button class="row nav" type="button" data-open="meta"><i class="ai "><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i><span>Was der Server sieht<small>Und was nicht</small></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
@@ -1915,6 +1932,7 @@ html body :is(#_y,.edgedrag){box-shadow:-14px 0 30px rgba(0,0,0,.55)!important;w
 <div id="plusmenu" hidden><button type="button" id="pmphoto"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span>Foto</span></button><button type="button" id="pmonce"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span>Einmal-Foto</span></button><button type="button" id="pmcard"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Kontakt</span></button></div>
 <div id="atlist" hidden></div>
 <div id="joinbar" hidden><p><b id="jbtitle"></b><span id="jbtext"></span></p><div><button id="jbno" type="button">Ablehnen</button><button id="jbok" type="button">Aufnehmen</button></div></div>
+<div id="firstbar" hidden><span class="fico"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><p><b>Nur eine Nachricht</b><span>Sie ist nur dafür da, dass ihr euch erkennt und die Prüfung verabredet, zum Beispiel: „Hi, hier ist Lena vom Sportverein. Lass uns die Codes vergleichen.“ Schreib nichts Vertrauliches. Weiter geht es erst, wenn ihr euch geprüft oder bestätigt habt.</span></p></div>
 <div id="reqbar" hidden><p><b>Neue Anfrage</b><span id="reqtext"></span></p><div><button id="reqblock" type="button">Blockieren</button><button id="reqok" type="button">Annehmen</button></div></div>
 <form id="send">
 <button id="attach" type="button" aria-label="Foto senden"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button><input id="file" type="file" accept="image/*" hidden>
@@ -1923,7 +1941,7 @@ html body :is(#_y,.edgedrag){box-shadow:-14px 0 30px rgba(0,0,0,.55)!important;w
 <button class="main" aria-label="Senden"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
 </section>
-<p style="text-align:center;font-size:.75rem" id="version" data-build="73">Version 1.14.2</p>
+<p style="text-align:center;font-size:.75rem" id="version" data-build="75">Version 1.15</p>
 <div id="cardpick" hidden role="dialog" aria-labelledby="cpt"><div class="cpback"></div><div class="cpsheet"><h3 id="cpt">Kontakt teilen</h3><p>Die Person bekommt Name und ID. Prüfen müsst ihr euch trotzdem selbst.</p><div id="cplist"></div><button type="button" id="cpno">Abbrechen</button></div></div>
 <div id="addsheet" hidden role="dialog" aria-labelledby="ast"><div class="asback"></div><div class="assheet"><div class="ashead"><b id="ast">Neu</b><button type="button" id="asx" aria-label="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="asquick"><button type="button" id="asscan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><span>QR-Code scannen</span></button><button type="button" id="asmyqr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span>Mein QR-Code</span></button></div><div id="asslot"></div><p class="ashint">Scannt ihr euch gegenseitig, seid ihr gleich geprüft.</p></div></div>
 <div id="ctxback" hidden></div>
@@ -3549,7 +3567,7 @@ function gate(){
   const moved=c.missing.filter(id=>checked(c,id)&&keyMoved(c,id)),wait=c.missing.filter(id=>checked(c,id)&&!keyMoved(c,id));
   const inInfo=!$("info").hidden,first=!c.gid&&firstOk(c,c.id),stop=c.missing.length>0&&!first;
   $("vbar").hidden=inInfo||!stop;$("send").hidden=inInfo||stop;
-  $("text").placeholder=first?"Erste Nachricht an "+who(c.id):"Nachricht";$("attach").hidden=$("mic").hidden=first;
+  $("text").placeholder=first?"Erste Nachricht an "+who(c.id):"Nachricht";$("firstbar").hidden=inInfo||!first;$("attach").hidden=$("mic").hidden=first;
   const n=who(c.id),tm=!c.gid&&tMoved(c,c.id),tw=!c.gid&&tMine(c,c.id)&&!bothT(c,c.id),tb=!c.gid&&!!(me.tby||{})[c.id];
   const gT=!!c.gid&&c.missing.some(id=>!checked(c,id)&&!tMine(c,id));
   $("vtofu").hidden=c.gid?(!stop||!gT):!stop||c.id===SUPPORT_ID||wait.length>0||moved.length>0||tw;
@@ -3564,7 +3582,7 @@ function gate(){
   const pend=!c.gid&&!!(me.pending||{})[c.id]&&!(me.blocked||{})[c.id];$("reqbar").hidden=!pend||inInfo;
   const jr=c.gid&&((me.groups||{})[c.gid]||{members:[]}).members[0]===me.id?joinList(c.gid):[];$("joinbar").hidden=!jr.length||inInfo;
   if(jr.length){$("jbtitle").textContent=who(jr[0])+" möchte beitreten";$("jbtext").textContent=jr.length>1?"Noch "+(jr.length-1)+" weitere Anfrage"+(jr.length>2?"n":"")+". Alle findest du in der Gruppeninfo.":"Über deinen Einladungslink. Du entscheidest."}
-  if(pend)$("reqtext").textContent=who(c.id)+" ist nicht in deinen Kontakten. Erst wenn du annimmst oder antwortest, bekommt "+who(c.id)+" deinen Namen, dein Bild und Lesebestätigungen.";
+  if(pend)$("reqtext").textContent=who(c.id)+" ist nicht in deinen Kontakten. Die erste Nachricht ist nur zum Erkennen gedacht. Erst wenn du annimmst oder antwortest, bekommt "+who(c.id)+" deinen Namen, dein Bild und Lesebestätigungen.";
 }
 $("reqok").onclick=()=>{const c=open;if(!c)return;accept(c.id);gate();list();toast("Angenommen.")};
 $("reqblock").onclick=async()=>{const c=open;if(!c)return;await $("block").onclick();if((me.blocked||{})[c.id]){gate();home()}};
@@ -5431,6 +5449,37 @@ if("serviceWorker" in navigator){
   setInterval(swGuard,30*60*1000);
   swGuard();
 }
+
+// ---------- Einstellungen aufgeräumt (Version 1.15) ----------
+(function tidySettings(){
+  const TIDY=["privacy","security","notify","chats","look"];
+  for(const pg of TIDY){
+    const page=document.querySelector('[data-page="'+pg+'"]');if(!page)continue;
+    for(const g of page.querySelectorAll(".group")){
+      const items=[];
+      for(const row of g.querySelectorAll(":scope > .row")){
+        const sp=row.querySelector(":scope > span");if(!sp)continue;
+        const sm=sp.querySelector(":scope > small:not(.more):not([id])");if(!sm)continue;
+        const bi=sm.querySelector("button.i");if(bi)sm.before(bi);
+        const txt=sm.textContent.trim();if(!txt)continue;
+        const name=[...sp.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim();
+        items.push([name,txt]);sm.classList.add("sub");
+      }
+      if(!items.length)continue;
+      const p=document.createElement("p");p.className="gfoot";
+      items.forEach(([n,t],i)=>{if(i)p.append(document.createElement("br"));if(items.length>1){const b=document.createElement("b");b.textContent=n+": ";p.append(b)}p.append(t)});
+      g.after(p);
+    }
+  }
+  // Kopfzeile mit kleinem Titel
+  for(const page of document.querySelectorAll('[data-tab="settings"] [data-page]:not([data-page="main"])')){
+    const up=page.querySelector(":scope > .up"),h=page.querySelector(":scope > h1");if(!up||!h)continue;
+    const bar=document.createElement("div");bar.className="navbar";
+    const t=document.createElement("span");t.className="navt";t.textContent=h.textContent;t.setAttribute("aria-hidden","true");
+    up.before(bar);bar.append(up,t);
+    if("IntersectionObserver" in window)new IntersectionObserver(([e])=>bar.classList.toggle("solid",!e.isIntersecting&&!page.hidden),{rootMargin:"-56px 0px 0px 0px"}).observe(h);
+  }
+})();
 // ---------- Sicherheitsstatus (Version 49) ----------
 // Ehrlich: zeigt auch, was noch fehlt.
 const AUDIT={internal:"15.12.2026",external:null};
